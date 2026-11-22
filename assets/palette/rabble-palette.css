@@ -118,6 +118,12 @@
   --rabble-radius-xl:  20px;
   --rabble-radius-pill: 9999px;
 
+  /* ── Instrument edges (hard-edge set, opt-in classes) ────────── */
+  --rabble-radius-hard: 0;
+  --rabble-radius-edge: 2px;     /* default for controls built on the key grammar */
+  --rabble-edge-w:      1px;
+  --rabble-edge-press:  3px;     /* the resting bottom edge of a key; collapses to --rabble-edge-w when pressed */
+
   /* ── Transition timing ───────────────────────────────────────── */
   --rabble-ease-fast:   0.15s ease;
   --rabble-ease-std:    0.25s ease;
