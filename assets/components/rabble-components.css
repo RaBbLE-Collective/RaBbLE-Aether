@@ -22,123 +22,9 @@
    brand text, cursor) live only in rabble-base.css. They were defined twice
    until S356; the base copy is the single definition. */
 
-/* ═══════════════════════════════════════════════════════════════
-   4. BUTTONS
-   ═══════════════════════════════════════════════════════════════ */
-
-.rabble-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px 24px;
-  background: linear-gradient(135deg, var(--aether-grad-a), var(--rabble-violet));
-  color: var(--rabble-text);
-  border: none;
-  border-radius: var(--rabble-radius-md, 8px);
-  cursor: pointer;
-  font-family: var(--rabble-font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: 0 0 calc(20px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-magenta) calc(var(--aether-neon, 1) * 25%), transparent);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-  position: relative;
-  overflow: hidden;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.rabble-btn::before {
-  content: '';
-  position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--rabble-text) 15%, transparent), transparent);
-  transition: left 0.5s ease;
-}
-
-.rabble-btn:hover {
-  box-shadow:
-    0 0 calc(32px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-magenta) calc(var(--aether-neon, 1) * 45%), transparent),
-    0 0 calc(60px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-violet) calc(var(--aether-neon, 1) * 20%), transparent);
-  transform: translateY(-2px);
-}
-
-.rabble-btn:hover::before { left: 100%; }
-
-.rabble-btn:active {
-  transform: translateY(1px);
-  box-shadow: 0 0 calc(12px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-magenta) calc(var(--aether-neon, 1) * 30%), transparent);
-}
-
-.rabble-btn:focus-visible {
-  outline: 2px solid var(--rabble-cyan);
-  outline-offset: 3px;
-}
-
-/* Ghost variant */
-.rabble-btn-ghost {
-  background: color-mix(in srgb, var(--rabble-text) 6%, transparent);
-  border: 1px solid var(--rabble-border);
-  color: var(--rabble-text);
-  box-shadow: none;
-}
-
-.rabble-btn-ghost:hover {
-  background: color-mix(in srgb, var(--rabble-violet) 12%, transparent);
-  border-color: color-mix(in srgb, var(--rabble-violet) 40%, transparent);
-  box-shadow: 0 0 calc(14px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-violet) calc(var(--aether-neon, 1) * 20%), transparent);
-  transform: translateY(-1px);
-}
-
-/* Cyan variant */
-.rabble-btn-cyan {
-  background: linear-gradient(135deg, var(--rabble-cyan) 0%, var(--rabble-violet) 100%);
-  box-shadow: 0 0 calc(20px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-cyan) calc(var(--aether-neon, 1) * 20%), transparent);
-}
-
-.rabble-btn-cyan:hover {
-  box-shadow: 0 0 calc(32px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-cyan) calc(var(--aether-neon, 1) * 45%), transparent);
-}
-
-/* Size modifiers */
-.rabble-btn-sm { padding: 8px 16px; font-size: 12px; }
-.rabble-btn-lg { padding: 16px 32px; font-size: 16px; }
-
-/* ═══════════════════════════════════════════════════════════════
-   5. CARDS
-   ═══════════════════════════════════════════════════════════════ */
-
-.rabble-card {
-  position: relative;
-  background: var(--rabble-glass-78);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border-radius: var(--rabble-radius-lg, 12px);
-  border: 1px solid var(--rabble-border);
-  border-left: 3px solid var(--rabble-accent);
-  padding: 28px;
-  overflow: hidden;
-  transition:
-    box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    background 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.rabble-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, var(--aether-grad-a), var(--aether-grad-b));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-
-.rabble-card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--rabble-violet) 30%, transparent);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--rabble-accent) 20%, transparent);
-}
-
-.rabble-card:hover::before { transform: scaleX(1); }
+/* Sections 4 (buttons), 5 (cards) and 7 (form fields) are defined in
+   rabble-hard-edge.css, which is the default look since S356. The cards'
+   title and body text styles stay here. */
 
 .rabble-card-title {
   font-family: var(--rabble-font-ui);
@@ -154,106 +40,74 @@
   color: var(--rabble-muted);
 }
 
-/* Card with neon border accent */
-.rabble-card-magenta { border-left: 3px solid var(--rabble-magenta); }
-.rabble-card-cyan    { border-left: 3px solid var(--rabble-cyan); }
-.rabble-card-violet  { border-left: 3px solid var(--rabble-violet); }
-
 /* ═══════════════════════════════════════════════════════════════
    6. STATUS INDICATORS
+   One chip grammar: square, mono caps, 1px edge in the chip colour, no fill.
+   .rabble-tag, .rabble-badge, .rabble-status-pill and .pill (and the
+   deprecated .rc-badge) are the same component; the tone comes from
+   --rabble-chip. Steady state does not glow or pulse; .is-live pulses.
    ═══════════════════════════════════════════════════════════════ */
 
-.rabble-status-pill {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 12px; border-radius: var(--rabble-radius-pill, 9999px);
-  background: color-mix(in srgb, var(--rabble-cyan) 7%, transparent); border: 1px solid color-mix(in srgb, var(--rabble-cyan) 18%, transparent);
-  font-size: 9px; font-family: var(--rabble-font-mono); letter-spacing: 0.1em;
-  color: var(--rabble-cyan); text-transform: uppercase;
+.rabble-tag,
+.rabble-badge,
+.rc-badge /* deprecated alias */,
+.rabble-status-pill,
+.pill {
+  --rabble-chip: var(--rabble-magenta);
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--rabble-chip) 60%, transparent);
+  border-radius: var(--rabble-radius-edge);
+  background: none;
+  color: var(--rabble-chip);
+  font-family: var(--rabble-font-mono);
+  font-size: var(--rabble-fs-nano);
+  letter-spacing: var(--rabble-tracking-ui);
+  text-transform: uppercase;
+  line-height: 1.6;
+  white-space: nowrap;
 }
 
-.rabble-status-dot {
+.rabble-badge, .rc-badge /* deprecated alias */ { --rabble-chip: var(--rabble-accent); }
+.rabble-status-pill { --rabble-chip: var(--rabble-cyan); }
+.pill               { --rabble-chip: var(--rabble-green); }
+
+.rabble-tag-cyan    { --rabble-chip: var(--rabble-cyan); }
+.rabble-tag-violet  { --rabble-chip: var(--rabble-violet); }
+.rabble-tag-green   { --rabble-chip: var(--rabble-green); }
+.rabble-tag-red     { --rabble-chip: var(--rabble-red); }
+.rabble-tag-yellow  { --rabble-chip: var(--rabble-yellow); }
+.rabble-tag-pink    { --rabble-chip: var(--rabble-pink); }
+
+.rabble-status-dot,
+.pill .dot {
   width: 5px; height: 5px; border-radius: 50%;
   background: var(--rabble-cyan);
-  box-shadow: 0 0 6px var(--rabble-cyan);
-  animation: rabble-status-pulse 2s ease-in-out infinite;
   flex-shrink: 0;
 }
+.pill .dot { background: var(--rabble-green); }
+.rabble-status-dot.magenta { background: var(--rabble-magenta); }
+.rabble-status-dot.violet  { background: var(--rabble-violet); }
+.rabble-status-dot.offline { background: var(--rabble-border); }
+.rabble-status-dot.is-live,
+.pill .dot.is-live { animation: rabble-status-pulse 2s ease-in-out infinite; }
 
-.rabble-status-dot.magenta {
-  background: var(--rabble-magenta);
-  box-shadow: 0 0 6px var(--rabble-magenta);
-}
-
-.rabble-status-dot.violet {
-  background: var(--rabble-violet);
-  box-shadow: 0 0 6px var(--rabble-violet);
-}
-
-.rabble-status-dot.offline {
-  background: var(--rabble-border);
-  box-shadow: none;
-  animation: none;
-}
-
-/* Tag badges */
-.rabble-tag {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: var(--rabble-radius-sm, 4px);
-  font-size: 9px; font-family: var(--rabble-font-mono);
-  letter-spacing: 0.08em; text-transform: uppercase;
-  background: color-mix(in srgb, var(--rabble-magenta) 10%, transparent); color: var(--rabble-magenta);
-  border: 1px solid color-mix(in srgb, var(--rabble-magenta) 20%, transparent);
-}
-
-.rabble-tag-cyan   { background: color-mix(in srgb, var(--rabble-cyan) 8%, transparent); color: var(--rabble-cyan);   border-color: color-mix(in srgb, var(--rabble-cyan) 20%, transparent); }
-.rabble-tag-violet { background: color-mix(in srgb, var(--rabble-violet) 8%, transparent); color: var(--rabble-violet); border-color: color-mix(in srgb, var(--rabble-violet) 20%, transparent); }
-.rabble-tag-green  { background: color-mix(in srgb, var(--rabble-green) 8%, transparent); color: var(--rabble-green);  border-color: color-mix(in srgb, var(--rabble-green) 20%, transparent); }
-
-/* Progress bar */
+/* Progress bar: hairline, solid accent, no glow */
 .rabble-progress {
   height: 2px;
   background: var(--rabble-border);
-  border-radius: var(--rabble-radius-pill);
   overflow: hidden;
 }
 
 .rabble-progress-fill {
   height: 100%;
-  background: linear-gradient(135deg, var(--aether-grad-a), var(--rabble-violet));
-  border-radius: var(--rabble-radius-pill);
+  background: var(--rabble-accent);
   transition: width 0.4s ease;
-  box-shadow: 0 0 calc(8px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-magenta) calc(var(--aether-neon, 1) * 50%), transparent);
 }
 
 /* ═══════════════════════════════════════════════════════════════
    7. FORM ELEMENTS
    ═══════════════════════════════════════════════════════════════ */
-
-.rabble-input {
-  width: 100%; padding: 12px 14px;
-  background: color-mix(in srgb, var(--rabble-raised) 85%, transparent);
-  border: 1px solid var(--rabble-border);
-  border-radius: var(--rabble-radius-md, 8px);
-  color: var(--rabble-text);
-  font-family: var(--rabble-font-mono); font-size: 14px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  letter-spacing: 0.04em;
-  caret-color: var(--rabble-violet);
-}
-
-.rabble-input::placeholder { color: var(--rabble-dimmer); }
-
-.rabble-input:focus {
-  border-color: color-mix(in srgb, var(--rabble-violet) 45%, transparent);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--rabble-violet) 12%, transparent);
-}
-
-.rabble-input.typing {
-  border-color: color-mix(in srgb, var(--rabble-cyan) 40%, transparent);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--rabble-cyan) 10%, transparent);
-}
 
 .rabble-field-label {
   display: block;
@@ -293,11 +147,11 @@
   position: relative;
 }
 
+/* A short accent segment on the bottom edge marks the bar's owner */
 .rabble-nav::after {
   content: '';
-  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, var(--aether-grad-a), var(--aether-grad-b));
-  opacity: 0.4;
+  position: absolute; bottom: -1px; left: 0; width: var(--rabble-space-5); height: 2px;
+  background: var(--rabble-accent);
 }
 
 .rabble-nav-links {
@@ -309,11 +163,13 @@
   font-family: var(--rabble-font-mono);
   font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--rabble-muted); text-decoration: none;
-  transition: color 0.2s ease;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.rabble-nav-links a:hover { color: var(--rabble-cyan); }
-.rabble-nav-links a.active { color: var(--rabble-magenta); }
+.rabble-nav-links a:hover { color: var(--rabble-text); }
+.rabble-nav-links a.active { color: var(--rabble-text); border-bottom-color: var(--rabble-accent); }
 
 /* ── Shell: full-viewport layout container ──────────────────── */
 .shell {
@@ -328,23 +184,6 @@
 }
 
 /* ── Waybar-style status bar ──────────────────────────────────── */
-.statusbar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
-  padding-top: env(safe-area-inset-top, 0px);
-  background: color-mix(in srgb, var(--rabble-bg) 88%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--rabble-border);
-  font-family: var(--rabble-font-mono);
-  font-size: 11px;
-  color: var(--rabble-muted);
-  letter-spacing: 0.06em;
-  position: relative;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
 .sb-left {
   display: flex; align-items: center; gap: 10px;
   padding: 0 16px 6px;
@@ -361,7 +200,7 @@
   justify-content: center;
   white-space: nowrap;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: var(--rabble-radius-edge);
   transition: background 0.15s;
   user-select: none;
 }
@@ -384,41 +223,22 @@
 .sb-glyph {
   color: var(--rabble-violet);
   font-size: 12px;
-  text-shadow: 0 0 6px var(--rabble-violet);
 }
 
 .sb-entity-state {
   color: var(--rabble-cyan);
-  text-shadow: 0 0 4px var(--rabble-cyan);
   text-transform: uppercase;
   font-size: 10px;
   letter-spacing: 0.18em;
 }
 
 .sb-pulse         { color: var(--rabble-muted); font-size: 10px; }
-.sb-pulse .sb-val { color: var(--rabble-cyan); text-shadow: 0 0 4px var(--rabble-cyan); }
+.sb-pulse .sb-val { color: var(--rabble-cyan); }
 .sb-uptime        { color: var(--rabble-muted); }
 .sb-uptime .sb-val { color: var(--rabble-magenta); }
 
 @media (max-width: 700px) { .sb-hide-sm { display: none; } }
 @media (max-width: 400px) { .sb-hide-xs { display: none; } }
-
-/* ── Status pill ──────────────────────────────────────────────── */
-.pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 2px 10px; border-radius: 999px;
-  border: 1px solid var(--rabble-green);
-  color: var(--rabble-green);
-  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-  box-shadow: 0 0 6px var(--rabble-green);
-}
-.pill .dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--rabble-green);
-  box-shadow: 0 0 6px var(--rabble-green);
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-@keyframes pulse-dot { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
 
 /* ═══════════════════════════════════════════════════════════════
    10. TERMINAL / LOG
@@ -538,7 +358,6 @@
   letter-spacing: var(--rabble-tracking-eyebrow, 0.32em);
   text-transform: uppercase;
   color: var(--rabble-cyan);
-  text-shadow: var(--rabble-glow-cyan-sm);
 }
 
 .rabble-display {
@@ -632,7 +451,6 @@
 .applet {
   position: relative;
   border-radius: var(--wm-radius);
-  box-shadow: 0 0 6px -3px color-mix(in srgb, var(--rabble-cyan) 10%, transparent);
   transition: box-shadow 0.4s ease;
 }
 
@@ -664,11 +482,10 @@
 }
 
 .applet.wm-active {
+  /* The active tile is the one allowed glow here: a 1px edge and one soft bloom */
   box-shadow:
-    0 0 0   1px color-mix(in srgb, var(--rabble-cyan) 20%, transparent),
-    0 0 14px 2px color-mix(in srgb, var(--rabble-cyan) 15%, transparent),
-    0 0 28px 5px color-mix(in srgb, var(--rabble-violet) 8%, transparent),
-    0 0 44px 8px color-mix(in srgb, var(--rabble-magenta) 4%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--rabble-cyan) 20%, transparent),
+    0 0 14px 2px color-mix(in srgb, var(--rabble-cyan) 15%, transparent);
 }
 
 @media (max-width: 600px) {
@@ -699,11 +516,9 @@
   background: var(--rabble-glass-78);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
-  border-radius: var(--rabble-radius-md);
-  /* Dual-accent atmospheric glow; flowing ring via .rabble-border-harmony */
-  box-shadow:
-    0 0 28px color-mix(in srgb, var(--rabble-magenta) 5%, transparent),
-    0 0 28px color-mix(in srgb, var(--rabble-cyan) 5%, transparent);
+  border: var(--rabble-edge-w) solid var(--rabble-border);
+  border-radius: var(--rabble-radius-sm);
+  /* Hard edge, no halo; the flowing ring comes from .rabble-border-harmony */
 }
 
 .rabble-panel + .rabble-panel,
@@ -720,31 +535,8 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--rabble-cyan);
-  text-shadow: 0 0 6px color-mix(in srgb, var(--rabble-cyan) 50%, transparent);
   padding-bottom: var(--rabble-space-2);
   margin-bottom: var(--rabble-space-2);
-}
-
-/* ── .rabble-card modifiers: the base .rabble-card rule is in section 5.
-   --rabble-accent controls the left stripe + hover glow color.
-   Variants: .is-flat (no elevation), .is-raised (extra lift),
-   .is-active (accent tinted bg). Consolidates .rc-member-card +
-   .rc-collective-card.                                            */
-.rabble-card.is-flat {
-  box-shadow: none;
-  background: color-mix(in srgb, var(--rabble-surface) 60%, transparent);
-}
-
-.rabble-card.is-raised {
-  box-shadow:
-    0 8px 32px color-mix(in srgb, var(--rabble-void) 40%, transparent),
-    0 0 16px color-mix(in srgb, var(--rabble-accent) 12%, transparent);
-}
-
-.rabble-card.is-active {
-  background: color-mix(in srgb, var(--rabble-accent) 8%, var(--rabble-surface));
-  box-shadow: 0 0 26px color-mix(in srgb, var(--rabble-accent) 24%, transparent);
-  border-left-color: var(--rabble-accent);
 }
 
 /* Accent shortcut modifiers: set the accent token for the card */
@@ -756,49 +548,7 @@
 .rabble-accent-yellow  { --rabble-accent: var(--rabble-yellow); }
 .rabble-accent-red     { --rabble-accent: var(--rabble-red); }
 
-/* ── .rabble-btn extensions ──────────────────────────────────────
-   Pill variant + .is-secondary (muted/ghost). The base .rabble-btn,
-   its appearance reset and its pressed state live in section 4.  */
-.rabble-btn-pill {
-  border-radius: var(--rabble-radius-pill);
-}
-
-.rabble-btn.is-secondary,
-.rabble-btn.secondary {
-  background: color-mix(in srgb, var(--rabble-surface) 80%, transparent);
-  color: var(--rabble-muted);
-  box-shadow: none;
-  border: 1px solid var(--rabble-border);
-}
-
-.rabble-btn.is-secondary:hover,
-.rabble-btn.secondary:hover {
-  background: color-mix(in srgb, var(--rabble-accent) 12%, transparent);
-  border-color: color-mix(in srgb, var(--rabble-accent) 40%, transparent);
-  color: var(--rabble-text);
-  box-shadow: 0 0 calc(14px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-accent) 20%, transparent);
-  transform: translateY(-1px);
-}
-
-/* ── .rabble-badge: inline status pill ──────────────────────────
-   Accent via --rabble-accent (override inline or via .rabble-accent-*).
-   Consolidates .rc-badge + .rd2-live-badge.                      */
-.rabble-badge,
-.rc-badge /* deprecated alias */ {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 7px;
-  border-radius: var(--rabble-radius-pill);
-  border: 1px solid var(--rabble-accent);
-  background: color-mix(in srgb, var(--rabble-accent) 12%, transparent);
-  color: var(--rabble-accent);
-  font-family: var(--rabble-font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  line-height: 1.6;
-}
+/* .rabble-badge lives in section 6 (one chip grammar). */
 
 /* ── .rabble-stat-row: label : value data pair ──────────────────
    Flex space-between. Mono for both label and value.
@@ -844,7 +594,8 @@
    Grid: left zone · center zone · right zone.
    Harvested from Chrysalis ep1 landing-shell.css .statusbar.
    .rabble-statusbar-zone for each column.                         */
-.rabble-statusbar {
+.rabble-statusbar,
+.statusbar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: end;
@@ -1034,10 +785,9 @@
 
 .rabble-chat-bubble.is-entity {
   align-self: flex-start;
-  background: color-mix(in srgb, var(--rabble-cyan) 7%, transparent);
-  border: 1px solid var(--rabble-cyan);
-  color: var(--rabble-cyan);
-  text-shadow: 0 0 4px color-mix(in srgb, var(--rabble-cyan) 25%, transparent);
+  background: color-mix(in srgb, var(--rabble-magenta) 7%, transparent);
+  border: 1px solid var(--rabble-magenta);
+  color: var(--rabble-text);
   border-bottom-left-radius: 3px;
 }
 
@@ -1060,17 +810,14 @@
   gap: 10px;
   background: color-mix(in srgb, var(--rabble-surface) 75%, transparent);
   border: 1px solid var(--rabble-border);
-  border-radius: var(--rabble-radius-md);
+  border-bottom-width: 2px;
+  border-radius: var(--rabble-radius-edge);
   padding: 10px 14px;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 180ms ease;
 }
 
-.rabble-askbox-input:focus-within {
-  border-color: var(--rabble-accent);
-  box-shadow:
-    0 0 18px color-mix(in srgb, var(--rabble-accent) 25%, transparent),
-    inset 0 0 12px color-mix(in srgb, var(--rabble-accent) 5%, transparent);
-}
+/* One ring only: the container lights its bottom edge, the inner input draws nothing */
+.rabble-askbox-input:focus-within { border-bottom-color: var(--rabble-accent); }
 
 /* Bare text input inside an askbox */
 .rabble-askbox-input input,
@@ -1084,7 +831,10 @@
   color: var(--rabble-text);
   caret-color: var(--rabble-accent);
   letter-spacing: 0.04em;
+  box-shadow: none;
 }
+.rabble-askbox-input input:focus-visible,
+.rabble-askbox-input textarea:focus-visible { outline: none; box-shadow: none; }
 .rabble-askbox-input input::placeholder,
 .rabble-askbox-input textarea::placeholder { color: var(--rabble-muted); }
 
@@ -1110,10 +860,8 @@
   width: min(440px, 92vw);
   background: color-mix(in srgb, var(--rabble-bg) 95%, transparent);
   border: 1px solid var(--rabble-accent);
-  border-radius: var(--rabble-radius-md);
-  box-shadow:
-    0 0 28px var(--rabble-accent),
-    0 0 64px color-mix(in srgb, var(--rabble-accent) 25%, transparent);
+  border-top-width: 2px;
+  border-radius: var(--rabble-radius-edge);
   overflow: hidden;
   animation: modal-in 280ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
 }
@@ -1150,8 +898,8 @@
   width: min(310px, 78vw);
   padding: 14px 16px;
   border: 1px solid var(--rabble-border);
-  border-left: 2px solid var(--rabble-accent);
-  border-radius: var(--rabble-radius-md);
+  border-top: 2px solid var(--rabble-accent);
+  border-radius: var(--rabble-radius-edge);
   background: color-mix(in srgb, var(--rabble-surface) 88%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -1177,7 +925,6 @@
 .rabble-whisper-glyph {
   font-size: 15px;
   color: var(--rabble-accent);
-  text-shadow: 0 0 8px var(--rabble-accent);
 }
 
 .rabble-whisper-name {
@@ -1204,10 +951,9 @@
 
 .rabble-rail-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--aether-grad-a) 0%, var(--aether-grad-b) 100%);
+  background: var(--rabble-accent);
   transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1);
   width: 0%;
-  box-shadow: 0 0 calc(8px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-magenta) 50%, transparent);
 }
 
 /* ── .rabble-glitch-veil: CSS glitch layer ──────────────────────

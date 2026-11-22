@@ -39,11 +39,9 @@ p { color: var(--rabble-text); margin: 0 0 1em; }
 a {
   color: var(--rabble-cyan);
   text-decoration: none;
-  text-shadow: var(--rabble-glow-cyan-sm);
-  transition: color var(--rabble-t-fast, 120ms) var(--rabble-ease-snap),
-              text-shadow var(--rabble-t-fast, 120ms) var(--rabble-ease-snap);
+  transition: color var(--rabble-t-fast, 120ms) var(--rabble-ease-snap);
 }
-a:hover { color: var(--rabble-magenta); text-shadow: var(--rabble-glow-magenta-md); }
+a:hover { color: var(--rabble-magenta); }
 
 code, kbd, .mono {
   font-family: var(--rabble-font-mono);
@@ -67,8 +65,6 @@ hr {
   border: 0;
   height: 1px;
   background: var(--rabble-border);
-  box-shadow: var(--rabble-glow-magenta-sm);
-  opacity: 0.6;
   margin: 24px 0;
 }
 
@@ -77,11 +73,10 @@ hr {
   color: var(--rabble-void);
 }
 
-/* Focus ring: replaces browser default */
+/* Focus ring: replaces browser default. A plain 2px outline, no halo. */
 :focus-visible {
-  outline: 1px solid var(--rabble-cyan);
+  outline: 2px solid var(--rabble-cyan);
   outline-offset: 2px;
-  box-shadow: var(--rabble-glow-cyan-sm);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -93,8 +88,8 @@ hr {
   position: fixed; inset: 0; z-index: 10; pointer-events: none;
   background: repeating-linear-gradient(
     0deg,
-    color-mix(in srgb, var(--rabble-bg) 5%, transparent) 0px, color-mix(in srgb, var(--rabble-bg) 5%, transparent) 1px,
-    transparent 1px, transparent 3px
+    color-mix(in srgb, var(--rabble-bg) 8%, transparent) 0px, color-mix(in srgb, var(--rabble-bg) 8%, transparent) 1px,
+    transparent 1px, transparent 4px
   );
 }
 
@@ -121,7 +116,7 @@ hr {
   position: fixed; inset: 0; z-index: 10; pointer-events: none;
   background: repeating-linear-gradient(
     0deg,
-    color-mix(in srgb, var(--rabble-bg) 6%, transparent) 0px, color-mix(in srgb, var(--rabble-bg) 6%, transparent) 1px, transparent 1px, transparent 3px);
+    color-mix(in srgb, var(--rabble-bg) 8%, transparent) 0px, color-mix(in srgb, var(--rabble-bg) 8%, transparent) 1px, transparent 1px, transparent 4px);
   opacity: 0.9;
 }
 .vignette {
@@ -151,7 +146,6 @@ hr {
   background-size: 70px 50px;
   transform: rotateX(62deg); transform-origin: top center;
   animation: floor-drift 18s linear infinite;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--rabble-pink) 65%, transparent));
   mask-image: radial-gradient(ellipse at 50% 0%, black 35%, transparent 80%);
 }
 
@@ -190,32 +184,22 @@ hr {
    3. BRAND & TYPOGRAPHY
    ═══════════════════════════════════════════════════════════════ */
 
-/* Animated holographic gradient text. The wordmark is RaBbLE: never uppercased, never tracked out. */
-.rabble-brand-text {
-  background: linear-gradient(90deg, var(--aether-grad-a), var(--aether-grad-b), var(--rabble-violet), var(--aether-grad-a));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  background-size: 300%;
-  animation: rabble-holo 6s ease infinite;
-  font-family: var(--rabble-font-ui);
-  font-weight: 800;
-  letter-spacing: 0;
-  text-transform: none;
-  filter: drop-shadow(0 0 calc(18px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-magenta) calc(var(--aether-neon, 1) * 30%), transparent));
-}
-
-/* Static two-color gradient text */
+/* Wordmark text. The wordmark is RaBbLE: never uppercased, never tracked out.
+   Solid off-white with a 2px accent seam underneath; the one gradient wordmark
+   is .rabble-brand-flow. */
+.rabble-brand-text,
 .rabble-brand-text-2 {
-  background: linear-gradient(90deg, var(--aether-grad-a), var(--aether-grad-b));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--rabble-text);
   font-family: var(--rabble-font-ui);
-  font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
+  text-decoration: underline;
+  text-decoration-color: var(--rabble-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
 }
+.rabble-brand-text   { font-weight: 800; }
+.rabble-brand-text-2 { font-weight: 700; }
 
 .rabble-tagline {
   font-family: var(--rabble-font-hero);
