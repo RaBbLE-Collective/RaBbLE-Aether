@@ -6,7 +6,7 @@
 <title>Aether · Component gallery</title>
 <!-- Mounts one Aether component group per page load: gallery.html?c=<id>. Used by the 0.1.0 identity audit
      (RaBbLE-Grimoire/RaBbLE-Aether/RaBbLE-Aether-Identity-Audit-0.1.0.md).
-     Ids: buttons cards inputs status nav panels chat terminal type backgrounds tokens themes
+     Ids: buttons keys hard cards inputs status nav panels chat terminal type backgrounds tokens themes
      Serve: from RaBbLE-Aether run `python3 -m http.server 8081` and open /examples/gallery.html?c=buttons
      (falls back to ../dist/aether.css). Under dev-serve.sh the /aether/ route serves the same bundle. -->
 <style>
@@ -61,6 +61,50 @@ buttons: `
  <div class="g-cell"><span class="g-lab">accent tones via --rabble-accent (only .is-secondary reads it)</span><div style="display:flex;gap:12px">
   <button class="rabble-btn is-secondary rabble-accent-cyan">Cyan</button><button class="rabble-btn is-secondary rabble-accent-violet">Violet</button><button class="rabble-btn is-secondary rabble-accent-green">Green</button><button class="rabble-btn is-secondary rabble-accent-red">Red</button></div></div>
 </div>`,
+keys: `
+<div class="g-row">
+ <div class="g-cell"><span class="g-lab">old: .rabble-btn / -cyan / -ghost (unchanged)</span><div style="display:flex;gap:12px"><button class="rabble-btn">Flash</button><button class="rabble-btn rabble-btn-cyan">Connect</button><button class="rabble-btn rabble-btn-ghost">Cancel</button></div></div>
+ <div class="g-cell"><span class="g-lab">new: .rabble-btn-key / -cyan / -magenta / -ghost</span><div style="display:flex;gap:12px"><button class="rabble-btn-key" id="k-hover">Flash</button><button class="rabble-btn-key rabble-btn-key-cyan">Connect</button><button class="rabble-btn-key rabble-btn-key-magenta">Listen</button><button class="rabble-btn-key rabble-btn-key-ghost">Cancel</button></div></div>
+</div>
+<div class="g-row">
+ <div class="g-cell"><span class="g-lab">hover is a real pointer on Flash (screenshot); pressed (.is-pressed)</span><div style="display:flex;gap:12px"><button class="rabble-btn-key is-pressed">Pressed</button><button class="rabble-btn-key rabble-btn-key-cyan is-pressed">Pressed</button><button class="rabble-btn-key rabble-btn-key-ghost is-pressed">Pressed</button></div></div>
+ <div class="g-cell"><span class="g-lab">focus-visible (keyboard)</span><button class="rabble-btn-key" id="k-focus">Focused</button></div>
+ <div class="g-cell"><span class="g-lab">active (.is-active or aria-pressed) is the only glow</span><div style="display:flex;gap:12px"><button class="rabble-btn-key is-active">Armed</button><button class="rabble-btn-key rabble-btn-key-cyan is-active">Linked</button><button class="rabble-btn-key rabble-btn-key-magenta" aria-pressed="true">Listening</button></div></div>
+</div>
+<div class="g-row">
+ <div class="g-cell"><span class="g-lab">disabled</span><div style="display:flex;gap:12px"><button class="rabble-btn-key" disabled>Disabled</button><button class="rabble-btn-key rabble-btn-key-cyan" disabled>Disabled</button><button class="rabble-btn-key rabble-btn-key-ghost" disabled>Disabled</button><a class="rabble-btn-key" aria-disabled="true" href="#">Link</a></div></div>
+ <div class="g-cell"><span class="g-lab">invalid</span><div style="display:flex;gap:12px"><button class="rabble-btn-key" aria-invalid="true">Port busy</button><button class="rabble-btn-key rabble-btn-key-cyan is-invalid">No pocket</button></div></div>
+ <div class="g-cell"><span class="g-lab">sizes -sm / default / -lg</span><div style="display:flex;gap:12px;align-items:center"><button class="rabble-btn-key rabble-btn-key-sm">Small</button><button class="rabble-btn-key">Default</button><button class="rabble-btn-key rabble-btn-key-lg">Large</button></div></div>
+</div>
+<div class="g-row">
+ <div class="g-cell"><span class="g-lab">accent tones via --rabble-accent (hover edge and active)</span><div style="display:flex;gap:12px"><button class="rabble-btn-key rabble-accent-cyan is-active">Cyan</button><button class="rabble-btn-key rabble-accent-violet is-active">Violet</button><button class="rabble-btn-key rabble-accent-green is-active">Green</button><button class="rabble-btn-key rabble-accent-red is-active">Red</button></div></div>
+ <div class="g-cell"><span class="g-lab">scoped neon 0.3 on a wrapper (active glow follows)</span><div style="--aether-neon:.3;display:flex;gap:12px;padding:10px;border:1px dashed var(--rabble-border)"><button class="rabble-btn-key rabble-btn-key-cyan is-active">Dimmed</button></div></div>
+ <div class="g-cell"><span class="g-lab">anchor as key</span><a class="rabble-btn-key rabble-btn-key-cyan" href="#">Open Deck</a></div>
+</div>`,
+hard: `
+<div class="g-row">
+ <div class="g-cell" style="width:300px"><span class="g-lab">.rabble-card (old)</span><div class="rabble-card"><div class="rabble-card-title">Pocket</div><div class="rabble-card-body">Pendant. Calm.</div></div></div>
+ <div class="g-cell" style="width:300px"><span class="g-lab">.rabble-card-plate (rest, hover = edge, active)</span>
+  <div class="rabble-card-plate rabble-accent-cyan" id="p-hover"><div class="rabble-card-title">Pocket</div><div class="rabble-card-body">Pendant. Calm.</div></div>
+  <div class="rabble-card-plate rabble-accent-magenta is-active"><div class="rabble-card-title">Deck</div><div class="rabble-card-body">Active plate: edge and seam, no glow.</div></div>
+  <div class="rabble-card-plate rabble-accent-violet is-flat"><div class="rabble-card-title">Orbit</div><div class="rabble-card-body">Flat: seam only.</div></div></div>
+ <div class="g-cell" style="width:300px"><span class="g-lab">.rabble-tabs (selected, hover, disabled)</span>
+  <div class="rabble-tabs rabble-accent-cyan" role="tablist"><button class="rabble-tab" role="tab" aria-selected="true">Apps</button><button class="rabble-tab" role="tab" id="t-hover">Captures</button><button class="rabble-tab" role="tab">Debug</button><button class="rabble-tab" role="tab" disabled>Mesh</button></div>
+  <div class="rabble-card-body" style="padding:12px 0">Tab panel body.</div></div>
+</div>
+<div class="g-row" style="max-width:1000px">
+ <div class="g-cell" style="width:280px"><label class="rabble-field-label">.rabble-input-hard</label><input class="rabble-input-hard" placeholder="placeholder"></div>
+ <div class="g-cell" style="width:280px"><label class="rabble-field-label">focus (script)</label><input class="rabble-input-hard" id="h-focus" value="focused"></div>
+ <div class="g-cell" style="width:280px"><label class="rabble-field-label">.typing</label><input class="rabble-input-hard typing" value="typing"></div>
+ <div class="g-cell" style="width:280px"><label class="rabble-field-label">disabled</label><input class="rabble-input-hard" disabled value="disabled"></div>
+ <div class="g-cell" style="width:280px"><label class="rabble-field-label">invalid</label><input class="rabble-input-hard" aria-invalid="true" value="bad value"></div>
+ <div class="g-cell" style="width:280px"><label class="rabble-field-label">select</label><select class="rabble-input-hard"><option>calm</option><option>curious</option></select></div>
+ <div class="g-cell" style="width:280px"><label class="rabble-field-label">textarea</label><textarea class="rabble-input-hard" rows="2">text</textarea></div>
+ <div class="g-cell" style="width:280px"><label class="rabble-field-label">check / radio (off, on, disabled, invalid)</label><div style="display:flex;gap:14px;align-items:center"><input type="checkbox" class="rabble-check"><input type="checkbox" class="rabble-check" checked><input type="checkbox" class="rabble-check" disabled checked><input type="checkbox" class="rabble-check" aria-invalid="true"><input type="radio" name="r" class="rabble-radio"><input type="radio" name="r" class="rabble-radio rabble-accent-cyan" checked><input type="radio" class="rabble-radio" disabled></div></div>
+</div>
+<div class="g-row" style="max-width:640px"><div class="g-cell" style="width:100%"><span class="g-lab">.rabble-table (selected row, numeric column)</span>
+ <table class="rabble-table rabble-accent-cyan"><thead><tr><th>Organ</th><th>State</th><th class="is-num">Lag ms</th></tr></thead><tbody><tr><td>NeBuLA</td><td>calm</td><td class="is-num">12</td></tr><tr class="is-selected"><td>Pocket</td><td>curious</td><td class="is-num">240</td></tr><tr><td>sCoRE</td><td>calm</td><td class="is-num">38</td></tr></tbody></table></div></div>`,
+
 cards: `
 <div class="g-row">
  <div class="g-cell" style="width:300px"><span class="g-lab">.rabble-card (default)</span><div class="rabble-card" style="padding:20px"><div class="rabble-card-title">Aether</div><div class="rabble-card-body">Design system. Tokens, components, motion.</div></div></div>
@@ -72,6 +116,7 @@ cards: `
   <div class="rabble-card rabble-accent-cyan is-flat" style="padding:14px"><div class="rabble-card-title">flat</div></div>
   <div class="rabble-card rabble-accent-cyan is-raised" style="padding:14px"><div class="rabble-card-title">raised</div></div>
   <div class="rabble-card rabble-accent-cyan is-active" style="padding:14px"><div class="rabble-card-title">active</div></div></div>
+ <div class="g-cell" style="width:300px"><span class="g-lab">padding probe: no inline padding</span><div class="rabble-card" id="c-probe"><div class="rabble-card-title">Probe</div><div class="rabble-card-body">Padding comes from the stylesheet alone.</div></div></div>
  <div class="g-cell" style="width:300px"><span class="g-lab">hover target</span><div class="rabble-card" id="c-hover" style="padding:20px"><div class="rabble-card-title">Hover me</div><div class="rabble-card-body">Lift plus glow plus top bar.</div></div></div>
 </div>`,
 inputs: `
