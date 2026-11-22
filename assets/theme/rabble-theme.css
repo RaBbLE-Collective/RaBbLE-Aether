@@ -1,5 +1,5 @@
 /**
- * rabble-theme.css — Aether Theme Variants
+ * rabble-theme.css: Aether Theme Variants
  *
  * Requires: rabble-palette.css (loaded first via src/entry.css)
  *
@@ -26,7 +26,7 @@
  */
 
 /* ═══════════════════════════════════════════════════════════════
-   MUTED — "lights-off" low-glow preset
+   MUTED: "lights-off" low-glow preset
    --aether-neon: 0.2  → glows at 20% blur + 20% opacity
    Backgrounds shift toward desaturated navy; palette hues are
    preserved so the UI stays readable without being neon-blasted.
@@ -45,16 +45,16 @@
   --rabble-raised:  #141526;
   --rabble-border:  #1e1e30;
 
-  /* ── Text — soften, reduce contrast slightly ─────────────────── */
+  /* ── Text: soften, reduce contrast slightly ─────────────────── */
   --rabble-text:   #b8b6c8;
   --rabble-muted:  #6a6880;
   --rabble-dimmer: #3a3660;
 
-  /* ── Gradient poles — muted versions of the defaults ─────────── */
+  /* ── Gradient poles: muted versions of the defaults ─────────── */
   --aether-grad-a: #c42060;   /* muted magenta */
   --aether-grad-b: #009baa;   /* muted cyan    */
 
-  /* ── Palette neons — reduced but legible ─────────────────────── */
+  /* ── Palette neons: reduced but legible ─────────────────────── */
   --rabble-magenta: #c42060;
   --rabble-cyan:    #009baa;
   --rabble-violet:  #8840cc;
@@ -71,7 +71,7 @@
   --rabble-violet-40:  rgba(136, 64,  204, 0.40);
 }
 
-/* ── Convenience class alias — apply to :root or any wrapper ──── */
+/* ── Convenience class alias: apply to :root or any wrapper ──── */
 .aether-lights-off {
   --aether-neon: 0.2;
   --rabble-void:    #05050f;

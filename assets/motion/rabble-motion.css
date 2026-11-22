@@ -1,5 +1,5 @@
 /**
- * rabble-motion.css — RaBbLE Canonical Motion Library
+ * rabble-motion.css: RaBbLE Canonical Motion Library
  *
  * All keyframes and animation tokens for the Collective.
  * Import AFTER rabble-palette.css.
@@ -250,7 +250,7 @@
 .rabble-anim-glitch     { animation: rabble-glitch     0.4s steps(1) infinite; }
 
 /* ═══════════════════════════════════════════════════════════════
-   7. BRAND FLOW — cyan ↔ magenta text animation
+   7. BRAND FLOW: cyan ↔ magenta text animation
    ═══════════════════════════════════════════════════════════════ */
 
 @keyframes brand-harmony {
@@ -272,7 +272,7 @@
   }
 }
 
-/* Harmony flow — cyan chases magenta across a flowing gradient */
+/* Harmony flow: cyan chases magenta across a flowing gradient */
 @keyframes harmony-flow {
   0%, 100% { background-position: 0%; }
   50% { background-position: 100%; }
@@ -299,7 +299,7 @@
 .rabble-anim-brand-flow.slow { animation-duration: 11s; }
 .rabble-anim-brand-flow.fast { animation-duration: 4.5s; }
 
-/* Animated angle property for conic-gradient spin — no element rotation,
+/* Animated angle property for conic-gradient spin: no element rotation,
    only the gradient origin angle moves, so the mask ring stays rectangular. */
 @property --harmony-angle {
   syntax: '<angle>';
@@ -342,7 +342,7 @@
   }
 }
 
-/* Harmony line — 1px scrolling accent, colors always full-spectrum, no fade to void */
+/* Harmony line: 1px scrolling accent, colors always full-spectrum, no fade to void */
 .rabble-harmony-line {
   position: relative;
   overflow: hidden;
@@ -366,8 +366,8 @@
 .rabble-harmony-line.slow::after { animation-duration: 12s; }
 .rabble-harmony-line.fast::after { animation-duration: 6s; }
 
-/* Border harmony — spinning conic-gradient ring, mask clips to border only.
-   Uses @property so only the gradient angle animates — the mask ring stays
+/* Border harmony: spinning conic-gradient ring, mask clips to border only.
+   Uses @property so only the gradient angle animates: the mask ring stays
    rectangular and the element background is never affected. */
 .rabble-border-harmony {
   position: relative;
@@ -398,7 +398,7 @@
 .rabble-border-harmony.fast::before { animation-duration: 6s; }
 
 /* ═══════════════════════════════════════════════════════════════
-   8. SIGIL STATES — generalized from rd2-sigil-pulse (dock source)
+   8. SIGIL STATES: generalized from rd2-sigil-pulse (dock source)
    Used on any .rabble-sigil element (dock, entity indicators, etc.)
    .is-thinking = 800ms · .is-speaking = 400ms
    ═══════════════════════════════════════════════════════════════ */
@@ -415,7 +415,7 @@
   flex-shrink: 0;
   line-height: 1;
   transition: color 150ms ease, text-shadow 150ms ease;
-  /* Calm idle breathe — overridden by .is-thinking / .is-speaking below */
+  /* Calm idle breathe: overridden by .is-thinking / .is-speaking below */
   animation: rabble-sigil-breathe 4s ease-in-out infinite;
 }
 
@@ -430,7 +430,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   9. STAGGERED ENTRANCE — generalized from memberLineIn (panels source)
+   9. STAGGERED ENTRANCE: generalized from memberLineIn (panels source)
    Apply .rabble-stagger-in to a container; children animate in with
    :nth-child delays (80ms steps, up to 8 children by default).
    ═══════════════════════════════════════════════════════════════ */
@@ -464,7 +464,7 @@
 .rabble-stagger-in.fast > *:nth-child(8) { animation-delay: 280ms; }
 
 /* ═══════════════════════════════════════════════════════════════
-   10. GLITCH VEIL KEYFRAME — toggled by .rabble-glitch-veil.is-active
+   10. GLITCH VEIL KEYFRAME: toggled by .rabble-glitch-veil.is-active
    Class defined in rabble-components.css; keyframe lives here.
    ═══════════════════════════════════════════════════════════════ */
 
@@ -476,7 +476,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   11. CHROMATIC TEXT SHUDDER — generalized from word-shudder
+   11. CHROMATIC TEXT SHUDDER: generalized from word-shudder
    (Chrysalis ep1 RaBbLE-liminal.css:440 word-shudder).
    Toggled by .rabble-text-shudder.is-active in components.
    RGB-split: cyan one way, magenta the other, violet bloom.
@@ -498,7 +498,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   12. 3D PERSPECTIVE REVEAL — generalized from gv-reader-page-in
+   12. 3D PERSPECTIVE REVEAL: generalized from gv-reader-page-in
    (Chrysalis ep1 RaBbLE-Grimoire.css:119 gv-reader-page-in).
    Card/page entrance flip on the Y axis.
    ═══════════════════════════════════════════════════════════════ */
@@ -509,8 +509,8 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   13. SIGIL BREATHE — calm idle pulse for .rabble-sigil default state
-   (Chrysalis ep1 RaBbLE-liminal.css:103 lsb-breathe — opacity breathe).
+   13. SIGIL BREATHE: calm idle pulse for .rabble-sigil default state
+   (Chrysalis ep1 RaBbLE-liminal.css:103 lsb-breathe: opacity breathe).
    Gentle + slow so the resting sigil feels alive; .is-thinking /
    .is-speaking override the animation entirely (higher specificity).
    ═══════════════════════════════════════════════════════════════ */
