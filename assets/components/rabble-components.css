@@ -321,21 +321,11 @@
   font-weight: 900;
   letter-spacing: 0;
   text-transform: none;
-  background-image: linear-gradient(
-    90deg,
-    var(--aether-grad-b) calc(var(--aether-grad-hold) / 2),   /* half: only 0 to 50% shows at 200% size */
-    var(--rabble-violet)  26%,
-    var(--aether-grad-a)  calc(50% - var(--aether-grad-hold) / 2),
-    var(--aether-grad-a)  50%,
-    var(--rabble-violet)  72%,
-    var(--aether-grad-b) 100%
-  );
-  background-size: 200% 100%;
-  /* Static gradient position: brand-harmony animated background-position on
-     background-clip:text, which forces Skia to re-rasterize every frame.
-     background-position is not GPU-compositable. Static position + text-shadow
-     animation (brand-glow) gives the same animated color feel at zero CPU cost. */
-  background-position: 30% 50%;
+  /* Pole to pole across the whole word. OKLCH blends by hue, through violet, as the
+     entity's colour volume does; the sRGB line is the fallback. The position stays static:
+     animating background-position on clipped text re-rasterizes every frame, so brand-glow moves instead. */
+  background-image: linear-gradient(90deg, var(--aether-grad-b), var(--rabble-violet) 50%, var(--aether-grad-a));
+  background-image: linear-gradient(90deg in oklch, var(--aether-grad-b), var(--rabble-violet) 50%, var(--aether-grad-a));
   -webkit-background-clip: text;
           background-clip: text;
   -webkit-text-fill-color: transparent;
