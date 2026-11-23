@@ -103,7 +103,9 @@
 
   /* ── Instrument edges (default controls) ────────────────────── */
   --rabble-radius-hard: 0;
-  --rabble-radius-edge: 2px;     /* default for controls built on the key grammar */
+  --rabble-radius-edge: 2px;     /* controls, and anything inside a window */
+  --rabble-radius-window: 10px;  /* the outermost box: panel, card, terminal, dialog. Hyprland's own rounding. Not above 10 */
+  --rabble-ring-w: 2px;          /* the ring on the window in focus */
   --rabble-edge-w:      1px;
   --rabble-edge-press:  3px;     /* the resting bottom edge of a key; collapses to --rabble-edge-w when pressed */
 
@@ -164,7 +166,7 @@
      Override inline or via .rabble-accent-<name> modifiers.
      Default: magenta (primary identity colour). */
   --rabble-accent: var(--rabble-magenta);
-  --rabble-mark: var(--rabble-border);   /* a resting marker (card segment): neutral unless an accent class says what it is */
+  --rabble-mark: transparent;   /* a resting marker (card segment): none unless an accent class says what it is */
 
   /* ── The ladder: how active something is = how much accent it carries ── */
   /* From the VSCode Aether theme (hover 7, selected 16, focus 38, active 100). */

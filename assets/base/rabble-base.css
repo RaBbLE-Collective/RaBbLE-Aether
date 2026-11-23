@@ -54,7 +54,7 @@ pre {
   line-height: 1.8;
   background: var(--rabble-void);
   border: 1px solid var(--rabble-border);
-  border-radius: var(--rabble-radius-md);
+  border-radius: var(--rabble-radius-edge);
   padding: 16px 18px;
   overflow-x: auto;
   margin: 12px 0;

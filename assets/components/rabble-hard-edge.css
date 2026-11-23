@@ -392,3 +392,46 @@ select.rabble-input:focus {
 
 /* Raised: the plate gets a key-style 3px bottom edge instead of a drop shadow */
 .rabble-card.is-raised { border-bottom-width: var(--rabble-edge-press); }
+
+/* ═══════════════════════════════════════════════════════════════
+   WINDOW: round outside, hard inside
+   A corner inside a box should be the box's radius minus its padding. Our padding is larger than our radius, so
+   inside a window that is zero: controls and nested boxes are square. Only the outermost box is round.
+   The window in focus carries the flowing cyan and magenta ring (Hyprland's active border); the others a faint violet edge.
+   The ring is the border itself, painted under an opaque fill, so it follows the corner and survives scrolling.
+   ═══════════════════════════════════════════════════════════════ */
+
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) {
+  --rabble-fill: var(--rabble-raised);
+  border-radius: var(--rabble-radius-window);
+  border: var(--rabble-ring-w) solid transparent;
+  background:
+    linear-gradient(var(--rabble-fill), var(--rabble-fill)) padding-box,
+    linear-gradient(color-mix(in srgb, var(--rabble-violet) 14%, var(--rabble-border)), color-mix(in srgb, var(--rabble-violet) 14%, var(--rabble-border))) border-box;
+}
+.rabble-panel, .rabble-whisper { --rabble-fill: color-mix(in srgb, var(--rabble-surface) 78%, var(--rabble-bg)); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.rabble-terminal, .rabble-overlay-login { --rabble-fill: var(--rabble-bg); }
+
+/* Focus follows the pointer or the keyboard, as in the compositor. .is-focused pins it */
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper):is(:hover, :focus-within, .is-focused) {
+  background:
+    linear-gradient(var(--rabble-fill), var(--rabble-fill)) padding-box,
+    conic-gradient(from var(--harmony-angle) in oklch, var(--rabble-cyan), var(--rabble-violet) 25%, var(--rabble-magenta) 50%, var(--rabble-violet) 75%, var(--rabble-cyan)) border-box;
+  animation: harmony-spin 9s steps(135) infinite;   /* 15 steps a second: the eye reads flow, the page repaints a quarter as often */
+}
+@media (prefers-reduced-motion: reduce) { :is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) { animation: none !important; } }
+
+/* Inside a window: square, quiet, no ring of its own */
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) :is(.rabble-panel, .rabble-card, .rabble-terminal, pre) {
+  border: var(--rabble-edge-w) solid var(--rabble-border);
+  border-radius: var(--rabble-radius-edge);
+  background: var(--rabble-fill, var(--rabble-bg));
+  animation: none;
+}
+/* A card's marker and bevel belong to the square plate; on a round window the marker sits inside the corner */
+.rabble-card::before { left: var(--rabble-radius-window); top: calc(var(--rabble-ring-w) * -1); }
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) .rabble-card::before { left: calc(var(--rabble-edge-w) * -1); top: calc(var(--rabble-edge-w) * -1); }
+.rabble-card.is-active { background: linear-gradient(var(--rabble-fill), var(--rabble-fill)) padding-box, linear-gradient(var(--rabble-accent), var(--rabble-accent)) border-box; box-shadow: none; }
+.rabble-card.is-active { animation: none; }
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) .rabble-card.is-active { border-color: var(--rabble-accent); }
+.rabble-card.is-active::before { display: none; }
