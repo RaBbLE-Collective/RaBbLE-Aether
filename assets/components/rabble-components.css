@@ -43,14 +43,12 @@
 /* ═══════════════════════════════════════════════════════════════
    6. STATUS INDICATORS
    One chip grammar: square, mono caps, 1px edge in the chip colour, no fill.
-   .rabble-tag, .rabble-badge, .rabble-status-pill and .pill (and the
-   deprecated .rc-badge) are the same component; the tone comes from
+   .rabble-tag, .rabble-badge, .rabble-status-pill and .pill (and the) are the same component; the tone comes from
    --rabble-chip. Steady state does not glow or pulse; .is-live pulses.
    ═══════════════════════════════════════════════════════════════ */
 
 .rabble-tag,
 .rabble-badge,
-.rc-badge /* deprecated alias */,
 .rabble-status-pill,
 .pill {
   --rabble-chip: var(--rabble-magenta);
@@ -68,7 +66,7 @@
   white-space: nowrap;
 }
 
-.rabble-badge, .rc-badge /* deprecated alias */ { --rabble-chip: var(--rabble-accent); }
+.rabble-badge { --rabble-chip: var(--rabble-accent); }
 .rabble-status-pill { --rabble-chip: var(--rabble-cyan); }
 .pill               { --rabble-chip: var(--rabble-green); }
 
@@ -269,7 +267,7 @@
 
 .rabble-log-tag.ok   { color: var(--rabble-green); }
 .rabble-log-tag.warn { color: var(--rabble-yellow); }
-.rabble-log-tag.err  { color: var(--rabble-magenta); }
+.rabble-log-tag.err  { color: var(--rabble-red); }
 .rabble-log-tag.info { color: var(--rabble-cyan); }
 .rabble-log-tag.rbl  { color: var(--rabble-violet); }
 .rabble-log-tag.sys  { color: var(--rabble-muted); }
@@ -491,14 +489,12 @@
    Harvested from World (RaBbLE-panels.css, RaBbLE-dock.css,
    RaBbLE-account.css) + Chrysalis ep1 (RaBbLE-liminal.css,
    RaBbLE-landing-login.css, RaBbLE-landing-stage.css).
-   Legacy rc- and rd2- aliases at the bottom of this file.
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── .rabble-panel: glass surface + flowing border ring ─────────
    Glass container. Always pair with .rabble-border-harmony for the
-   conic-gradient ring. Successor to World .rc-panel.             */
-.rabble-panel,
-.rc-panel /* deprecated alias */ {
+   conic-gradient ring. */
+.rabble-panel {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -512,8 +508,7 @@
   /* Hard edge, no halo; the flowing ring comes from .rabble-border-harmony */
 }
 
-.rabble-panel + .rabble-panel,
-.rc-panel + .rc-panel {
+.rabble-panel + .rabble-panel {
   margin-top: var(--rabble-space-4);
 }
 
@@ -544,8 +539,7 @@
 /* ── .rabble-stat-row: label : value data pair ──────────────────
    Flex space-between. Mono for both label and value.
    Consolidates .rc-stat-row + .rc-stat-row__label/__value.       */
-.rabble-stat-row,
-.rc-stat-row /* deprecated alias */ {
+.rabble-stat-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -554,13 +548,11 @@
   border-bottom: 1px solid color-mix(in srgb, var(--rabble-border) 60%, transparent);
 }
 
-.rabble-stat-row:last-child,
-.rc-stat-row:last-child {
+.rabble-stat-row:last-child {
   border-bottom: none;
 }
 
-.rabble-stat-row-label,
-.rc-stat-row__label {
+.rabble-stat-row-label {
   font-family: var(--rabble-font-mono);
   font-size: 11px;
   letter-spacing: 0.05em;
@@ -569,8 +561,7 @@
   flex-shrink: 0;
 }
 
-.rabble-stat-row-value,
-.rc-stat-row__value {
+.rabble-stat-row-value {
   font-family: var(--rabble-font-mono);
   font-size: 13px;
   color: var(--rabble-text);
@@ -732,8 +723,7 @@
 /* ── .rabble-transmission: single-line truncating output ─────────
    Bar-mode dock line. Full text on title attr hover.
    Consolidates .rd2-transmission from World RaBbLE-dock.css.     */
-.rabble-transmission,
-.rd2-transmission /* deprecated alias */ {
+.rabble-transmission {
   flex: 1;
   min-width: 0;
   font-family: var(--rabble-font-mono);
@@ -1040,76 +1030,4 @@
    stagger delays drive entry timing while reveal-3d owns the transform. */
 .rabble-stagger-in > .rabble-reveal-3d {
   animation-name: rabble-reveal-3d;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   === LEGACY ALIASES: DEPRECATED (S356), remove after World P4 reassembly ===
-   Deprecated, kept so consumers do not break. Do not use in new code.
-   Selector aliases: .rc-panel, .rc-badge, .rc-stat-row (+ __label, __value),
-   .rd2-transmission. Use .rabble-panel, .rabble-badge, .rabble-stat-row,
-   .rabble-transmission. Token aliases: every --rc-* below maps to --rabble-*.
-   Used by (grep, S356): RaBbLE-World (world/css, world/js) and
-   RaBbLE-Chrysalis (ep1 and world-2026-06 copies); NeBuLA src/elements/doors.js
-   reads --rc-font-mono. No other member references them.
-   Token aliases map --rc-* to --rabble-* so existing World pages
-   that use World's unified.css rc-* tokens continue to resolve
-   even when loaded without World/unified.css.
-   ═══════════════════════════════════════════════════════════════ */
-
-:root {
-  /* Surface */
-  --rc-void:        var(--rabble-void);
-  --rc-surface:     var(--rabble-surface);
-  --rc-raised:      var(--rabble-raised);
-  --rc-border:      var(--rabble-border);
-
-  /* Text */
-  --rc-text:        var(--rabble-text);
-  --rc-muted:       var(--rabble-muted);
-
-  /* Accent palette */
-  --rc-accent-m:    var(--rabble-magenta);
-  --rc-accent-c:    var(--rabble-cyan);
-  --rc-accent-v:    var(--rabble-violet);
-  --rc-accent-p:    var(--rabble-pink);
-  --rc-accent-g:    var(--rabble-green);
-  --rc-accent-y:    var(--rabble-yellow);
-  --rc-accent-r:    var(--rabble-red);
-
-  /* Glass recipe */
-  --rc-glass-80:    var(--rabble-glass-80);
-  --rc-glass-78:    var(--rabble-glass-78);
-  --rc-blur:        blur(5px);
-  --rc-blur-light:  blur(3px);
-
-  /* Typography */
-  --rc-font-mono:   var(--rabble-font-mono);
-  --rc-font-ui:     var(--rabble-font-ui);
-  --rc-size-xs:     11px;
-  --rc-size-sm:     13px;
-  --rc-size-md:     15px;
-  --rc-size-lg:     18px;
-  --rc-size-xl:     24px;
-  --rc-size-2xl:    32px;
-
-  /* Spacing */
-  --rc-gap-xs:      4px;
-  --rc-gap-sm:      8px;
-  --rc-gap-md:      16px;
-  --rc-gap-lg:      24px;
-  --rc-gap-xl:      40px;
-
-  /* Transition */
-  --rc-ease:        cubic-bezier(0.16, 1, 0.3, 1);
-  --rc-dur-fast:    150ms;
-  --rc-dur-mid:     300ms;
-  --rc-dur-slow:    500ms;
-
-  /* Z-layers */
-  --rc-z-floor:     0;
-  --rc-z-panels:    10;
-  --rc-z-entity:    20;
-  --rc-z-dock:      30;
-  --rc-z-rail:      40;
-  --rc-z-overlay:   50;
 }
