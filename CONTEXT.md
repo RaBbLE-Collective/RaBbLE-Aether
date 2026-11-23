@@ -3,7 +3,7 @@
 ```
 epoch: 0 | status: active, build system live
 version: 0.1.0 (Genesis; CDN path /v0.1.0/)
-last session: 2026-11-11 (S324)
+last session: 2026-11-23 (S359)
 ```
 
 RaBbLE-Aether is the visual design system and canonical asset library for the RaBbLE Collective. Ships as a CDN-distributed CSS bundle. All member repos consume it — no local copies.
@@ -41,6 +41,7 @@ A single source for all visual tokens, animations, component classes, and SVG as
 | `dist/aether.css` | Dev build (built by `build:dev`/`build:watch` — what HTML pages link to) |
 | `dist/aether.min.css` | Production build (built by `npm run build` — CDN/Workers deploy target) |
 | `assets/logos/` | SVG assets |
+| `themes/` | Themes for native programs and `install.sh` (`themes/README.md`) |
 | `assets/entity/` | Entity visual reference images (doc-compare, reference) |
 | `RaBbLE-Entity-Visual-Spec.md` | Canonical entity visual identity spec |
 
@@ -71,7 +72,7 @@ npm run build                              # production build → dist/aether.mi
 | `prefers-reduced-motion` on harmony animations | **Pending** |
 | Entity visual spec + reference images | **Done** — `RaBbLE-Entity-Visual-Spec.md`, `assets/entity/` |
 | Icon assets populated | Future |
-| OS theme substrate (`themes/`) | **Done** — GTK3 synthwave skeleton, GTK4 overrides, Kvantum SVG, Firefox chrome CSS. Ansible in RaBbLE-OS wired to `aether_repo_root`. |
+| Native themes (`themes/`) | **Done** (S359): every native theme is here, with one installer (`themes/install.sh`, list in `themes/manifest`). RaBbLE-OS runs it. |
 
 ## Known Behaviours
 

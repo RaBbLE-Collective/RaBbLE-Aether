@@ -5,7 +5,7 @@
   <defs>
     <!-- Background void -->
     <radialGradient id="bg-glow" cx="50%" cy="50%" r="60%">
-      <stop offset="0%"   stop-color="#1a0030" stop-opacity="1"/>
+      <stop offset="0%"   stop-color="#1a1b2e" stop-opacity="1"/>
       <stop offset="100%" stop-color="#0a0010" stop-opacity="1"/>
     </radialGradient>
 
@@ -13,7 +13,7 @@
     <radialGradient id="glyph1-fill" cx="50%" cy="40%" r="70%">
       <stop offset="0%"   stop-color="#ff79c6"/>
       <stop offset="60%"  stop-color="#ff2d9b"/>
-      <stop offset="100%" stop-color="#bf0050"/>
+      <stop offset="100%" stop-color="#b11f6f"/>
     </radialGradient>
 
     <!-- Glyph 2: cyan fill -->

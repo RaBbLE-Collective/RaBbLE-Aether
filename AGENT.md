@@ -42,6 +42,7 @@ bash ../RaBbLE-Grimoire/spells/end-session.sh <feature-slug> "<note>"
 
 - **UI or visual work:** read `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Design-System.md` first; `python3 ../RaBbLE-Grimoire/spells/design-lint.py` must stay at 0 errors
 - **Palette:** `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Palette.md` is canonical — Aether publishes it, never reinvents it
+- **Native themes:** `themes/`, one list (`manifest`), one installer. Generated files say so on line 1
 - **No member-specific assets here.** Member repos reference Aether; Aether does not know about members.
 - **No hex values in code** — all color references must trace back to palette vars
 

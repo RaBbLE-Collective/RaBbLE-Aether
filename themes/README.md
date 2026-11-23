@@ -1,83 +1,28 @@
-# RaBbLE-Aether — Platform Themes
+# Aether on native programs
 
-Aether is the single source for the Collective's platform-level (OS/desktop/editor)
-themes. Member repos and RaBbLE-OS Ansible deploy these artifacts; they do not keep
-their own copies.
-
-| Path | What |
-|---|---|
-| `kvantum/` | Qt theme (Kvantum engine) — `RaBbLE-Aether.kvconfig` + `RaBbLE-Aether.svg` |
-| `vscodium/` | VSCodium color theme + workbench `custom.css` injection + manifest |
-| `gtk3/`, `gtk4/` | GTK theme CSS |
-| `firefox/` | Firefox `userChrome.css` / `userContent.css` |
-| `_palette/` | Recolor map + script (reproducible re-skin pipeline) |
-
-All colors trace to `../../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Palette.md` (13 hexes).
-
----
-
-## Kvantum theme — provenance & recolor pipeline
-
-The Kvantum theme is **not hand-authored**. It is a deterministic re-skin of an
-upstream theme so structure stays clean and updatable.
-
-- **Upstream:** [catppuccin/Kvantum](https://github.com/catppuccin/Kvantum) — **MIT License, (c) 2021 Catppuccin**.
-- **Pinned source commit:** `71105d224fef95dd023691303477ce3eea487457` (2025-12-27).
-- **Base flavor:** `themes/catppuccin-mocha-lavender/` (Mocha + lavender accent — Arc-Dark
-  structural lineage). The accent choice is irrelevant: we override it entirely.
-- **License obligation:** upstream MIT requires the copyright + permission notice be
-  retained. It is preserved here and in this attribution block. Our recolor is a
-  derivative work, redistributable under the Collective's terms with this notice intact.
-
-### How it's recolored
-
-`_palette/aether-kvantum.map` is an explicit `source-hex -> aether-hex` table
-covering every unique color in the Catppuccin Mocha base (backgrounds, surfaces,
-overlays, accent + rings, text, semantic red, shadow gradients, and the metallic
-slider-sheen grays). `_palette/recolor.sh`:
-
-1. Clones the pinned Catppuccin commit to a temp dir.
-2. Copies the lavender flavor's `.svg` + `.kvconfig` into `kvantum/` as
-   `RaBbLE-Aether.{svg,kvconfig}` (overwrites in place).
-3. Applies the map case-insensitively to both surfaces via a generated `sed` program.
-4. Post-pass: recolors the `[Focus]` marquee dashes to cyan and sets
-   `link.color` to cyan (link semantics, not the magenta accent).
-5. The `[GeneralColors]` block in the `.kvconfig` is then asserted to the exact
-   Aether role mapping (see `_palette/aether-kvantum.map` header comments).
-
-Regenerate the whole theme:
+Aether is one theme: the web bundle (`assets/`) and everything here. No member keeps its own copy.
 
 ```bash
-bash themes/_palette/recolor.sh
+bash install.sh apply                 # this account, no sudo
+sudo bash install.sh apply --system   # every account, and the login screen
+bash install.sh status | diff | list
+bash install.sh remove                # takes it off; files that were there before come back
 ```
 
-### QA gate (mandatory — run after any recolor)
+On RaBbLE-OS, `RaBbLE-OS-dotctl.sh apply aether` and the Ansible roles (`theming`, `gnome`, `sddm`) run the same installer; `RaBbLE-OS/apply-aether.sh` does all of it. Nothing is reloaded by the installer. Mako and Fuzzel include their file by name, so remove those lines from their configs if you remove the theme.
 
-Every `#rrggbb` in the SVG **must** be a subset of the 13 Aether palette hexes.
-Any other hex is an orphan (this is the check the old KvArcDark-derived theme failed —
-it leaked Arc grays like `#383c4a`, `#3176bf`, `#0582ff`).
+`manifest` is the only list of what goes where. Add a surface: put the files here, add a line.
 
-```bash
-grep -oE '#[0-9a-fA-F]{6}' kvantum/RaBbLE-Aether.svg | tr 'A-F' 'a-f' | sort -u
-```
+| Folder | What | Colours |
+|---|---|---|
+| `gtk3/` `gtk4/` | GTK and libadwaita | names from `palette.css` (generated) |
+| `qt/` `kde/` | Qt palette, KDE scheme, the settings that select them | generated whole |
+| `kvantum/` | Qt widget drawing; base Catppuccin (MIT, `LICENSE.upstream`), maintained here since S201 | synced |
+| `waybar/` `kitty/` `mako/` `fuzzel/` `zsh/` | bar style, and files their configs include | names (generated) |
+| `swayosd/` `yazi/` `firefox/` `vscodium/` | whole themes | synced |
+| `claude/` `plans/` | Claude Code, the Plan app | generated whole |
+| `sddm/` `plymouth/` `grub/` | login and boot. Plymouth and GRUB need initramfs and grub steps: RaBbLE-OS Ansible | synced; pictures rebuilt by `plymouth/build-assets.sh` |
 
-Expected output (10 of the 13 Aether hexes are used; the rest are reserved):
+Generated means: edit `RaBbLE-Grimoire/registry/palette` or `spells/aether_native.py`, then `python3 spells/palette.py apply`. Synced means the same command rewrites the values in place. Never type a hex.
 
-```
-#00f5ff  #0a0010  #12132a  #1a1b2e  #2a2840
-#6b6880  #bf5fff  #ff2d6a  #e8e6f0  #ff2d9b
-```
-
-The Aether palette (the only permitted colors):
-`#ff2d9b #00f5ff #bf5fff #ff79c6 #e8e6f0 #ff2d6a #50fa7b #f1fa8c #0a0010 #12132a #1a1b2e #2a2840 #6b6880`
-
----
-
-## VSCodium theme
-
-`vscodium/` holds the editor theme artifacts (migrated from RaBbLE-OS):
-`package.json` (extension manifest), `themes/RaBbLE-Aether-color-theme.json`
-(token colors), and `assets/custom.css` (workbench CSS injected by Ansible).
-RaBbLE-OS keeps only `config/vscodium/User/settings.json` (the selector that
-activates the theme). Deployment lives in
-`RaBbLE-OS/ansible/roles/apps/tasks/vscode.yml`, sourcing from `aether_repo_root`.
+What stays in RaBbLE-OS: behaviour (keybinds, layouts, module lists, timeouts), and the few colour lines inside niri, Hyprland and hyprlock configs, which `palette.py` keeps in step.

@@ -761,7 +761,7 @@
 
 .rabble-chat-bubble.is-user {
   align-self: flex-end;
-  background: color-mix(in srgb, var(--rabble-accent) 10%, transparent);
+  background: color-mix(in srgb, var(--rabble-accent) 10%, var(--rabble-raised));
   border: 1px solid var(--rabble-accent);
   color: var(--rabble-text);
   border-bottom-right-radius: 3px;
@@ -769,7 +769,7 @@
 
 .rabble-chat-bubble.is-entity {
   align-self: flex-start;
-  background: color-mix(in srgb, var(--rabble-magenta) 7%, transparent);
+  background: color-mix(in srgb, var(--rabble-magenta) var(--rabble-rung-hover), var(--rabble-raised));
   border: 1px solid var(--rabble-magenta);
   color: var(--rabble-text);
   border-bottom-left-radius: 3px;

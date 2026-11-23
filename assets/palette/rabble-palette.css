@@ -169,7 +169,8 @@
   --rabble-mark: transparent;   /* a resting marker (card segment): none unless an accent class says what it is */
 
   /* ── The ladder: how active something is = how much accent it carries ── */
-  /* From the VSCode Aether theme (hover 7, selected 16, focus 38, active 100). */
+  /* From the VSCode Aether theme (hover 7, selected 16, focus 38, active 100). Always over --rabble-raised, never over
+     transparent: straight on the void a magenta tint turns maroon (16% is #310726) and reads as red. */
   --rabble-rung-hover:    7%;
   --rabble-rung-selected: 16%;
   --rabble-rung-focus:    38%;
@@ -210,6 +211,10 @@
   --rabble-surface-70: color-mix(in srgb, var(--rabble-surface) 70%, transparent);   /* glass surface */
   --rabble-surface-85: color-mix(in srgb, var(--rabble-bg) 85%, transparent);        /* heavy glass / nav */
   --rabble-raised-85:  color-mix(in srgb, var(--rabble-raised) 85%, transparent);    /* card/input glass */
+
+  /* The poles as a flow, pole to pole through violet. OKLab, not OKLCH: between cyan and violet OKLCH leaves sRGB and clips to a visible band on a fill */
+  --rabble-flow-magenta-cyan: linear-gradient(90deg in oklab, var(--rabble-magenta), var(--rabble-violet) 50%, var(--rabble-cyan));
+  --rabble-flow-cyan-magenta: linear-gradient(90deg in oklab, var(--rabble-cyan), var(--rabble-violet) 50%, var(--rabble-magenta));
 
   /* Signature gradients (for consumers: Aether itself reads the poles) and glass */
   --rabble-gradient-primary: linear-gradient(135deg, var(--aether-grad-a) var(--aether-grad-hold), var(--aether-grad-mid));
