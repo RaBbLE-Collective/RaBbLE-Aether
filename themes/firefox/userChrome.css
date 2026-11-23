@@ -68,7 +68,7 @@
   --ra-pink:     #ff79c6;
   --ra-green:    #50fa7b;
   --ra-yellow:   #f1fa8c;
-  --ra-red:      #d60000;
+  --ra-red:      #ff2d4d;
   --ra-font-ui:   'Exo 2', 'Rajdhani', sans-serif;
   --ra-font-mono: 'Share Tech Mono', 'Space Mono', monospace;
   --focus-outline-color: var(--ra-magenta) !important;
@@ -496,7 +496,7 @@ menuseparator {
 }
 .findbar-textbox[status="notfound"] {
   border-color: var(--ra-red) !important;
-  background-color: rgba(214,0,0,0.12) !important;
+  background-color: rgba(255,45,77,0.12) !important;
 }
 .found-matches                          { color: var(--ra-cyan)   !important; }
 .findbar-find-status[status="notfound"] { color: var(--ra-red)    !important; }

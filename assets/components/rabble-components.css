@@ -75,7 +75,7 @@
 .rabble-tag-cyan    { --rabble-chip: var(--rabble-cyan); }
 .rabble-tag-violet  { --rabble-chip: var(--rabble-violet); }
 .rabble-tag-green   { --rabble-chip: var(--rabble-green); }
-.rabble-tag-red     { --rabble-chip: var(--rabble-red); color: var(--rabble-text); border-color: var(--rabble-red); }   /* a red edge, the word stays readable: red words are under 4:1 */
+.rabble-tag-red     { --rabble-chip: var(--rabble-red); color: var(--rabble-text); border-color: var(--rabble-red); }
 .rabble-tag-yellow  { --rabble-chip: var(--rabble-yellow); }
 .rabble-tag-pink    { --rabble-chip: var(--rabble-pink); }
 

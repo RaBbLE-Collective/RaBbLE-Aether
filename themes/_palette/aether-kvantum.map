@@ -35,7 +35,7 @@ cba6f7 bf5fff   # mauve                    -> violet
 cdd6f4 e8e6f0   # text -> primary text
 #
 # === Semantic ===
-f38ba8 d60000   # red    -> red
+f38ba8 ff2d4d   # red    -> red
 a6e3a1 50fa7b   # green  -> green   (if present)
 f9e2af f1fa8c   # yellow -> yellow  (if present)
 #

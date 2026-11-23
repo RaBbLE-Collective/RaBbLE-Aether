@@ -76,7 +76,7 @@
     },
     "semantic": {
       "error": {
-        "$value": "#d60000",
+        "$value": "#ff2d4d",
         "$type": "color",
         "$description": "Error / urgent — errors, destructive actions, critical alerts."
       },
