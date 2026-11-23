@@ -10,7 +10,7 @@
   "color": {
     "neon": {
       "magenta": {
-        "$value": "#ff2d78",
+        "$value": "#ff2d9b",
         "$type": "color",
         "$description": "Hot Magenta — primary RaBbLE signature. Borders, highlights, active elements, prompt accent."
       },
@@ -76,7 +76,7 @@
     },
     "semantic": {
       "error": {
-        "$value": "#e05c6f",
+        "$value": "#d60000",
         "$type": "color",
         "$description": "Error / urgent — errors, destructive actions, critical alerts."
       },
@@ -136,9 +136,9 @@
 
   "effect": {
     "glow": {
-      "magenta-sm": { "$value": "0 0 6px #ff2d78",  "$type": "shadow" },
-      "magenta-md": { "$value": "0 0 14px #ff2d78", "$type": "shadow" },
-      "magenta-lg": { "$value": "0 0 28px #ff2d78", "$type": "shadow" },
+      "magenta-sm": { "$value": "0 0 6px #ff2d9b",  "$type": "shadow" },
+      "magenta-md": { "$value": "0 0 14px #ff2d9b", "$type": "shadow" },
+      "magenta-lg": { "$value": "0 0 28px #ff2d9b", "$type": "shadow" },
       "cyan-sm":    { "$value": "0 0 6px #00f5ff",  "$type": "shadow" },
       "cyan-md":    { "$value": "0 0 14px #00f5ff", "$type": "shadow" },
       "violet-sm":  { "$value": "0 0 6px #bf5fff",  "$type": "shadow" },
@@ -146,17 +146,17 @@
     },
     "gradient": {
       "primary": {
-        "$value": "linear-gradient(135deg, #ff2d78, #bf5fff)",
+        "$value": "linear-gradient(135deg, #ff2d9b, #bf5fff)",
         "$type": "string",
         "$description": "Primary brand gradient — magenta to violet."
       },
       "scan": {
-        "$value": "linear-gradient(90deg, #ff2d78, #00f5ff)",
+        "$value": "linear-gradient(90deg, #ff2d9b, #00f5ff)",
         "$type": "string",
         "$description": "Scan-line gradient — magenta to cyan."
       },
       "holo": {
-        "$value": "linear-gradient(90deg, #ff2d78, #00f5ff, #bf5fff, #ff2d78)",
+        "$value": "linear-gradient(90deg, #ff2d9b, #00f5ff, #bf5fff, #ff2d9b)",
         "$type": "string",
         "$description": "Holographic gradient — animated via background-size 300%."
       }

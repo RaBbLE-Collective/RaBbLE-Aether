@@ -38,7 +38,7 @@
 @keyframes aether-ring-glow {
   0%,100% { box-shadow: 0 0 14px rgba(0,245,255,0.28); }
   33%     { box-shadow: 0 0 14px rgba(191,95,255,0.28); }
-  66%     { box-shadow: 0 0 14px rgba(255,45,120,0.28); }
+  66%     { box-shadow: 0 0 14px rgba(255,45,155,0.28); }
 }
 
 /* Flowing horizontal seam — slide a wide gradient sideways. */
@@ -62,13 +62,13 @@
   --ra-muted:    #9e9ab8;   /* readable on void */
   --ra-dim:      #6b6880;
   --ra-dimmer:   #3d3860;
-  --ra-magenta:  #ff2d78;
+  --ra-magenta:  #ff2d9b;
   --ra-cyan:     #00f5ff;
   --ra-violet:   #bf5fff;
   --ra-pink:     #ff79c6;
   --ra-green:    #50fa7b;
   --ra-yellow:   #f1fa8c;
-  --ra-red:      #e05c6f;
+  --ra-red:      #d60000;
   --ra-font-ui:   'Exo 2', 'Rajdhani', sans-serif;
   --ra-font-mono: 'Share Tech Mono', 'Space Mono', monospace;
   --focus-outline-color: var(--ra-magenta) !important;
@@ -109,7 +109,7 @@
 #tabs-newtab-button:hover,
 .tabs-newtab-button:hover {
   color:            var(--ra-magenta) !important;
-  background-color: rgba(255,45,120,0.12) !important;
+  background-color: rgba(255,45,155,0.12) !important;
 }
 
 /* Tab shell */
@@ -142,7 +142,7 @@
 
 /* Hover — magenta-leaning outline */
 .tabbrowser-tab:hover:not([selected]) .tab-background {
-  border-color: rgba(255,45,120,0.60) !important;
+  border-color: rgba(255,45,155,0.60) !important;
 }
 
 /* Active tab — bright static base border PLUS the rotating conic ring.
@@ -160,7 +160,7 @@
   padding:       2px !important;
   border-radius: 7px 7px 0 0 !important;
   background: conic-gradient(from var(--aether-angle),
-              #00f5ff, #bf5fff, #ff2d78, #00f5ff) !important;
+              #00f5ff, #bf5fff, #ff2d9b, #00f5ff) !important;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
   mask:         linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
   -webkit-mask-composite: xor !important;
@@ -177,7 +177,7 @@
   background: var(--ra-magenta) !important;
   height:     4px !important;
   box-shadow: 0 0 10px var(--ra-magenta),
-              0 0 24px rgba(255,45,120,0.55) !important;
+              0 0 24px rgba(255,45,155,0.55) !important;
 }
 
 /* Hover — faint cyan bar */
@@ -222,7 +222,7 @@
 }
 .tab-close-button:hover {
   color: var(--ra-magenta) !important;
-  background-color: rgba(255,45,120,0.16) !important;
+  background-color: rgba(255,45,155,0.16) !important;
 }
 
 /* ── 4. Navigation toolbar — void zone with a flowing seam ──────── */
@@ -230,12 +230,12 @@
  * with page content is a flowing cyan→violet→magenta seam (animated). */
 #nav-bar {
   --toolbarbutton-icon-fill:          var(--ra-muted) !important;   /* lifted from dim for contrast on the soft-navy bar */
-  --toolbarbutton-hover-background:   rgba(255,45,120,0.12) !important;
-  --toolbarbutton-active-background:  rgba(255,45,120,0.24) !important;
+  --toolbarbutton-hover-background:   rgba(255,45,155,0.12) !important;
+  --toolbarbutton-active-background:  rgba(255,45,155,0.24) !important;
   background-color: var(--ra-surface-soft) !important;
   border-top:    none !important;
-  border-bottom: 1px solid rgba(255,45,120,0.40) !important;
-  box-shadow:    0 2px 14px rgba(255,45,120,0.08) !important;
+  border-bottom: 1px solid rgba(255,45,155,0.40) !important;
+  box-shadow:    0 2px 14px rgba(255,45,155,0.08) !important;
   position:      relative !important;
   padding-block: 5px !important;
 }
@@ -247,7 +247,7 @@
   left: 0; right: 0; bottom: -1px !important;
   height:     2px !important;
   background: linear-gradient(90deg,
-              #00f5ff, #bf5fff, #ff2d78, #bf5fff, #00f5ff) !important;
+              #00f5ff, #bf5fff, #ff2d9b, #bf5fff, #00f5ff) !important;
   background-size: 200% 100% !important;
   animation:  aether-flow-x 6s linear infinite !important;
   pointer-events: none !important;
@@ -285,7 +285,7 @@
   padding:       1.5px !important;
   border-radius: 8px !important;
   background: conic-gradient(from var(--aether-angle),
-              #00f5ff, #bf5fff, #ff2d78, #00f5ff) !important;
+              #00f5ff, #bf5fff, #ff2d9b, #00f5ff) !important;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
   mask:         linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
   -webkit-mask-composite: xor !important;
@@ -317,7 +317,7 @@
 }
 .urlbarView-row[selected],
 .urlbarView-row:hover {
-  background-color: rgba(255,45,120,0.12) !important;
+  background-color: rgba(255,45,155,0.12) !important;
   border-radius:    4px !important;
 }
 .urlbarView-url    { color: var(--ra-cyan)   !important; }
@@ -332,12 +332,12 @@
 }
 .toolbarbutton-1:hover {
   color:            var(--ra-soft) !important;
-  background-color: rgba(255,45,120,0.12) !important;
+  background-color: rgba(255,45,155,0.12) !important;
 }
 .toolbarbutton-1:active,
 .toolbarbutton-1[open="true"] {
   color:            var(--ra-magenta) !important;
-  background-color: rgba(255,45,120,0.24) !important;
+  background-color: rgba(255,45,155,0.24) !important;
 }
 
 #unified-extensions-button { color: var(--ra-dim) !important; }
@@ -382,7 +382,7 @@ toolbarbutton.bookmark-item:hover,
   padding:       2px !important;
   border-radius: 8px !important;
   background: conic-gradient(from var(--aether-angle),
-              #00f5ff, #bf5fff, #ff2d78, #00f5ff) !important;
+              #00f5ff, #bf5fff, #ff2d9b, #00f5ff) !important;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
   mask:         linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
   -webkit-mask-composite: xor !important;
@@ -404,7 +404,7 @@ toolbarbutton.bookmark-item:hover,
 #sidebar-close-button { color: var(--ra-dim) !important; border-radius: 4px !important; }
 #sidebar-close-button:hover {
   color: var(--ra-magenta) !important;
-  background-color: rgba(255,45,120,0.12) !important;
+  background-color: rgba(255,45,155,0.12) !important;
 }
 #sidebar-splitter {
   background-color: transparent !important;
@@ -419,7 +419,7 @@ menupopup {
   --panel-text-color:       var(--ra-text) !important;
   --panel-border-color:     var(--ra-border) !important;
   background-color: var(--ra-raised) !important;
-  border:           1px solid rgba(255,45,120,0.30) !important;
+  border:           1px solid rgba(255,45,155,0.30) !important;
   border-radius:    8px !important;
   padding:          4px !important;
   box-shadow:       0 8px 32px rgba(0,0,0,0.80),
@@ -435,7 +435,7 @@ menuitem, menu {
 menuitem[disabled="true"], menu[disabled="true"] { color: var(--ra-dimmer) !important; }
 menuitem:hover, menuitem[_moz-menuactive="true"],
 menu:hover,    menu[_moz-menuactive="true"] {
-  background-color: rgba(255,45,120,0.14) !important;
+  background-color: rgba(255,45,155,0.14) !important;
   color:            var(--ra-text) !important;
 }
 menuseparator {
@@ -470,7 +470,7 @@ menuseparator {
   color:            var(--ra-cyan) !important;
 }
 #ContentSelectDropdown menuitem[_moz-menuactive="true"] {
-  background-color: rgba(255,45,120,0.14) !important;
+  background-color: rgba(255,45,155,0.14) !important;
   color:            var(--ra-text) !important;
 }
 #ContentSelectDropdown menuitem[disabled="true"] { color: var(--ra-dim) !important; }
@@ -496,7 +496,7 @@ menuseparator {
 }
 .findbar-textbox[status="notfound"] {
   border-color: var(--ra-red) !important;
-  background-color: rgba(224,92,111,0.12) !important;
+  background-color: rgba(214,0,0,0.12) !important;
 }
 .found-matches                          { color: var(--ra-cyan)   !important; }
 .findbar-find-status[status="notfound"] { color: var(--ra-red)    !important; }
@@ -538,6 +538,6 @@ notification-message[type="success"] { border-top-color: var(--ra-green)  !impor
   box-shadow:       0 8px 24px rgba(0,0,0,0.70) !important;
 }
 .downloadsPanelItem:hover {
-  background-color: rgba(255,45,120,0.10) !important;
+  background-color: rgba(255,45,155,0.10) !important;
   border-radius:    4px !important;
 }

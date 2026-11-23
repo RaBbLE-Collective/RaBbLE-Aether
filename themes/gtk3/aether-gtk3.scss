@@ -16,17 +16,17 @@ $raised:   #1a1b2e;
 $border:   #2a2840;
 $text:     #e8e6f0;
 $muted:    #6b6880;
-$magenta:  #ff2d78;
+$magenta:  #ff2d9b;
 $cyan:     #00f5ff;
 $violet:   #bf5fff;
 $pink:     #ff79c6;
 $green:    #50fa7b;
 $yellow:   #f1fa8c;
-$red:      #e05c6f;
+$red:      #d60000;
 
 // Derived (rgba of palette entries — no new hues)
-$magenta-dim:  rgba(255, 45, 120, 0.12);
-$magenta-mid:  rgba(255, 45, 120, 0.20);
+$magenta-dim:  rgba(255, 45, 155, 0.12);
+$magenta-mid:  rgba(255, 45, 155, 0.20);
 $cyan-dim:     rgba(0, 245, 255, 0.15);
 $violet-dim:   rgba(191, 95, 255, 0.12);
 $focus-ring:   rgba(0, 245, 255, 0.20);
@@ -68,12 +68,12 @@ headerbar {
     min-width: 20px;
     min-height: 20px;
 
-    &:hover  { background-color: $magenta-dim; border-color: rgba(255,45,120,0.35); color: $text; }
+    &:hover  { background-color: $magenta-dim; border-color: rgba(255,45,155,0.35); color: $text; }
     &:active { background-color: $magenta-mid; border-color: $magenta; color: $magenta; }
 
     &.titlebutton {
       padding: 2px; border-radius: 50%; min-width: 16px; min-height: 16px;
-      &.close     { background-color: $magenta; color: $bg; &:hover { box-shadow: 0 0 8px rgba(255,45,120,0.50); } }
+      &.close     { background-color: $magenta; color: $bg; &:hover { box-shadow: 0 0 8px rgba(255,45,155,0.50); } }
       &.minimize,
       &.maximize  { background-color: $border; color: $muted; &:hover { background-color: $violet-dim; border-color: $violet; color: $text; } }
     }
@@ -107,14 +107,14 @@ button {
 
   &.suggested-action {
     background-color: $magenta; border-color: $magenta; color: $bg; font-weight: bold;
-    &:hover { background-color: rgba(255,45,120,0.84); box-shadow: 0 0 10px rgba(255,45,120,0.45); }
+    &:hover { background-color: rgba(255,45,155,0.84); box-shadow: 0 0 10px rgba(255,45,155,0.45); }
   }
   &.destructive-action {
     background-color: $red; border-color: $red; color: $bg;
-    &:hover { background-color: rgba(224,92,111,0.82); }
+    &:hover { background-color: rgba(214,0,0,0.82); }
   }
   &:checked, &.toggle:checked { background-color: $cyan-dim; border-color: $cyan; color: $cyan; }
-  &.flat { background: transparent; border-color: transparent; &:hover { background-color: $magenta-dim; border-color: rgba(255,45,120,0.30); } }
+  &.flat { background: transparent; border-color: transparent; &:hover { background-color: $magenta-dim; border-color: rgba(255,45,155,0.30); } }
   &.link { background: none; border: none; color: $cyan; text-decoration: underline; padding: 0; &:hover { color: $violet; } }
 }
 
@@ -126,7 +126,7 @@ entry {
   &:focus    { border-color: $cyan; box-shadow: 0 0 0 2px $focus-ring; }
   &:disabled { background-color: $surface; color: $muted; opacity: 0.60; }
   &.warning  { border-color: $yellow; }
-  &.error    { border-color: $red; box-shadow: 0 0 0 2px rgba(224,92,111,0.18); }
+  &.error    { border-color: $red; box-shadow: 0 0 0 2px rgba(214,0,0,0.18); }
 }
 
 searchentry {
@@ -171,7 +171,7 @@ scrollbar slider {
 
 // ── Progress ──────────────────────────────────────────────────────────────────
 progressbar trough   { background-color: $surface; border-radius: 4px; min-height: 6px; }
-progressbar progress { background-color: $magenta; border-radius: 4px; min-height: 6px; box-shadow: 0 0 8px rgba(255,45,120,0.40); }
+progressbar progress { background-color: $magenta; border-radius: 4px; min-height: 6px; box-shadow: 0 0 8px rgba(255,45,155,0.40); }
 scale trough         { background-color: $surface; border-radius: 4px; min-height: 4px; }
 scale highlight      { background-color: $magenta; border-radius: 4px; }
 scale slider         { background-color: $magenta; border-radius: 50%; min-width: 14px; min-height: 14px; &:hover { background-color: $violet; } &:active { background-color: $cyan; } }

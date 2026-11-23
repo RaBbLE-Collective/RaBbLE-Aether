@@ -65,11 +65,11 @@ Expected output (10 of the 13 Aether hexes are used; the rest are reserved):
 
 ```
 #00f5ff  #0a0010  #12132a  #1a1b2e  #2a2840
-#6b6880  #bf5fff  #e05c6f  #e8e6f0  #ff2d78
+#6b6880  #bf5fff  #d60000  #e8e6f0  #ff2d9b
 ```
 
 The Aether palette (the only permitted colors):
-`#ff2d78 #00f5ff #bf5fff #ff79c6 #e8e6f0 #e05c6f #50fa7b #f1fa8c #0a0010 #12132a #1a1b2e #2a2840 #6b6880`
+`#ff2d9b #00f5ff #bf5fff #ff79c6 #e8e6f0 #d60000 #50fa7b #f1fa8c #0a0010 #12132a #1a1b2e #2a2840 #6b6880`
 
 ---
 

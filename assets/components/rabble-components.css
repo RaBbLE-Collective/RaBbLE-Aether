@@ -67,6 +67,7 @@
 }
 
 .rabble-badge { --rabble-chip: var(--rabble-accent); }
+.rabble-badge.rabble-accent-red { color: var(--rabble-text); border-color: var(--rabble-red); }
 .rabble-status-pill { --rabble-chip: var(--rabble-muted); }
 .pill               { --rabble-chip: var(--rabble-muted); }
 
@@ -74,7 +75,7 @@
 .rabble-tag-cyan    { --rabble-chip: var(--rabble-cyan); }
 .rabble-tag-violet  { --rabble-chip: var(--rabble-violet); }
 .rabble-tag-green   { --rabble-chip: var(--rabble-green); }
-.rabble-tag-red     { --rabble-chip: var(--rabble-red); }
+.rabble-tag-red     { --rabble-chip: var(--rabble-red); color: var(--rabble-text); border-color: var(--rabble-red); }   /* a red edge, the word stays readable: red words are under 4:1 */
 .rabble-tag-yellow  { --rabble-chip: var(--rabble-yellow); }
 .rabble-tag-pink    { --rabble-chip: var(--rabble-pink); }
 
@@ -268,7 +269,7 @@
 
 .rabble-log-tag.ok   { color: var(--rabble-green); }
 .rabble-log-tag.warn { color: var(--rabble-yellow); }
-.rabble-log-tag.err  { color: var(--rabble-red); }
+.rabble-log-tag.err  { color: var(--rabble-text); box-shadow: inset 0 0 0 1px var(--rabble-red); }
 .rabble-log-tag.info { color: var(--rabble-cyan); }
 .rabble-log-tag.rbl  { color: var(--rabble-magenta); }
 .rabble-log-tag.sys  { color: var(--rabble-muted); }

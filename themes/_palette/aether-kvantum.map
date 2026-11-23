@@ -26,7 +26,7 @@ a6adc8 6b6880   # subtext0    -> muted
 9399b2 6b6880   # overlay1 (inactive tab text) -> muted
 #
 # === Accent (lavender) and its rings ===
-b4befe ff2d78   # lavender (accent)        -> magenta (highlight/active)
+b4befe ff2d9b   # lavender (accent)        -> magenta (highlight/active)
 a5aee9 bf5fff   # lavender-dim (inactive)  -> violet  (inactive ring)
 b9c3fc bf5fff   # lavender link.visited    -> violet
 cba6f7 bf5fff   # mauve                    -> violet
@@ -35,7 +35,7 @@ cba6f7 bf5fff   # mauve                    -> violet
 cdd6f4 e8e6f0   # text -> primary text
 #
 # === Semantic ===
-f38ba8 e05c6f   # red    -> red
+f38ba8 d60000   # red    -> red
 a6e3a1 50fa7b   # green  -> green   (if present)
 f9e2af f1fa8c   # yellow -> yellow  (if present)
 #
