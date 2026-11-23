@@ -101,7 +101,7 @@
   }
   /* Pref type badges */
   td.cell-value[data-type="boolean"][value="true"]  { color: #50fa7b !important; }
-  td.cell-value[data-type="boolean"][value="false"] { color: #ff2d4d !important; }
+  td.cell-value[data-type="boolean"][value="false"] { color: #ff2d6a !important; }
   td.cell-value[data-type="number"]                 { color: #00f5ff !important; }
   td.cell-name { color: #bf5fff !important; }
   button {

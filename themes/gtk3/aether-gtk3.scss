@@ -22,7 +22,7 @@ $violet:   #bf5fff;
 $pink:     #ff79c6;
 $green:    #50fa7b;
 $yellow:   #f1fa8c;
-$red:      #ff2d4d;
+$red:      #ff2d6a;
 
 // Derived (rgba of palette entries — no new hues)
 $magenta-dim:  rgba(255, 45, 155, 0.12);
@@ -111,7 +111,7 @@ button {
   }
   &.destructive-action {
     background-color: $red; border-color: $red; color: $bg;
-    &:hover { background-color: rgba(255,45,77,0.82); }
+    &:hover { background-color: rgba(255,45,106,0.82); }
   }
   &:checked, &.toggle:checked { background-color: $cyan-dim; border-color: $cyan; color: $cyan; }
   &.flat { background: transparent; border-color: transparent; &:hover { background-color: $magenta-dim; border-color: rgba(255,45,155,0.30); } }
@@ -126,7 +126,7 @@ entry {
   &:focus    { border-color: $cyan; box-shadow: 0 0 0 2px $focus-ring; }
   &:disabled { background-color: $surface; color: $muted; opacity: 0.60; }
   &.warning  { border-color: $yellow; }
-  &.error    { border-color: $red; box-shadow: 0 0 0 2px rgba(255,45,77,0.18); }
+  &.error    { border-color: $red; box-shadow: 0 0 0 2px rgba(255,45,106,0.18); }
 }
 
 searchentry {

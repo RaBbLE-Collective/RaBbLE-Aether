@@ -63,7 +63,7 @@
   --rabble-dimmer:   #3d3860;   /* Decorative only: 1.9:1 on bg, never body text */
 
   /* ── Semantic ────────────────────────────────────────────────── */
-  --rabble-red:      #ff2d4d;   /* Error / urgent */
+  --rabble-red:      #ff2d6a;   /* Error / urgent */
   --rabble-green:    #50fa7b;   /* Success / clean */
   --rabble-yellow:   #f1fa8c;   /* Warning / staged */
 
