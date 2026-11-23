@@ -104,7 +104,7 @@
   /* ── Instrument edges (default controls) ────────────────────── */
   --rabble-radius-hard: 0;
   --rabble-radius-edge: 2px;     /* controls, and anything inside a window */
-  --rabble-radius-window: 10px;  /* the outermost box: panel, card, terminal, dialog. Hyprland's own rounding. Not above 10 */
+  --rabble-radius-window: 10px;  /* the outermost box: panel, card, terminal, dialog. outer edge, so 8 inside the ring. niri draws 12 outer, 10 inside: a panel stays under the window that holds it */
   --rabble-ring-w: 2px;          /* the ring on the window in focus */
   --rabble-edge-w:      1px;
   --rabble-edge-press:  3px;     /* the resting bottom edge of a key; collapses to --rabble-edge-w when pressed */
