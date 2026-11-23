@@ -1,0 +1,50 @@
+# {{ ansible_managed | default('RaBbLE-Aether') }}
+# GRUB as the Pocket Deck: deck.png is <nebula-deck> as NeBuLA draws it; the menu sits in its screen.
+# Source: boot/grub-theme.j2.in (edit that), positions from boot/build.mjs. k: pixels on a 1200-line screen become pixels on this one.
+{% set k = (rabble_grub_theme_body | default(16)) / 16 %}
+{% set body = (28 * k) | round | int %}{% set small = (22 * k) | round | int %}{% set term = (12 * k) | round | int %}
+desktop-image: "deck.png"
+desktop-image-scale-method: "stretch"
+desktop-color: "@@bg@@"
+title-text: ""
+message-color: "@@text@@"
+message-bg-color: "@@bg@@"
+terminal-font: "RaBbLE Term Regular {{ term }}"
+terminal-left: "@@TERM_X@@"
+terminal-top: "@@TERM_Y@@"
+terminal-width: "@@TERM_W@@"
+terminal-height: "@@TERM_H@@"
+terminal-border: "0"
+
++ boot_menu {
+  left = @@MENU_X@@
+  top = @@MENU_Y@@
+  width = @@MENU_W@@
+  height = @@MENU_H@@
+  item_font = "RaBbLE Mono Regular {{ body }}"
+  selected_item_font = "RaBbLE Mono Regular {{ body }}"
+  item_color = "@@muted@@"
+  selected_item_color = "@@text@@"
+  item_height = {{ (52 * k) | round | int }}
+  item_padding = {{ (18 * k) | round | int }}
+  item_spacing = {{ (6 * k) | round | int }}
+  item_icon_space = 0
+  icon_width = 0
+  icon_height = 0
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
++ progress_bar {
+  id = "__timeout__"
+  left = @@TIME_X@@
+  top = @@TIME_Y@@
+  width = @@TIME_W@@
+  height = {{ (26 * k) | round | int }}
+  font = "RaBbLE Mono Regular {{ small }}"
+  text = "@@TIMEOUT@@"
+  text_color = "@@text@@"
+  fg_color = "@@border@@"
+  bg_color = "@@bg@@"
+  border_color = "@@border@@"
+}

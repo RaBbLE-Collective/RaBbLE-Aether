@@ -21,7 +21,21 @@ On RaBbLE-OS, `RaBbLE-OS-dotctl.sh apply aether` and the Ansible roles (`theming
 | `waybar/` `kitty/` `mako/` `fuzzel/` `zsh/` | bar style, and files their configs include | names (generated) |
 | `swayosd/` `yazi/` `firefox/` `vscodium/` | whole themes | synced |
 | `claude/` `plans/` | Claude Code, the Plan app | generated whole |
-| `sddm/` `plymouth/` `grub/` | login and boot. Plymouth and GRUB need initramfs and grub steps: RaBbLE-OS Ansible | synced; pictures rebuilt by `plymouth/build-assets.sh` |
+| `boot/` | the one source of every boot picture: `boot.json` (knobs), `bootlog.json` (the log), `build.mjs`. See below | from the palette and Aether |
+| `plymouth/` `grub/` | written by `boot/build.mjs`; installed by RaBbLE-OS Ansible (initramfs, grub) | generated |
+| `qml/` | the login and lock picture, drawn live by NeBuLA: `AuthScreen`, `RabbleEntity`, `AuthPanel` | `Aether.qml` generated |
+| `sddm/` `lock/` | what login (SDDM) and lock (Quickshell) add to that picture: users, sessions, power, PAM | names |
+| `fonts/` | Orbitron, Exo 2, Share Tech Mono (OFL) for the surfaces above | |
+
+## Boot pictures
+
+```bash
+bash ../../RaBbLE-Grimoire/spells/boot-art.sh check    # is anything older than NeBuLA, Aether, the palette or boot.json?
+bash ../../RaBbLE-Grimoire/spells/boot-art.sh build    # redraw what is (45 s for everything)
+bash ../../RaBbLE-Grimoire/spells/boot-art.sh shots    # real GRUB, Plymouth, login and lock, in VMs and a headless compositor
+```
+
+The entity is NeBuLA's `src/ui/entity-face.js` everywhere: frames for Plymouth, live for login and lock. Its boot (rims, voids, eyes) is `FACE_BOOT` there.
 
 Generated means: edit `RaBbLE-Grimoire/registry/palette` or `spells/aether_native.py`, then `python3 spells/palette.py apply`. Synced means the same command rewrites the values in place. Never type a hex.
 

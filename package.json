@@ -4,6 +4,7 @@
   "description": "RaBbLE-Aether \u2014 unified design system and visual identity for the Collective",
   "type": "module",
   "scripts": {
+    "postbuild": "test -f themes/boot/build.mjs && node themes/boot/build.mjs --check || true",
     "build": "npm run build:min",
     "build:min": "npx esbuild src/entry.css --bundle --minify --outfile=dist/aether.min.css --sourcemap=linked --banner:css=\"/*! Aether $npm_package_version+$(git rev-parse --short HEAD 2>/dev/null || echo nogit) */\"",
     "build:dev": "npx esbuild src/entry.css --bundle --outfile=dist/aether.css --sourcemap --banner:css=\"/*! Aether $npm_package_version+$(git rev-parse --short HEAD 2>/dev/null || echo nogit) */\"",

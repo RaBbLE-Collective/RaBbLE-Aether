@@ -27,6 +27,9 @@ user   yazi       yazi/theme.toml                       ~/.config/yazi/theme.tom
 user   claude     claude/rabble-theme.json              ~/.claude/themes/rabble-theme.json
 user   firefox    firefox/userChrome.css                @firefox/chrome/userChrome.css
 user   firefox    firefox/userContent.css               @firefox/chrome/userContent.css
+user   lock       lock/                                 ~/.config/quickshell/rabble-lock/
+user   lock       qml/                                  ~/.config/quickshell/rabble-lock/aether/
+user   lock       fonts/                                ~/.config/quickshell/rabble-lock/aether/fonts/
 user   vscodium   vscodium/                             ~/.vscode-oss/extensions/RaBbLE-Collective.rabble-aether-theme-0.0.1/
 # system: for every account and the login screen; run as root. Plymouth, GRUB and the VSCodium ring need more than files: RaBbLE-OS Ansible.
 system gtk        gtk3/index.theme                      /usr/share/themes/RaBbLE-Aether/index.theme
@@ -38,3 +41,5 @@ system kvantum    kvantum/RaBbLE-Aether/                /usr/share/Kvantum/RaBbL
 system kde        kde/RaBbLE-Aether.colors              /usr/share/color-schemes/RaBbLE-Aether.colors
 system qt         qt/RaBbLE-Aether.conf                 /usr/share/qt6ct/colors/RaBbLE-Aether.conf
 system sddm       sddm/                                 /usr/share/sddm/themes/rabble-aether/
+system sddm       qml/                                  /usr/share/sddm/themes/rabble-aether/aether/
+system sddm       fonts/                                /usr/share/sddm/themes/rabble-aether/aether/fonts/
