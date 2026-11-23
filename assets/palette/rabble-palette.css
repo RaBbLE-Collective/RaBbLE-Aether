@@ -43,6 +43,7 @@
 :root {
   /* ── Neon intensity dial (0.0 – 1.0, default full neon) ──────── */
   --aether-neon: 1;
+  --aether-grad-hold: 18%;   /* how long a gradient stays on its pole before it blends */
 
   /* ── Core Neons (Primary Identity) ───────────────────────────── */
   --rabble-magenta:  #ff2d78;   /* Hot Magenta: primary signature */
@@ -174,6 +175,7 @@
   /* Poles */
   --aether-grad-a: var(--rabble-magenta);
   --aether-grad-b: var(--rabble-cyan);
+  --aether-grad-mid: color-mix(in srgb, var(--rabble-violet) 40%, var(--rabble-bg));   /* the dark valley between the poles: 3.1:1 against magenta, 8.3:1 against cyan */
   --rabble-void:   var(--rabble-bg);   /* Retired S320: alias, kept so consumers do not break */
 
   /* Glow shadows: blur = base * neon, opacity = neon * 100%. Active state only. */
@@ -201,9 +203,9 @@
   --rabble-raised-85:  color-mix(in srgb, var(--rabble-raised) 85%, transparent);    /* card/input glass */
 
   /* Signature gradients (for consumers: Aether itself reads the poles) and glass */
-  --rabble-gradient-primary: linear-gradient(135deg, var(--aether-grad-a), var(--rabble-violet));
-  --rabble-gradient-scan:    linear-gradient(90deg,  var(--aether-grad-a), var(--aether-grad-b));
-  --rabble-gradient-holo:    linear-gradient(90deg,  var(--aether-grad-a), var(--aether-grad-b), var(--rabble-violet), var(--aether-grad-a));
+  --rabble-gradient-primary: linear-gradient(135deg, var(--aether-grad-a) var(--aether-grad-hold), var(--aether-grad-mid));
+  --rabble-gradient-scan:    linear-gradient(90deg,  var(--aether-grad-a) var(--aether-grad-hold), var(--aether-grad-mid) 50%, var(--aether-grad-b) calc(100% - var(--aether-grad-hold)));
+  --rabble-gradient-holo:    linear-gradient(90deg,  var(--aether-grad-a), var(--aether-grad-mid) 25%, var(--aether-grad-b) 50%, var(--aether-grad-mid) 75%, var(--aether-grad-a));
   --rabble-glass-78: color-mix(in srgb, var(--rabble-surface) 78%, transparent);
   --rabble-glass-80: color-mix(in srgb, var(--rabble-raised)  80%, transparent);
 }

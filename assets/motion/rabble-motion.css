@@ -181,7 +181,6 @@
   }
 }
 
-/* Harmony flow: cyan chases magenta across a flowing gradient */
 @keyframes modal-in {
   from { opacity: 0; transform: translateY(10px) scale(0.97); }
   to   { opacity: 1; transform: none; }
@@ -240,6 +239,7 @@
 .rabble-harmony-line {
   position: relative;
   overflow: hidden;
+  min-height: 1px;   /* an empty line still draws */
 }
 .rabble-harmony-line::after {
   content: "";

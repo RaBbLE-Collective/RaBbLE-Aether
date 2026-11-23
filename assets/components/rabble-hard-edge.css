@@ -7,7 +7,8 @@
  * use site, so a wrapper that sets --aether-neon or --rabble-accent re-skins its keys.
  *
  *   Key      .rabble-btn   (neutral key, hover edge = accent, magenta by default)
- *            -cyan, -magenta, -ghost, -sm, -lg, -pill (rounded edge), .is-secondary / .secondary (quiet key)
+ *            -cyan, -magenta, -ghost, -sm, -lg, .is-secondary / .secondary (quiet key)
+ *            shapes: -soft (4px), -round (12px), -pill, -circle (icon key)
  *   Plate    .rabble-card  (-magenta | -cyan | -violet set the accent)
  *   Fields   .rabble-input, .rabble-check, .rabble-radio
  *   Tabs     .rabble-tabs > .rabble-tab
@@ -90,6 +91,15 @@
   border-color: var(--rabble-border);
   border-bottom-color: var(--rabble-accent);
 }
+
+/* Shapes: square is the default; rounding is opt-in. -pill is the third step */
+.rabble-btn-soft   { border-radius: var(--rabble-radius-sm); }
+.rabble-btn-round  { border-radius: var(--rabble-radius-lg); }
+.rabble-btn-circle { border-radius: 50%; width: 44px; height: 44px; padding: 0; }
+.rabble-btn-circle.rabble-btn-sm { width: 34px; height: 34px; padding: 0; }
+.rabble-btn-circle.rabble-btn-lg { width: 56px; height: 56px; padding: 0; }
+.rabble-btn-circle:active,
+.rabble-btn-circle.is-pressed { padding: 2px 0 0; }
 
 /* Sizes */
 .rabble-btn-sm { padding: 6px 14px; font-size: var(--rabble-fs-micro); }
