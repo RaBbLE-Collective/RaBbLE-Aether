@@ -164,6 +164,13 @@
      Override inline or via .rabble-accent-<name> modifiers.
      Default: magenta (primary identity colour). */
   --rabble-accent: var(--rabble-magenta);
+  --rabble-mark: var(--rabble-border);   /* a resting marker (card segment): neutral unless an accent class says what it is */
+
+  /* ── The ladder: how active something is = how much accent it carries ── */
+  /* From the VSCode Aether theme (hover 7, selected 16, focus 38, active 100). */
+  --rabble-rung-hover:    7%;
+  --rabble-rung-selected: 16%;
+  --rabble-rung-focus:    38%;
 }
 
 /* Derived colour tokens: computed from the neons and --aether-neon, never re-typed per theme.

@@ -51,7 +51,7 @@
 .rabble-badge,
 .rabble-status-pill,
 .pill {
-  --rabble-chip: var(--rabble-magenta);
+  --rabble-chip: var(--rabble-muted);   /* a label is neutral until a tone class gives it a meaning */
   display: inline-flex; align-items: center; gap: 6px;
   padding: 2px 8px;
   border: 1px solid color-mix(in srgb, var(--rabble-chip) 60%, transparent);
@@ -67,9 +67,10 @@
 }
 
 .rabble-badge { --rabble-chip: var(--rabble-accent); }
-.rabble-status-pill { --rabble-chip: var(--rabble-cyan); }
-.pill               { --rabble-chip: var(--rabble-green); }
+.rabble-status-pill { --rabble-chip: var(--rabble-muted); }
+.pill               { --rabble-chip: var(--rabble-muted); }
 
+.rabble-tag-magenta { --rabble-chip: var(--rabble-magenta); }
 .rabble-tag-cyan    { --rabble-chip: var(--rabble-cyan); }
 .rabble-tag-violet  { --rabble-chip: var(--rabble-violet); }
 .rabble-tag-green   { --rabble-chip: var(--rabble-green); }
@@ -80,7 +81,7 @@
 .rabble-status-dot,
 .pill .dot {
   width: 5px; height: 5px; border-radius: 50%;
-  background: var(--rabble-cyan);
+  background: var(--rabble-green);   /* running, as the editor marks a live process */
   flex-shrink: 0;
 }
 .pill .dot { background: var(--rabble-green); }
@@ -149,7 +150,7 @@
 .rabble-nav::after {
   content: '';
   position: absolute; bottom: -1px; left: 0; width: var(--rabble-space-5); height: 2px;
-  background: var(--rabble-accent);
+  background: var(--rabble-mark);
 }
 
 .rabble-nav-links {
@@ -231,9 +232,9 @@
 }
 
 .sb-pulse         { color: var(--rabble-muted); font-size: 10px; }
-.sb-pulse .sb-val { color: var(--rabble-cyan); }
+.sb-pulse .sb-val { color: var(--rabble-text); }
 .sb-uptime        { color: var(--rabble-muted); }
-.sb-uptime .sb-val { color: var(--rabble-magenta); }
+.sb-uptime .sb-val { color: var(--rabble-text); }
 
 @media (max-width: 700px) { .sb-hide-sm { display: none; } }
 @media (max-width: 400px) { .sb-hide-xs { display: none; } }
@@ -269,7 +270,7 @@
 .rabble-log-tag.warn { color: var(--rabble-yellow); }
 .rabble-log-tag.err  { color: var(--rabble-red); }
 .rabble-log-tag.info { color: var(--rabble-cyan); }
-.rabble-log-tag.rbl  { color: var(--rabble-violet); }
+.rabble-log-tag.rbl  { color: var(--rabble-magenta); }
 .rabble-log-tag.sys  { color: var(--rabble-muted); }
 
 .rabble-log-msg {
@@ -315,6 +316,7 @@
    text-transform: none + letter-spacing: 0 + font-weight: 900 are explicit brand constants ,
    "RaBbLE" is a brand artifact: never all-caps, never stretched, always heavy Orbitron. */
 .rabble-brand-flow {
+  width: fit-content;   /* the gradient runs across the word, not the column */
   font-family: var(--rabble-font-hero);
   font-weight: 900;
   letter-spacing: 0;
@@ -526,13 +528,13 @@
 }
 
 /* Accent shortcut modifiers: set the accent token for the card */
-.rabble-accent-magenta { --rabble-accent: var(--rabble-magenta); }
-.rabble-accent-cyan    { --rabble-accent: var(--rabble-cyan); }
-.rabble-accent-violet  { --rabble-accent: var(--rabble-violet); }
-.rabble-accent-pink    { --rabble-accent: var(--rabble-pink); }
-.rabble-accent-green   { --rabble-accent: var(--rabble-green); }
-.rabble-accent-yellow  { --rabble-accent: var(--rabble-yellow); }
-.rabble-accent-red     { --rabble-accent: var(--rabble-red); }
+.rabble-accent-magenta { --rabble-accent: var(--rabble-magenta); --rabble-mark: var(--rabble-magenta); }
+.rabble-accent-cyan    { --rabble-accent: var(--rabble-cyan); --rabble-mark: var(--rabble-cyan); }
+.rabble-accent-violet  { --rabble-accent: var(--rabble-violet); --rabble-mark: var(--rabble-violet); }
+.rabble-accent-pink    { --rabble-accent: var(--rabble-pink); --rabble-mark: var(--rabble-pink); }
+.rabble-accent-green   { --rabble-accent: var(--rabble-green); --rabble-mark: var(--rabble-green); }
+.rabble-accent-yellow  { --rabble-accent: var(--rabble-yellow); --rabble-mark: var(--rabble-yellow); }
+.rabble-accent-red     { --rabble-accent: var(--rabble-red); --rabble-mark: var(--rabble-red); }
 
 /* .rabble-badge lives in section 6 (one chip grammar). */
 
