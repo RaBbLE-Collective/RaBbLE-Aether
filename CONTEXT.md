@@ -44,7 +44,7 @@ A single source for all visual tokens, animations, component classes, and SVG as
 | `assets/entity/` | Entity visual reference images (doc-compare, reference) |
 | `RaBbLE-Entity-Visual-Spec.md` | Canonical entity visual identity spec |
 
-**Not yet reflected here (deferred, see audit):** `rabble.css` (root) is a second, hand-maintained entry point that drifts from `src/entry.css`; `assets/palette/` also carries `.json`/`.scss` mirrors of the token source.
+**Deferred:** `assets/palette/` still carries hand-kept `.json`/`.scss` mirrors of the tokens; nothing in the Collective reads them (S358). `rabble.css` and `npm run cast` are gone: `src/entry.css` is the only entry point.
 
 ## Build Scripts
 

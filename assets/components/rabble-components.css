@@ -791,11 +791,6 @@
   border-bottom-left-radius: 3px;
 }
 
-@keyframes void-msg-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
 /* Ask-box container: wraps label + input row */
 .rabble-askbox {
   display: flex;

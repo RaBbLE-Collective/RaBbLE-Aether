@@ -22,18 +22,8 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes rabble-fade-out {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-8px); }
-}
-
 @keyframes rabble-rise {
   from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes rabble-drop {
-  from { opacity: 0; transform: translateY(-24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -61,20 +51,6 @@
   50%       { transform: translateY(-6px); }
 }
 
-@keyframes rabble-drift {
-  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { transform: translate(var(--drift-x, 20px), var(--drift-y, -100px)) rotate(360deg); opacity: 0; }
-}
-
-@keyframes rabble-particle {
-  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-  10%  { opacity: 0.6; }
-  90%  { opacity: 0.6; }
-  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
-}
-
 @keyframes rabble-grid-advance {
   0%   { background-position: 0 0; }
   100% { background-position: 50px 50px; }
@@ -83,11 +59,6 @@
 @keyframes floor-drift {
   from { background-position: 0 0; }
   to   { background-position: 0 50px; }
-}
-
-@keyframes rabble-horizon-scroll {
-  0%   { background-position-y: 0; }
-  100% { background-position-y: 100px; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -101,11 +72,6 @@
   94%       { opacity: 1; }
   97%       { opacity: 0.6; }
   98%       { opacity: 1; }
-}
-
-@keyframes rabble-neon-flicker-hard {
-  0%, 89%, 91%, 93%, 100% { opacity: 1; }
-  90%, 92%                 { opacity: 0.1; }
 }
 
 @keyframes rabble-glow-pulse-magenta {
@@ -140,31 +106,6 @@
   50%       { opacity: 1;   transform: scale(1.15); }
 }
 
-@keyframes rabble-logo-pulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow:
-      0 0 calc(30px  * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-magenta) calc(var(--aether-neon, 1) * 100%), transparent),
-      0 0 calc(60px  * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-violet) calc(var(--aether-neon, 1) * 100%), transparent);
-  }
-  50% {
-    transform: scale(1.06);
-    box-shadow:
-      0 0 calc(50px  * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-magenta) calc(var(--aether-neon, 1) * 100%), transparent),
-      0 0 calc(100px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-violet) calc(var(--aether-neon, 1) * 100%), transparent);
-  }
-}
-
-@keyframes rabble-border-rotate {
-  from { --border-angle: 0deg; }
-  to   { --border-angle: 360deg; }
-}
-
-@keyframes rabble-header-sweep {
-  0%   { left: -100%; }
-  100% { left: 100%; }
-}
-
 /* ═══════════════════════════════════════════════════════════════
    4. SCREEN / CRT EFFECTS
    ═══════════════════════════════════════════════════════════════ */
@@ -172,25 +113,6 @@
 @keyframes rabble-scanline-travel {
   0%   { transform: translateY(-100%); }
   100% { transform: translateY(100%); }
-}
-
-@keyframes rabble-crt-noise {
-  0%   { transform: translate(0, 0); }
-  10%  { transform: translate(-1px, 1px); }
-  20%  { transform: translate(1px, -1px); }
-  30%  { transform: translate(-1px, -1px); }
-  40%  { transform: translate(1px, 1px); }
-  50%  { transform: translate(0, 1px); }
-  60%  { transform: translate(-1px, 0); }
-  70%  { transform: translate(1px, 0); }
-  80%  { transform: translate(0, -1px); }
-  90%  { transform: translate(1px, 1px); }
-  100% { transform: translate(0, 0); }
-}
-
-@keyframes rabble-star-twinkle {
-  0%, 100% { opacity: 0.4; }
-  50%       { opacity: 1; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -216,19 +138,6 @@
   40%       { clip-path: inset(50% 0 10% 0); transform: translate(2px, -1px); }
   60%       { clip-path: inset(5% 0 70% 0); transform: translate(-1px, 2px); }
   80%       { clip-path: inset(80% 0 5% 0); transform: translate(1px, -2px); }
-}
-
-@keyframes rabble-static {
-  0%, 100% { opacity: 1; }
-  20%       { opacity: 0.7; }
-  40%       { opacity: 0.9; }
-  60%       { opacity: 0.6; }
-  80%       { opacity: 0.85; }
-}
-
-@keyframes rabble-core-pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-  50%       { transform: translate(-50%, -50%) scale(1.5); opacity: 0.5; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -273,21 +182,6 @@
 }
 
 /* Harmony flow: cyan chases magenta across a flowing gradient */
-@keyframes harmony-flow {
-  0%, 100% { background-position: 0%; }
-  50% { background-position: 100%; }
-}
-
-@keyframes page-fade-out {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-8px); }
-}
-
-@keyframes overlay-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
 @keyframes modal-in {
   from { opacity: 0; transform: translateY(10px) scale(0.97); }
   to   { opacity: 1; transform: none; }

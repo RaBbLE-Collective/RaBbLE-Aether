@@ -6,14 +6,10 @@
  * (.is-active / aria-pressed / the focused field) and scales with --aether-neon at the
  * use site, so a wrapper that sets --aether-neon or --rabble-accent re-skins its keys.
  *
- * These ARE the default classes now. The old names map onto the same rules, so
- * existing markup keeps working unchanged:
- *
- *   Key      .rabble-btn  = .rabble-btn-key       (neutral key, hover edge = accent, magenta by default)
- *            .rabble-btn-cyan = -key-cyan, -ghost = -key-ghost, -sm = -key-sm, -lg = -key-lg,
- *            .is-secondary / .secondary = quiet key, .rabble-btn-pill = rounded edge
- *   Plate    .rabble-card = .rabble-card-plate    (.rabble-card-magenta | -cyan | -violet set the accent)
- *   Fields   .rabble-input = .rabble-input-hard, plus .rabble-check, .rabble-radio
+ *   Key      .rabble-btn   (neutral key, hover edge = accent, magenta by default)
+ *            -cyan, -magenta, -ghost, -sm, -lg, -pill (rounded edge), .is-secondary / .secondary (quiet key)
+ *   Plate    .rabble-card  (-magenta | -cyan | -violet set the accent)
+ *   Fields   .rabble-input, .rabble-check, .rabble-radio
  *   Tabs     .rabble-tabs > .rabble-tab
  *   Table    .rabble-table
  *
@@ -32,7 +28,6 @@
    KEY: matte button, bottom edge 3px that collapses when pressed
    ═══════════════════════════════════════════════════════════════ */
 
-.rabble-btn-key,
 .rabble-btn {
   --rabble-key-edge: var(--rabble-border);
   -webkit-appearance: none;
@@ -59,7 +54,6 @@
               color var(--rabble-t-fast) var(--rabble-ease-snap);
 }
 
-.rabble-btn-key:hover,
 .rabble-btn:hover {
   background: var(--rabble-surface);
   border-color: color-mix(in srgb, var(--rabble-accent) 45%, var(--rabble-border));
@@ -67,15 +61,12 @@
 }
 
 /* Pressed: the bottom edge collapses and the label sinks by the same amount, so the key keeps its height */
-.rabble-btn-key:active,
 .rabble-btn:active,
-.rabble-btn-key.is-pressed,
 .rabble-btn.is-pressed {
   border-bottom-width: var(--rabble-edge-w);
   padding-top: 12px;
 }
 
-.rabble-btn-key:focus-visible,
 .rabble-btn:focus-visible {
   outline: 2px solid var(--rabble-magenta);
   outline-offset: 2px;
@@ -83,20 +74,16 @@
 }
 
 /* Edge tones: the colour lives on the bottom edge only; the label stays off-white */
-.rabble-btn-key-cyan,
 .rabble-btn-cyan { --rabble-accent: var(--rabble-cyan);    --rabble-key-edge: var(--rabble-cyan); }
-.rabble-btn-key-magenta,
 .rabble-btn-magenta { --rabble-accent: var(--rabble-magenta); --rabble-key-edge: var(--rabble-magenta); }
 
 /* Ghost: no fill, the edge stays visible (consumers use it for toolbar buttons) */
-.rabble-btn-key-ghost,
 .rabble-btn-ghost {
   background: transparent;
   color: var(--rabble-text);
   border-color: var(--rabble-border);
   border-bottom-color: var(--rabble-border);
 }
-.rabble-btn-key-ghost:hover,
 .rabble-btn-ghost:hover {
   background: var(--rabble-surface);
   color: var(--rabble-text);
@@ -105,23 +92,15 @@
 }
 
 /* Sizes */
-.rabble-btn-key-sm,
 .rabble-btn-sm { padding: 6px 14px; font-size: var(--rabble-fs-micro); }
-.rabble-btn-key-sm:active,
 .rabble-btn-sm:active,
-.rabble-btn-key-sm.is-pressed,
 .rabble-btn-sm.is-pressed { padding-top: 8px; }
-.rabble-btn-key-lg,
 .rabble-btn-lg { padding: 14px 28px; font-size: var(--rabble-fs-body); }
-.rabble-btn-key-lg:active,
 .rabble-btn-lg:active,
-.rabble-btn-key-lg.is-pressed,
 .rabble-btn-lg.is-pressed { padding-top: 16px; }
 
 /* Active (latched on): accent edge all round plus the only glow in the set */
-.rabble-btn-key.is-active,
 .rabble-btn.is-active,
-.rabble-btn-key[aria-pressed="true"],
 .rabble-btn[aria-pressed="true"] {
   --rabble-key-glow:
     0 0 calc(14px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-accent) calc(var(--aether-neon, 1) * 40%), transparent);
@@ -130,18 +109,14 @@
 }
 
 /* Invalid: the edge turns red, nothing else moves */
-.rabble-btn-key[aria-invalid="true"],
 .rabble-btn[aria-invalid="true"],
-.rabble-btn-key.is-invalid,
 .rabble-btn.is-invalid {
   border-color: var(--rabble-red);
   --rabble-key-edge: var(--rabble-red);
 }
 
 /* Disabled: flat, dim, inert */
-.rabble-btn-key:disabled,
 .rabble-btn:disabled,
-.rabble-btn-key[aria-disabled="true"],
 .rabble-btn[aria-disabled="true"] {
   opacity: 0.45;
   cursor: not-allowed;
@@ -156,7 +131,6 @@
    Top seam = 1px bevel highlight; a short accent segment marks the owner.
    ═══════════════════════════════════════════════════════════════ */
 
-.rabble-card-plate,
 .rabble-card {
   position: relative;
   background: var(--rabble-raised);
@@ -167,7 +141,6 @@
   transition: border-color var(--rabble-t-fast) var(--rabble-ease-snap);
 }
 
-.rabble-card-plate::before,
 .rabble-card::before {
   content: '';
   position: absolute; top: calc(var(--rabble-edge-w) * -1); left: calc(var(--rabble-edge-w) * -1);
@@ -176,28 +149,23 @@
   transition: width var(--rabble-t-med) var(--rabble-ease-snap);
 }
 
-.rabble-card-plate:hover,
 .rabble-card:hover {
   border-color: color-mix(in srgb, var(--rabble-accent) 45%, var(--rabble-border));
 }
 
 /* Active: accent edge all round, inner line, the segment runs the full width. No glow on cards. */
-.rabble-card-plate.is-active,
 .rabble-card.is-active {
   border-color: var(--rabble-accent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rabble-accent) 35%, transparent);
 }
-.rabble-card-plate.is-active::before,
 .rabble-card.is-active::before { width: calc(100% + var(--rabble-edge-w) * 2); }
 
-.rabble-card-plate.is-flat,
 .rabble-card.is-flat { box-shadow: none; }
 
 /* ═══════════════════════════════════════════════════════════════
    FIELDS: hard-edge input, select, textarea, check, radio
    ═══════════════════════════════════════════════════════════════ */
 
-.rabble-input-hard,
 .rabble-input {
   -webkit-appearance: none;
   appearance: none;
@@ -215,43 +183,33 @@
   outline: none;
   transition: border-color var(--rabble-t-fast) var(--rabble-ease-snap);
 }
-.rabble-input-hard::placeholder,
 .rabble-input::placeholder { color: var(--rabble-muted); }
-.rabble-input-hard:hover,
 .rabble-input:hover { border-color: color-mix(in srgb, var(--rabble-accent) 30%, var(--rabble-border)); }
 
 /* Focus: the bottom edge lights, no halo. .typing moves it to the magenta pole. */
-.rabble-input-hard:focus,
 .rabble-input:focus,
-.rabble-input-hard:focus-visible,
 .rabble-input:focus-visible {
   outline: none;
   box-shadow: none;
   border-bottom-color: var(--rabble-cyan);
 }
-.rabble-input-hard.typing,
 .rabble-input.typing { border-bottom-color: var(--rabble-magenta); }
 
-.rabble-input-hard:disabled,
 .rabble-input:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   border-bottom-width: var(--rabble-edge-w);
 }
 
-.rabble-input-hard[aria-invalid="true"],
 .rabble-input[aria-invalid="true"],
-.rabble-input-hard.is-invalid,
 .rabble-input.is-invalid {
   border-color: var(--rabble-red);
   border-bottom-color: var(--rabble-red);
 }
 
-textarea.rabble-input-hard,
 textarea.rabble-input { min-height: 4.5em; resize: vertical; line-height: 1.5; }
 
 /* Select: a two-triangle caret drawn with gradients so it takes token colours */
-select.rabble-input-hard,
 select.rabble-input {
   padding-right: var(--rabble-space-6);
   cursor: pointer;
@@ -262,7 +220,6 @@ select.rabble-input {
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
 }
-select.rabble-input-hard:focus,
 select.rabble-input:focus {
   background-image:
     linear-gradient(45deg, transparent 50%, var(--rabble-cyan) 50%),
@@ -419,5 +376,4 @@ select.rabble-input:focus {
 .rabble-card-violet  { --rabble-accent: var(--rabble-violet); }
 
 /* Raised: the plate gets a key-style 3px bottom edge instead of a drop shadow */
-.rabble-card-plate.is-raised,
 .rabble-card.is-raised { border-bottom-width: var(--rabble-edge-press); }
