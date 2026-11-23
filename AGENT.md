@@ -5,7 +5,7 @@ Identity: Peer, not tool. See `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Identity.m
 
 ## Job
 
-RaBbLE-Aether is the visual design system and asset library for the Collective. It is the canonical source for SVG logos, icons, motion principles, and design tokens. All member repos derive their visual identity from Aether — they do not maintain their own copies of shared visual assets. Aether is currently a stub; its structure is established before assets accumulate.
+RaBbLE-Aether is the visual design system and asset library for the Collective. It is the canonical source for SVG logos, icons, motion principles, and design tokens. All member repos derive their visual identity from Aether — they do not maintain their own copies of shared visual assets.
 
 ## Where Things Are
 
@@ -40,6 +40,7 @@ bash ../RaBbLE-Grimoire/spells/end-session.sh <feature-slug> "<note>"
 
 ## Rules
 
+- **UI or visual work:** read `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Design-System.md` first; `python3 ../RaBbLE-Grimoire/spells/design-lint.py` must stay at 0 errors
 - **Palette:** `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Palette.md` is canonical — Aether publishes it, never reinvents it
 - **No member-specific assets here.** Member repos reference Aether; Aether does not know about members.
 - **No hex values in code** — all color references must trace back to palette vars
