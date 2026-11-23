@@ -12,6 +12,7 @@ RaBbLE-Aether is the visual design system and asset library for the Collective. 
 | Path | What |
 |---|---|
 | `CONTEXT.md` | Current state and structure plan |
+| `../RaBbLE-NeBuLA/gallery/` | See and tweak the look: every component and token, live (dev-serve, `/gallery/`) |
 | `assets/` | Visual assets — SVGs, logos, icons (populated as Aether grows) |
 | `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Palette.md` | Canonical color palette — source of truth |
 | `../RaBbLE-Grimoire/RaBbLE-Aether/RaBbLE-Aether-Architecture.md` | Design system spec |

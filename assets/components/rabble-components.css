@@ -323,11 +323,11 @@
   text-transform: none;
   background-image: linear-gradient(
     90deg,
-    var(--rabble-cyan)    0%,
-    var(--rabble-violet) 30%,
-    var(--rabble-magenta) 50%,
-    var(--rabble-violet) 70%,
-    var(--rabble-cyan)   100%
+    var(--aether-grad-b)   0%,
+    var(--rabble-violet)  30%,
+    var(--aether-grad-a)  50%,
+    var(--rabble-violet)  70%,
+    var(--aether-grad-b) 100%
   );
   background-size: 200% 100%;
   /* Static gradient position: brand-harmony animated background-position on

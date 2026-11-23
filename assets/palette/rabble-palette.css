@@ -12,7 +12,8 @@
  * Two configurable gradient poles:
  *   --aether-grad-a   Primary gradient stop  (default: magenta)
  *   --aether-grad-b   Secondary gradient stop (default: cyan)
- *   Changing these two vars re-skins all signature gradients.
+ *   .rabble-brand-flow reads them where it is used, so any wrapper can re-skin it. The
+ *   --rabble-gradient-* tokens resolve at :root and the theme scopes only.
  *
  * Manual neon intensity dial (0.0 – 1.0):
  *   --aether-neon     1.0 = full neon (current look), ~0.2 = barely-there
@@ -170,7 +171,7 @@
 :root,
 [data-aether="muted"],
 .aether-lights-off {
-  /* Poles: set either one on any wrapper to re-skin the signature gradients below it */
+  /* Poles */
   --aether-grad-a: var(--rabble-magenta);
   --aether-grad-b: var(--rabble-cyan);
   --rabble-void:   var(--rabble-bg);   /* Retired S320: alias, kept so consumers do not break */
@@ -199,7 +200,7 @@
   --rabble-surface-85: color-mix(in srgb, var(--rabble-bg) 85%, transparent);        /* heavy glass / nav */
   --rabble-raised-85:  color-mix(in srgb, var(--rabble-raised) 85%, transparent);    /* card/input glass */
 
-  /* Signature gradients (wordmark and Pocket ring only) and glass */
+  /* Signature gradients (for consumers: Aether itself reads the poles) and glass */
   --rabble-gradient-primary: linear-gradient(135deg, var(--aether-grad-a), var(--rabble-violet));
   --rabble-gradient-scan:    linear-gradient(90deg,  var(--aether-grad-a), var(--aether-grad-b));
   --rabble-gradient-holo:    linear-gradient(90deg,  var(--aether-grad-a), var(--aether-grad-b), var(--rabble-violet), var(--aether-grad-a));
