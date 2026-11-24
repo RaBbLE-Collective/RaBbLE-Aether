@@ -25,6 +25,8 @@ user   fuzzel     fuzzel/rabble-aether.ini              ~/.config/fuzzel/rabble-
 user   swayosd    swayosd/style.css                     ~/.config/swayosd/style.css
 user   yazi       yazi/theme.toml                       ~/.config/yazi/theme.toml
 user   claude     claude/rabble-theme.json              ~/.claude/themes/rabble-theme.json
+user   firefox    firefox/rabble-palette.css            @firefox/chrome/rabble-palette.css
+user   firefox    firefox/rabble-tokens.css             @firefox/chrome/rabble-tokens.css
 user   firefox    firefox/userChrome.css                @firefox/chrome/userChrome.css
 user   firefox    firefox/userContent.css               @firefox/chrome/userContent.css
 user   lock       lock/                                 ~/.config/quickshell/rabble-lock/

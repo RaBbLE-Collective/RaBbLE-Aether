@@ -19,7 +19,8 @@ On RaBbLE-OS, `RaBbLE-OS-dotctl.sh apply aether` and the Ansible roles (`theming
 | `qt/` `kde/` | Qt palette, KDE scheme, the settings that select them | generated whole |
 | `kvantum/` | Qt widget drawing; base Catppuccin (MIT, `LICENSE.upstream`), maintained here since S201 | synced |
 | `waybar/` `kitty/` `mako/` `fuzzel/` `zsh/` | bar style, and files their configs include | names (generated) |
-| `swayosd/` `yazi/` `firefox/` `vscodium/` | whole themes | synced |
+| `swayosd/` `yazi/` `vscodium/` | whole themes | synced |
+| `firefox/` | `rabble-tokens.css` gives each of Firefox's own design tokens its Aether role; `userChrome.css` and `userContent.css` hold only what no token moves. `python3 firefox/check.py` runs it in a throwaway headless Firefox and checks it | names (generated) |
 | `claude/` `plans/` | Claude Code, the Plan app | generated whole |
 | `boot/` | the one source of every boot picture: `boot.json` (knobs), `bootlog.json` (the log), `build.mjs`. See below | from the palette and Aether |
 | `plymouth/` `grub/` | written by `boot/build.mjs`; installed by RaBbLE-OS Ansible (initramfs, grub) | generated |
