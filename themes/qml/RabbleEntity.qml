@@ -54,7 +54,7 @@ Item {
     Canvas {
         id: canvas
         anchors.fill: parent
-        renderStrategy: Canvas.Threaded
+        renderStrategy: Canvas.Cooperative
         onPaint: {
             const ctx = getContext("2d")
             if (!root.face) { root.face = Face.createEntityFace({ poles: [String(Aether.cyan), String(Aether.magenta)], glow: false, motes: 0 }); root.face.setPose(root.pose); root.face.step(0.01) }

@@ -1,0 +1,149 @@
+# rabble-static.script: the RaBbLE boot splash that does not move. Source: boot/rabble-static.script.in (edit that).
+# One picture, drawn once: no refresh function, so the daemon does no work while the system starts. It is the diagnosis and
+# fallback theme: if the animated one stalls the boot, this one shows whether Plymouth itself or the animation is the cause.
+# Prompts and systemd messages are live text, as in rabble-aether.
+
+# Written by RaBbLE-Aether/themes/boot/build.mjs from boot.json, bootlog.json and the palette. Edit those, not this block.
+magenta.r = 1.0000; magenta.g = 0.1765; magenta.b = 0.6078;   # #ff2d9b
+cyan.r = 0.0000; cyan.g = 0.9608; cyan.b = 1.0000;   # #00f5ff
+violet.r = 0.7490; violet.g = 0.3725; violet.b = 1.0000;   # #bf5fff
+pink.r = 1.0000; pink.g = 0.4745; pink.b = 0.7765;   # #ff79c6
+bg.r = 0.0392; bg.g = 0.0000; bg.b = 0.0627;   # #0a0010
+surface.r = 0.0706; surface.g = 0.0745; surface.b = 0.1647;   # #12132a
+raised.r = 0.1020; raised.g = 0.1059; raised.b = 0.1804;   # #1a1b2e
+border.r = 0.1647; border.g = 0.1569; border.b = 0.2510;   # #2a2840
+text.r = 0.9098; text.g = 0.9020; text.b = 0.9412;   # #e8e6f0
+muted.r = 0.4196; muted.g = 0.4078; muted.b = 0.5020;   # #6b6880
+dimmer.r = 0.2392; dimmer.g = 0.2196; dimmer.b = 0.3765;   # #3d3860
+red.r = 1.0000; red.g = 0.1765; red.b = 0.4157;   # #ff2d6a
+green.r = 0.3137; green.g = 0.9804; green.b = 0.4824;   # #50fa7b
+yellow.r = 0.9451; yellow.g = 0.9804; yellow.b = 0.5490;   # #f1fa8c
+INTRO_N = 59;
+LOOP_N = 58;
+BLINK_N = 5;
+BLINK_EVERY = 2;
+INTRO_FPS = 15;
+LOOP_FPS = 12;
+ENTITY_W = 520;
+ENTITY_H = 551;
+CUT_X = 10;
+CUT_Y = 94;
+VOIDS_0 = 1.3;
+VOIDS_1 = 1.75;
+EYES_0 = 1.8;
+EYES_1 = 2.95;
+END = 3.9;
+BOOT_X = 0.25;
+BOOT_Y = 0.5;
+REST_X = 0.5;
+REST_Y = 0.4;
+COL_X = 0.64;
+WM_Y = 0.36;
+WM_N = 28;
+BAR_W = 560;
+BAR_H = 5;
+LOG_Y = 0.64;
+LOG_SHOWN = 7;
+LOG_H = 26;
+LOG_N = 15;
+SLIDE_S = 1.1;
+SCRIM_Y = 0.23;
+log_at[0] = 0.00;
+log_at[1] = 0.05;
+log_at[2] = 0.15;
+log_at[3] = 0.23;
+log_at[4] = 1.35;
+log_at[5] = 1.36;
+log_at[6] = 1.75;
+log_at[7] = 1.80;
+log_at[8] = 1.88;
+log_at[9] = 2.95;
+log_at[10] = 3.25;
+log_at[11] = 3.90;
+log_at[12] = 4.80;
+log_at[13] = 5.90;
+log_at[14] = 7.30;
+
+Window.SetBackgroundTopColor(bg.r, bg.g, bg.b);
+Window.SetBackgroundBottomColor(bg.r, bg.g, bg.b);
+W = Window.GetWidth();
+H = Window.GetHeight();
+scale = W / 1920.0;
+fun px(v) { return Math.Int(v * global.scale); }
+fun load(name) {
+  local.img = Image(name);
+  if (global.scale != 2) {
+    local.w = Math.Int(img.GetWidth() * global.scale / 2);
+    local.h = Math.Int(img.GetHeight() * global.scale / 2);
+    if (w < 1) w = 1;
+    if (h < 1) h = 1;
+    img = img.Scale(w, h);
+  }
+  return img;
+}
+
+bg_img = Image("assets/bg.png");
+if (bg_img.GetWidth() != W || bg_img.GetHeight() != H) bg_img = bg_img.Scale(W, H);
+bg_sprite = Sprite(bg_img);
+bg_sprite.SetPosition(0, 0, 1);
+
+# the entity at rest where the login screen draws it, the light under it at full
+ew = px(ENTITY_W);
+eh = px(ENTITY_H);
+x = Math.Int(W * REST_X - ew / 2);
+y = Math.Int(H * REST_Y - eh / 2);
+motes = Sprite(load("assets/light-motes.png"));
+motes.SetPosition(x, y, 7);
+glow_p = Sprite(load("assets/light-portals.png"));
+glow_p.SetPosition(x, y, 8);
+glow_p.SetOpacity(0.9);
+glow_e = Sprite(load("assets/light-eyes.png"));
+glow_e.SetPosition(x, y, 9);
+glow_e.SetOpacity(0.92);
+entity = Sprite(load("frames/loop-000.png"));
+entity.SetPosition(x + px(CUT_X), y + px(CUT_Y), 10);
+
+font = "JetBrains Mono " + Math.Int(12 * scale);
+message = Sprite();
+panel_src = load("assets/panel.png");
+panel = Sprite(panel_src);
+panel_x = Math.Int((W - panel_src.GetWidth()) / 2);
+panel_y = Math.Int(H * 0.66);
+panel.SetPosition(panel_x, panel_y, 200);
+panel.SetOpacity(0);
+prompt = Sprite();
+entry = Sprite();
+fun ask(text_prompt, text_entry) {
+  local.a = Image.Text(text_prompt, cyan.r, cyan.g, cyan.b, 1, font);
+  local.b = Image.Text(text_entry, text.r, text.g, text.b, 1, font);
+  panel.SetOpacity(1);
+  prompt.SetImage(a);
+  prompt.SetPosition(Math.Int((W - a.GetWidth()) / 2), panel_y + px(38), 201);
+  prompt.SetOpacity(1);
+  entry.SetImage(b);
+  entry.SetPosition(Math.Int((W - b.GetWidth()) / 2), panel_y + px(86), 201);
+  entry.SetOpacity(1);
+}
+fun on_password(text_prompt, bullets) {
+  local.marks = " ";
+  for (i = 0; i < bullets; i++) marks = marks + "* ";
+  if (text_prompt == "") text_prompt = "Passphrase";
+  ask(text_prompt, marks);
+}
+fun on_question(text_prompt, answer) { ask(text_prompt, answer + " "); }
+fun on_normal() {
+  panel.SetOpacity(0);
+  prompt.SetOpacity(0);
+  entry.SetOpacity(0);
+}
+fun on_message(m) {
+  if (m == "") { message.SetOpacity(0); return; }
+  local.m_img = Image.Text(m, text.r, text.g, text.b, 1, font);
+  message.SetImage(m_img);
+  message.SetPosition(Math.Int((W - m_img.GetWidth()) / 2), Math.Int(H * 0.92), 42);
+  message.SetOpacity(1);
+}
+Plymouth.SetMessageFunction(on_message);
+Plymouth.SetDisplayPasswordFunction(on_password);
+Plymouth.SetDisplayQuestionFunction(on_question);
+Plymouth.SetDisplayNormalFunction(on_normal);

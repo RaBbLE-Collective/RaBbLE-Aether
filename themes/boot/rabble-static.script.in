@@ -1,0 +1,90 @@
+# rabble-static.script: the RaBbLE boot splash that does not move. Source: boot/rabble-static.script.in (edit that).
+# One picture, drawn once: no refresh function, so the daemon does no work while the system starts. It is the diagnosis and
+# fallback theme: if the animated one stalls the boot, this one shows whether Plymouth itself or the animation is the cause.
+# Prompts and systemd messages are live text, as in rabble-aether.
+
+@@GENERATED@@
+
+Window.SetBackgroundTopColor(bg.r, bg.g, bg.b);
+Window.SetBackgroundBottomColor(bg.r, bg.g, bg.b);
+W = Window.GetWidth();
+H = Window.GetHeight();
+scale = W / 1920.0;
+fun px(v) { return Math.Int(v * global.scale); }
+fun load(name) {
+  local.img = Image(name);
+  if (global.scale != 2) {
+    local.w = Math.Int(img.GetWidth() * global.scale / 2);
+    local.h = Math.Int(img.GetHeight() * global.scale / 2);
+    if (w < 1) w = 1;
+    if (h < 1) h = 1;
+    img = img.Scale(w, h);
+  }
+  return img;
+}
+
+bg_img = Image("assets/bg.png");
+if (bg_img.GetWidth() != W || bg_img.GetHeight() != H) bg_img = bg_img.Scale(W, H);
+bg_sprite = Sprite(bg_img);
+bg_sprite.SetPosition(0, 0, 1);
+
+# the entity at rest where the login screen draws it, the light under it at full
+ew = px(ENTITY_W);
+eh = px(ENTITY_H);
+x = Math.Int(W * REST_X - ew / 2);
+y = Math.Int(H * REST_Y - eh / 2);
+motes = Sprite(load("assets/light-motes.png"));
+motes.SetPosition(x, y, 7);
+glow_p = Sprite(load("assets/light-portals.png"));
+glow_p.SetPosition(x, y, 8);
+glow_p.SetOpacity(0.9);
+glow_e = Sprite(load("assets/light-eyes.png"));
+glow_e.SetPosition(x, y, 9);
+glow_e.SetOpacity(0.92);
+entity = Sprite(load("frames/loop-000.png"));
+entity.SetPosition(x + px(CUT_X), y + px(CUT_Y), 10);
+
+font = "JetBrains Mono " + Math.Int(12 * scale);
+message = Sprite();
+panel_src = load("assets/panel.png");
+panel = Sprite(panel_src);
+panel_x = Math.Int((W - panel_src.GetWidth()) / 2);
+panel_y = Math.Int(H * 0.66);
+panel.SetPosition(panel_x, panel_y, 200);
+panel.SetOpacity(0);
+prompt = Sprite();
+entry = Sprite();
+fun ask(text_prompt, text_entry) {
+  local.a = Image.Text(text_prompt, cyan.r, cyan.g, cyan.b, 1, font);
+  local.b = Image.Text(text_entry, text.r, text.g, text.b, 1, font);
+  panel.SetOpacity(1);
+  prompt.SetImage(a);
+  prompt.SetPosition(Math.Int((W - a.GetWidth()) / 2), panel_y + px(38), 201);
+  prompt.SetOpacity(1);
+  entry.SetImage(b);
+  entry.SetPosition(Math.Int((W - b.GetWidth()) / 2), panel_y + px(86), 201);
+  entry.SetOpacity(1);
+}
+fun on_password(text_prompt, bullets) {
+  local.marks = " ";
+  for (i = 0; i < bullets; i++) marks = marks + "* ";
+  if (text_prompt == "") text_prompt = "Passphrase";
+  ask(text_prompt, marks);
+}
+fun on_question(text_prompt, answer) { ask(text_prompt, answer + " "); }
+fun on_normal() {
+  panel.SetOpacity(0);
+  prompt.SetOpacity(0);
+  entry.SetOpacity(0);
+}
+fun on_message(m) {
+  if (m == "") { message.SetOpacity(0); return; }
+  local.m_img = Image.Text(m, text.r, text.g, text.b, 1, font);
+  message.SetImage(m_img);
+  message.SetPosition(Math.Int((W - m_img.GetWidth()) / 2), Math.Int(H * 0.92), 42);
+  message.SetOpacity(1);
+}
+Plymouth.SetMessageFunction(on_message);
+Plymouth.SetDisplayPasswordFunction(on_password);
+Plymouth.SetDisplayQuestionFunction(on_question);
+Plymouth.SetDisplayNormalFunction(on_normal);

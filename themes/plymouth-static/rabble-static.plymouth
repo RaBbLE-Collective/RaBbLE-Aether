@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=RaBbLE Static
+Description=The RaBbLE boot splash with nothing moving: the diagnosis and fallback theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/rabble-static
+ScriptFile=/usr/share/plymouth/themes/rabble-static/rabble-static.script

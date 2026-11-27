@@ -12,6 +12,9 @@ W = Window.GetWidth();
 H = Window.GetHeight();
 scale = W / 1920.0;
 TICKS = 50;   # refreshes a second
+STEPS = 25;   # of those, the ones that do work
+last_step = -1;
+poke = 0;
 quiet = 0;
 mode = Plymouth.GetMode();
 if (mode == "shutdown" || mode == "reboot") quiet = 1;
@@ -56,8 +59,20 @@ entity = Sprite();
 motes.SetOpacity(0);
 glow_p.SetOpacity(0);
 glow_e.SetOpacity(0);
+# A sprite is repainted each time it is touched, even with the same value, and a 4K repaint is the daemon's whole cost.
+# So nothing is set unless it changed.
+last = [];
+fun op(sprite, key, v) {
+  if (global.last[key] == v) return;
+  global.last[key] = v;
+  sprite.SetOpacity(v);
+}
 fun place(x, y) {
-  motes.SetPosition(x, y + Math.Int(Math.Sin(global.clock * 0.6) * 6) * Math.Int(global.scale), 7);
+  local.bob = Math.Int(Math.Sin(global.clock * 0.6) * 6) * Math.Int(global.scale);
+  local.at = x * 100000 + y * 10 + bob;
+  if (global.last["at"] == at) return;
+  global.last["at"] = at;
+  motes.SetPosition(x, y + bob, 7);
   glow_p.SetPosition(x, y, 8);
   glow_e.SetPosition(x, y, 9);
   entity.SetPosition(x + px(CUT_X), y + px(CUT_Y), 10);
@@ -131,6 +146,7 @@ entry = Sprite();
 asking = 0;
 fun ask(text_prompt, text_entry) {
   global.asking = 1;
+  global.poke = 1;
   local.a = Image.Text(text_prompt, cyan.r, cyan.g, cyan.b, 1, font);
   local.b = Image.Text(text_entry, text.r, text.g, text.b, 1, font);
   panel.SetOpacity(1);
@@ -150,6 +166,7 @@ fun on_password(text_prompt, bullets) {
 fun on_question(text_prompt, answer) { ask(text_prompt, answer + " "); }
 fun on_normal() {
   global.asking = 0;
+  global.poke = 1;
   panel.SetOpacity(0);
   prompt.SetOpacity(0);
   entry.SetOpacity(0);
@@ -202,18 +219,23 @@ fun refresh() {
   global.tick++;
   global.clock = global.clock + 1 / TICKS;
   local.t = global.clock;
+  # The pictures change at 12 to 15 a second; 25 steps a second carry the fades and the slide. The ticks between do nothing.
+  local.step = Math.Int(t * STEPS);
+  if (step == global.last_step && !global.poke) return;
+  global.last_step = step;
+  global.poke = 0;
   draw_entity(t);
   local.seen = 1;
   if (asking) seen = 0.3;
-  entity.SetOpacity(seen);
+  op(entity, "e", seen);
   # the light moves with the frames, not with the ticks: each change repaints a large area
   local.beat = Math.Int(t * LOOP_FPS) / LOOP_FPS;
   local.lit = beat;
   if (quiet) lit = END;
   local.kick = ramp(lit, VOIDS_0, VOIDS_1);
-  glow_p.SetOpacity((0.2 * ramp(lit, 0.2, VOIDS_0) + 0.7 * kick + 0.1 * Math.Sin(beat * 2.6) * kick) * seen);
-  glow_e.SetOpacity(ramp(lit, EYES_0 + 0.5, EYES_1) * (0.85 + 0.15 * Math.Sin(beat * 2.6)) * seen);
-  motes.SetOpacity(ramp(lit, VOIDS_0, END) * seen);
+  op(glow_p, "gp", (0.2 * ramp(lit, 0.2, VOIDS_0) + 0.7 * kick + 0.1 * Math.Sin(beat * 2.6) * kick) * seen);
+  op(glow_e, "ge", ramp(lit, EYES_0 + 0.5, EYES_1) * (0.85 + 0.15 * Math.Sin(beat * 2.6)) * seen);
+  op(motes, "m", ramp(lit, VOIDS_0, END) * seen);
 
   # done: to the place the login screen draws it
   local.gone = 0;
@@ -230,17 +252,17 @@ fun refresh() {
   local.w_on = clamp01((t - 1.3) / 1.2) * on * seen;
   local.c = Math.Int(t * 4) % WM_N;
   if (!wm_img[c]) wm_img[c] = load("assets/wordmark-" + three(c) + ".png");
-  wm.SetImage(wm_img[c]);
-  wm.SetOpacity(w_on);
-  scrim.SetOpacity(clamp01(t * 2) * on * seen);
-  tag.SetOpacity(w_on);
-  track.SetOpacity(w_on);
+  if (c != global.last["wmc"]) { global.last["wmc"] = c; wm.SetImage(wm_img[c]); }
+  op(wm, "wm", w_on);
+  op(scrim, "sc", clamp01(t * 2) * on * seen);
+  op(tag, "tg", w_on);
+  op(track, "tr", w_on);
 
   global.shown = shown + (progress - shown) * 0.08;
   local.w = Math.Int(bar_w * clamp01(shown));
   if (w > 0 && w != last_w) { fill.SetImage(fill_img.Crop(0, 0, w, bar_h)); global.last_w = w; }
-  fill.SetOpacity(w_on);
-  if (done_at > 0) ready.SetOpacity(on * clamp01((t - done_at) * 5));
+  op(fill, "f", w_on);
+  if (done_at > 0) op(ready, "r", on * clamp01((t - done_at) * 5));
 
   # log
   if (!quiet) {
@@ -250,8 +272,8 @@ fun refresh() {
       local.after = count - 1 - i;
       local.o = clamp01((t - log_at[i]) * 6);
       if (after >= LOG_SHOWN - 2) o = o * clamp01((LOG_SHOWN - after) / 3);
-      line[i].SetPosition(log_x, log_y - after * px(LOG_H), 30);
-      line[i].SetOpacity(o * on * seen);
+      if (global.last["lp" + i] != after) { global.last["lp" + i] = after; line[i].SetPosition(log_x, log_y - after * px(LOG_H), 30); }
+      op(line[i], "l" + i, o * on * seen);
     }
   }
 }

@@ -6,7 +6,7 @@
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, rmSync, existsSync, symlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, rmSync, existsSync, symlinkSync, copyFileSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir, tmpdir } from 'node:os';
@@ -161,6 +161,12 @@ async function plymouth() {
     BAR_W: CFG.bar.width, BAR_H: CFG.bar.height, LOG_Y: CFG.log.y, LOG_SHOWN: CFG.log.lines, LOG_H: CFG.log.lineHeight, LOG_N: lines.length, SLIDE_S: CFG.slideSeconds, SCRIM_Y: C.scrim[0] });
   lines.forEach((l, i) => L.push(`log_at[${i}] = ${l.t.toFixed(2)};`));
   writeFileSync(join(dir, 'rabble-aether.script'), readFileSync(join(HERE, 'rabble-aether.script.in'), 'utf8').replace('@@GENERATED@@', L.join('\n')));
+  // the theme that does not move: the same numbers, one picture, no refresh function
+  const sdir = join(THEMES, 'plymouth-static'); rmSync(sdir, { recursive: true, force: true }); mkdirSync(join(sdir, 'assets'), { recursive: true }); mkdirSync(join(sdir, 'frames'), { recursive: true });
+  for (const a of ['bg', 'light-portals', 'light-eyes', 'light-motes', 'panel']) copyFileSync(join(as, `${a}.png`), join(sdir, 'assets', `${a}.png`));
+  copyFileSync(join(fr, 'loop-000.png'), join(sdir, 'frames/loop-000.png'));
+  writeFileSync(join(sdir, 'rabble-static.script'), readFileSync(join(HERE, 'rabble-static.script.in'), 'utf8').replace('@@GENERATED@@', L.join('\n')));
+  writeFileSync(join(sdir, 'rabble-static.plymouth'), `[Plymouth Theme]\nName=RaBbLE Static\nDescription=The RaBbLE boot splash with nothing moving: the diagnosis and fallback theme\nModuleName=script\n\n[script]\nImageDir=/usr/share/plymouth/themes/rabble-static\nScriptFile=/usr/share/plymouth/themes/rabble-static/rabble-static.script\n`);
 }
 
 // ---- the backdrop: NeBuLA's outrun grid with no entity, for Plymouth, login and lock
