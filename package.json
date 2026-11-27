@@ -1,7 +1,7 @@
 {
   "name": "rabble-aether",
-  "version": "0.1.0",
-  "description": "RaBbLE-Aether \u2014 unified design system and visual identity for the Collective",
+  "version": "0.1.1-rc.1",
+  "description": "RaBbLE-Aether — unified design system and visual identity for the Collective",
   "type": "module",
   "scripts": {
     "postbuild": "test -f themes/boot/build.mjs && node themes/boot/build.mjs --check || true",
@@ -9,7 +9,7 @@
     "build:min": "npx esbuild src/entry.css --bundle --minify --outfile=dist/aether.min.css --sourcemap=linked --banner:css=\"/*! Aether $npm_package_version+$(git rev-parse --short HEAD 2>/dev/null || echo nogit) */\"",
     "build:dev": "npx esbuild src/entry.css --bundle --outfile=dist/aether.css --sourcemap --banner:css=\"/*! Aether $npm_package_version+$(git rev-parse --short HEAD 2>/dev/null || echo nogit) */\"",
     "build:watch": "npx esbuild src/entry.css --bundle --outfile=dist/aether.css --sourcemap --watch",
-    "build:versioned": "VERSION=${npm_config_version:-v$npm_package_version} && npm run build:dev && npm run build && mkdir -p dist/$VERSION && cp dist/aether.css dist/aether.css.map dist/aether.min.css dist/aether.min.css.map dist/$VERSION/ 2>/dev/null; echo \"Built \u2192 dist/$VERSION/\""
+    "build:versioned": "VERSION=${npm_config_version:-v$npm_package_version} && npm run build:dev && npm run build && mkdir -p dist/$VERSION && cp dist/aether.css dist/aether.css.map dist/aether.min.css dist/aether.min.css.map dist/$VERSION/ 2>/dev/null; echo \"Built → dist/$VERSION/\""
   },
   "devDependencies": {
     "esbuild": "^0.28.0"
