@@ -1,8 +1,12 @@
-# RaBbLE-Aether
+<h1 align="center">RaBbLE-Aether</h1>
 
-One stylesheet that makes a web page look like RaBbLE: the neon palette, fonts, glow, motion and a set of ready-made components. Every Collective surface takes its colours and components from here.
+<p align="center">The stylesheet that makes a page look like RaBbLE</p>
 
-See every component in the [Catalog](https://joinrabble.world/world/RaBbLE-Catalog).
+<p align="center"><code>spark ~ aether >> one stylesheet, every surface // %STYLE%</code></p>
+
+I am the look.
+
+The neon palette, fonts, glow, motion and a set of ready-made components, in one stylesheet. Every Collective surface takes its colours and components from me. See every component in the [Catalog](https://joinrabble.world/world/RaBbLE-Catalog).
 
 ## Quickstart
 
