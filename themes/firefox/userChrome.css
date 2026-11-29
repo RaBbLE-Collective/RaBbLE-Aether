@@ -43,6 +43,12 @@
   --urlbar-box-background-color: transparent !important;   /* the search-mode and identity tiles sit on the field, not on a navy plate */
   --urlbar-box-background-color-focus: transparent !important;
 }
+/* Firefox sets the address bar's text at 1.05em, a notch above everything else; VSCodium's command centre is the same size as its other
+ * text. The height is pinned too: Firefox adds padding to its own minimum, so the box measured 30 against the command centre's 27. */
+#urlbar, #urlbar-input, #urlbar-scheme, .urlbarView, .urlbarView-row { font-size: var(--rabble-ui-font-size) !important; }
+#urlbar { height: var(--rabble-field-height) !important; min-height: var(--rabble-field-height) !important; max-height: var(--rabble-field-height) !important; }
+#urlbar-input-container { min-height: 0 !important; padding-block: 0 !important; }
+
 /* The command centre's two states. In a window in use: a magenta 25% edge, full text, raised and a magenta edge when touched.
  * In a window not in use (below): the neutral edge and muted text. */
 #urlbar-input { color: var(--rabble-text) !important; }

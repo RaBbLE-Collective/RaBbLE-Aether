@@ -259,27 +259,16 @@
 .monaco-workbench .part.sidebar .pane-header { border-bottom: 1px solid var(--rabble-seam) !important; }
 .monaco-workbench .part.editor > .content .editor-group-container + .editor-group-container { border-left: 1px solid var(--rabble-split) !important; }
 
-/* ══ Settings ══ its two panels are outlined, as Firefox's settings cards are: a hairline in the border colour at the md corner.
- * Drawn as an overlay (::after), not a border, so the lists inside, which size themselves by script, are not pushed. */
-.monaco-workbench .settings-editor > .settings-body .settings-toc-container,
-.monaco-workbench .settings-editor > .settings-body .settings-tree-container {
+/* ══ Settings ══ each setting is a section of the page: outlined like Firefox's settings cards (a hairline, the md corner), with a little air
+ * between neighbours. Drawn over the item (::after), so the list, which sizes its rows by script, is not pushed. */
+.monaco-workbench .settings-editor .setting-item-contents {
   position: relative;
 }
-.monaco-workbench .settings-editor > .settings-body .settings-toc-container::after,
-.monaco-workbench .settings-editor > .settings-body .settings-tree-container::after {
+.monaco-workbench .settings-editor .setting-item-contents::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 2px 0;
   border: 1px solid var(--rabble-border);
   border-radius: var(--rabble-radius-md);
   pointer-events: none;
-  z-index: 4;
-}
-/* the two panels touch: one shared line between them, not two, so the first has no right edge and the second no round left corners */
-.monaco-workbench .settings-editor > .settings-body .settings-toc-container::after {
-  border-right: none;
-  border-radius: var(--rabble-radius-md) 0 0 var(--rabble-radius-md);
-}
-.monaco-workbench .settings-editor > .settings-body .settings-tree-container::after {
-  border-radius: 0 var(--rabble-radius-md) var(--rabble-radius-md) 0;
 }
