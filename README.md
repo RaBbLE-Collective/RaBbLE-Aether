@@ -26,6 +26,6 @@ Build from source: `npm install && npm run build` writes `dist/aether.min.css`.
 
 All documentation is in the [Grimoire](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Architecture.md): [Design System](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Agent/RaBbLE-Design-System.md) · [Palette](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Agent/RaBbLE-Palette.md) · [Architecture](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Architecture.md) · [Build and CDN](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Build-CDN.md) · [Variables, glow, build](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Reference.md)
 
-## Licence
+## License
 
 Source-available under the RaBbLE Sovereign Accord: free for personal use, commercial use by agreement. See [LICENSE](LICENSE).
