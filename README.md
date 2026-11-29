@@ -1,68 +1,30 @@
 # RaBbLE-Aether
 
-One stylesheet that makes a plain web page look like RaBbLE: the neon palette, the fonts, the glow, the motion and a set of ready-made components.
+One stylesheet that makes a web page look like RaBbLE: the neon palette, fonts, glow, motion and a set of ready-made components. Every Collective surface takes its colours and components from here.
 
-**Genesis release `0.1.0`** · See every component live in the [Catalog](https://joinrabble.world/world/RaBbLE-Catalog)
+See every component in the [Catalog](https://joinrabble.world/world/RaBbLE-Catalog).
 
 ## Quickstart
 
-Save this as `index.html` and open it in a browser. Nothing to install.
+**Human.** Save as `index.html` and open it. Nothing to install.
 
 ```html
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <link rel="stylesheet" href="https://aether.joinrabble.world/v0.1.0/aether.min.css">
-</head>
+<link rel="stylesheet" href="https://aether.joinrabble.world/v0.1.0/aether.min.css">
 <body class="rabble-grid-bg">
   <main class="rabble-container">
-    <p class="rabble-eyebrow">Genesis</p>
     <h1 class="rabble-display">Hello, world</h1>
-    <div class="rabble-card rabble-card-cyan">
-      <div class="rabble-card-title">A card</div>
-      <div class="rabble-card-body">Styled by one stylesheet. No build step.</div>
-    </div>
     <button class="rabble-btn rabble-btn-cyan">Wake</button>
-    <button class="rabble-btn rabble-btn-ghost">Later</button>
   </main>
 </body>
-</html>
 ```
 
-## Style your own elements
+Build from source: `npm install && npm run build` writes `dist/aether.min.css`.
 
-Use the `--rabble-*` variables instead of colour values, so your page follows the palette:
+**Agent.** Read `AGENT.md` in this folder, then the Design System doc below. Never type a colour: inherit a `--rabble-*` variable.
 
-```css
-.panel {
-  color: var(--rabble-text);
-  background: var(--rabble-surface);
-  border: 1px solid var(--rabble-border);
-  box-shadow: var(--rabble-glow-cyan-sm);
-}
-```
+## Docs
 
-The full list of variables is in `assets/palette/rabble-palette.css`. The colours themselves are defined in the [RaBbLE palette](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Agent/RaBbLE-Palette.md).
-
-## Turn the glow down
-
-```html
-<html data-aether="muted">
-```
-
-Or set the intensity yourself, anywhere from `0` to `1`:
-
-```css
-:root { --aether-neon: 0.5; }
-```
-
-## Build from source
-
-```bash
-npm install
-npm run build        # writes dist/aether.min.css
-```
+All documentation is in the [Grimoire](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Architecture.md): [Design System](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Agent/RaBbLE-Design-System.md) · [Palette](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Agent/RaBbLE-Palette.md) · [Architecture](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Architecture.md) · [Build and CDN](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Build-CDN.md) · [Variables, glow, build](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Reference.md)
 
 ## Licence
 
