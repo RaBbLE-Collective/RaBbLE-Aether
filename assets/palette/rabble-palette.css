@@ -94,16 +94,25 @@
   --rabble-space-7:  48px;
   --rabble-space-8:  64px;
 
-  /* ── Border radius ───────────────────────────────────────────── */
+  /* ── Border radius: one ladder, VSCodium's own (its --vscode-cornerRadius-*), so every app rounds alike ───────────
+     xs   2px   hairline marks: key caps, check boxes, scrollbar thumbs
+     sm   4px   controls: buttons, inputs, selects
+     md   6px   tabs, fields (the address bar), list items
+     lg   8px   menus, popups, the ring of a panel
+     xl  12px   the command palette, a dialog
+     max 12px   the most any box is rounded. Nothing is above it except a pill or a circle, which are shapes, not corners.
+     12 is what niri draws on the outside of a window; a box inside one is never rounder than the window holding it. */
+  --rabble-radius-xs:  2px;
   --rabble-radius-sm:  4px;
-  --rabble-radius-md:  8px;
-  --rabble-radius-lg:  12px;
-  --rabble-radius-xl:  20px;
+  --rabble-radius-md:  6px;
+  --rabble-radius-lg:  8px;
+  --rabble-radius-xl:  12px;
+  --rabble-radius-max: 12px;
   --rabble-radius-pill: 9999px;
 
   /* ── Instrument edges (default controls) ────────────────────── */
   --rabble-radius-hard: 0;
-  --rabble-radius-edge: 2px;     /* controls, and anything inside a window */
+  --rabble-radius-edge: 4px;     /* controls, and anything inside a window: the sm rung */
   --rabble-radius-window: 10px;  /* the outermost box: panel, card, terminal, dialog. outer edge, so 8 inside the ring. niri draws 12 outer, 10 inside: a panel stays under the window that holds it */
   --rabble-ring-w: 2px;          /* the ring on the window in focus */
   --rabble-edge-w:      1px;

@@ -19,7 +19,9 @@ On RaBbLE-OS, `RaBbLE-OS-dotctl.sh apply aether` and the Ansible roles (`theming
 | `qt/` `kde/` | Qt palette, KDE scheme, the settings that select them | generated whole |
 | `kvantum/` | Qt widget drawing; base Catppuccin (MIT, `LICENSE.upstream`), maintained here since S201 | synced |
 | `waybar/` `kitty/` `mako/` `fuzzel/` `zsh/` | bar style, and files their configs include | names (generated) |
-| `swayosd/` `yazi/` `vscodium/` | whole themes | synced |
+| `swayosd/` `yazi/` | whole themes | synced |
+| `frame/` | the app frame (panels floating on the void, each in a flowing ring): `build.py` reads Aether's `assets/theme/rabble-frame.css` and writes `firefox/rabble-frame.css` and `vscodium/assets/custom.css` with each program's own selectors. `--check` fails if either is stale | generated from Aether |
+| `vscodium/` | `assets/vscodium-parts.css` is what only VSCodium needs, `custom.css` is built (never edited); RaBbLE-OS's Ansible `vscode` tag puts it in the workbench stylesheet and repairs the integrity checksum (`RaBbLE-OS/apply-aether.sh`) | names (generated) |
 | `firefox/` | `rabble-tokens.css` gives each of Firefox's own design tokens its Aether role; `userChrome.css` and `userContent.css` hold only what no token moves. `python3 firefox/check.py` runs it in a throwaway headless Firefox and checks it | names (generated) |
 | `claude/` `plans/` | Claude Code, the Plan app | generated whole |
 | `boot/` | the one source of every boot picture: `boot.json` (knobs), `bootlog.json` (the log), `build.mjs`. See below | from the palette and Aether |

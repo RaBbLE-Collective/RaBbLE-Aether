@@ -2,9 +2,11 @@
  * The tokens do the work; this holds what no token moves. How the files fit together: userChrome.css. */
 @import url("rabble-palette.css");
 @import url("rabble-tokens.css");
+@import url("rabble-frame.css");   /* the flowing edge of a search field, and the shared sizes */
 
 @-moz-document url-prefix("about:") {
   :root { color-scheme: dark !important; }
+  :root { font-size: var(--rabble-ui-font-size) !important; }   /* the same 13px as the interface and VSCodium's settings page */
   body { font-family: var(--rabble-font-ui) !important; }
   a:not([class]) { color: var(--rabble-cyan) !important; }
 }
@@ -31,8 +33,13 @@
 /* about:config: a preference name is a name (cyan), its value is code (Colour-Roles: green strings, yellow numbers) */
 @-moz-document url("about:config") {
   #prefs, #prefs > tr, .cell-value { font-family: var(--rabble-font-mono) !important; }
-  #prefs > tr.even, #prefs > tr:nth-child(even) { background-color: var(--rabble-surface) !important; }
+  #prefs > tr.even, #prefs > tr:nth-child(even) { background-color: var(--rabble-hover) !important; }
   #prefs > tr:hover { background-color: var(--rabble-hover) !important; }
   .cell-name { color: var(--rabble-cyan) !important; }
   .has-user-value > .cell-name { color: var(--rabble-yellow) !important; }   /* changed from its default */
+}
+
+/* The same on its own pages: a search field flows while you are in it, a plain input does not */
+@-moz-document url-prefix("about:") {
+  moz-input-search, search-textbox { --focus-outline: none; --focus-outline-color: transparent; --border-color-interactive-active: var(--rabble-border); }   /* --focus-outline is already composed (width, style, colour) at the root, so the colour alone does not reach it */
 }

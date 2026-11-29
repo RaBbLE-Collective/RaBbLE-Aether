@@ -14,8 +14,14 @@
     --rabble-rung-hover:    7%;
     --rabble-rung-selected: 16%;
     --rabble-rung-focus:    38%;
-    --rabble-radius-edge:   2px;    /* anything inside a window */
-    --rabble-radius-window: 10px;   /* an outermost box: a menu, a panel, a dialog */
+    --rabble-radius-xs:     2px;    /* the ladder: Aether's palette, which is VSCodium's cornerRadius scale */
+    --rabble-radius-sm:     4px;    /* controls */
+    --rabble-radius-md:     6px;    /* tabs, fields */
+    --rabble-radius-lg:     8px;    /* menus, popups */
+    --rabble-radius-xl:     12px;   /* a dialog */
+    --rabble-radius-max:    12px;   /* the most any box is rounded */
+    --rabble-radius-edge:   4px;    /* anything inside a window: sm */
+    --rabble-radius-window: 10px;   /* an outermost box: a panel, a card */
     --rabble-font-mono: 'Share Tech Mono', 'Space Mono', monospace;
     --rabble-font-ui:   'Exo 2', 'Rajdhani', sans-serif;
 
@@ -52,28 +58,29 @@
     --icon-color-success:      var(--rabble-green) !important;
     --icon-color-information:  var(--rabble-cyan) !important;
 
-    /* ── Surfaces, deepest first: void, surface, raised ── */
+    /* ── Surfaces, as VSCodium's theme lays them: every ground is the void (--rabble-pane), and only what you act on or what floats is
+ * raised (--rabble-field). Nothing in an app is --rabble-surface (that is a card on a web page). Same map, same system. ── */
     --background-color-canvas:   var(--rabble-bg) !important;
-    --background-color-box:      var(--rabble-surface) !important;
-    --background-color-box-info: var(--rabble-surface) !important;
+    --background-color-box:      var(--rabble-pane) !important;
+    --background-color-box-info: var(--rabble-pane) !important;
     --background-color-list-item-hover: var(--rabble-hover) !important;
     --background-color-critical:    var(--rabble-verdict-red) !important;
     --background-color-warning:     var(--rabble-verdict-yellow) !important;
     --background-color-success:     var(--rabble-verdict-green) !important;
     --background-color-information: var(--rabble-note) !important;
-    --card-background-color:        var(--rabble-surface) !important;
+    --card-background-color:        var(--rabble-pane) !important;
     --card-border-color:            var(--rabble-border) !important;
-    --card-header-background-color: var(--rabble-surface) !important;
+    --card-header-background-color: var(--rabble-pane) !important;
     --card-header-background-color-hover:  var(--rabble-hover) !important;
     --card-header-background-color-active: var(--rabble-selected) !important;
     --card-box-shadow:       none !important;     /* hard edge, no halo */
     --card-box-shadow-hover: none !important;
     --table-background-color:               var(--rabble-bg) !important;
     --table-border-color:                   var(--rabble-border) !important;
-    --table-header-background-color:        var(--rabble-surface) !important;
+    --table-header-background-color:        var(--rabble-pane) !important;
     --table-header-text-color:              var(--rabble-read) !important;
     --table-row-background-color:           var(--rabble-bg) !important;
-    --table-row-background-color-alternate: var(--rabble-surface) !important;
+    --table-row-background-color-alternate: var(--rabble-pane) !important;
 
     /* ── Edges and corners: round outside, hard inside ── */
     --border-color:                    var(--rabble-border) !important;
@@ -83,22 +90,22 @@
     --border-color-interactive-active: var(--rabble-magenta) !important;
     --border-color-selected:           var(--rabble-magenta) !important;
     --border-color-error:              var(--rabble-red) !important;
-    --border-radius-xsmall: var(--rabble-radius-edge) !important;
-    --border-radius-small:  var(--rabble-radius-edge) !important;
-    --border-radius-medium: var(--rabble-radius-edge) !important;
-    --border-radius-large:  var(--rabble-radius-edge) !important;
-    --border-radius-xlarge: var(--rabble-radius-edge) !important;
-    --card-border-radius:   var(--rabble-radius-edge) !important;
-    --button-border-radius: var(--rabble-radius-edge) !important;
-    --input-border-radius:  var(--rabble-radius-edge) !important;
-    --input-search-border-radius: var(--rabble-radius-edge) !important;
+    --border-radius-xsmall: var(--rabble-radius-xs) !important;     /* Firefox's five rungs are VSCodium's five, 1 to 1 */
+    --border-radius-small:  var(--rabble-radius-sm) !important;
+    --border-radius-medium: var(--rabble-radius-md) !important;
+    --border-radius-large:  var(--rabble-radius-lg) !important;
+    --border-radius-xlarge: var(--rabble-radius-xl) !important;
+    --card-border-radius:   var(--rabble-radius-md) !important;
+    --button-border-radius: var(--rabble-radius-sm) !important;
+    --input-border-radius:  var(--rabble-radius-sm) !important;
+    --input-search-border-radius: var(--rabble-radius-sm) !important;   /* a search box is an input: the same rung as every other */
 
     /* ── Buttons. Only -primary is filled: one per view ── */
     --button-background-color:          var(--rabble-raised) !important;
     --button-background-color-hover:    var(--rabble-hover) !important;
     --button-background-color-active:   var(--rabble-selected) !important;
     --button-background-color-selected: var(--rabble-selected) !important;
-    --button-background-color-disabled: var(--rabble-surface) !important;
+    --button-background-color-disabled: var(--rabble-pane) !important;
     --button-border-color:              var(--rabble-border) !important;
     --button-border-color-hover:        var(--rabble-focus) !important;
     --button-text-color:                var(--rabble-text) !important;
@@ -135,7 +142,7 @@
     --toolbox-background-color-gradient-trailing: var(--rabble-bg) !important;
     --toolbox-text-color:          var(--rabble-read) !important;
     --toolbox-text-color-inactive: var(--rabble-muted) !important;
-    --toolbar-background-color:    var(--rabble-surface) !important;
+    --toolbar-background-color:    var(--rabble-pane) !important;
     --toolbar-text-color:          var(--rabble-text) !important;
     --toolbarseparator-color:      var(--rabble-border) !important;
     --tabs-navbar-separator-color: var(--rabble-border) !important;
@@ -153,7 +160,7 @@
     --toolbarbutton-icon-fill-attention:     var(--rabble-magenta) !important;
     --toolbarbutton-background-color-hover:  var(--rabble-hover) !important;
     --toolbarbutton-background-color-active: var(--rabble-selected) !important;
-    --toolbarbutton-border-radius:           var(--rabble-radius-edge) !important;
+    --toolbarbutton-border-radius:           var(--rabble-radius-sm) !important;
     --toolbarbutton-badge-background-color:  var(--rabble-magenta) !important;
 
     /* ── Tabs ── */
@@ -167,7 +174,7 @@
     --tab-border-color:              transparent !important;
     --tab-border-color-hover:        transparent !important;
     --tab-border-color-selected:     var(--rabble-focus) !important;
-    --tab-border-radius:             var(--rabble-radius-edge) !important;
+    --tab-border-radius:             var(--rabble-radius-md) !important;
     --tab-box-shadow-selected:       none !important;
     --tab-icon-fill-loading:         var(--rabble-magenta) !important;
     --tab-attention-dot-color:       var(--rabble-magenta) !important;
@@ -182,12 +189,12 @@
     --toolbar-field-border-color-focus:     var(--rabble-magenta) !important;
     --urlbar-background-color:        var(--rabble-raised) !important;
     --urlbar-background-color-focus:  var(--rabble-raised) !important;
-    --urlbar-border-radius:           var(--rabble-radius-edge) !important;
-    --urlbar-inner-border-radius:     var(--rabble-radius-edge) !important;
-    --urlbarview-border-radius:       var(--rabble-radius-edge) !important;
-    --urlbar-box-background-color:        var(--rabble-surface) !important;
+    --urlbar-border-radius:           var(--rabble-radius-md) !important;
+    --urlbar-inner-border-radius:     var(--rabble-radius-md) !important;
+    --urlbarview-border-radius:       var(--rabble-radius-md) !important;
+    --urlbar-box-background-color:        var(--rabble-pane) !important;
     --urlbar-box-background-color-hover:  var(--rabble-hover) !important;
-    --urlbar-box-background-color-focus:  var(--rabble-surface) !important;
+    --urlbar-box-background-color-focus:  var(--rabble-pane) !important;
     --urlbar-box-background-color-active: var(--rabble-selected) !important;
     --urlbar-box-text-color:              var(--rabble-read) !important;
     --urlbar-box-text-color-hover:        var(--rabble-text) !important;
@@ -196,7 +203,7 @@
     --lwt-toolbar-field-highlight-text:   var(--rabble-text) !important;
 
     /* ── Sidebar ── */
-    --sidebar-background-color: var(--rabble-surface) !important;
+    --sidebar-background-color: var(--rabble-pane) !important;
     --sidebar-text-color:       var(--rabble-text) !important;
     --sidebar-border-color:     var(--rabble-border) !important;
 
@@ -205,11 +212,11 @@
     --panel-text-color:       var(--rabble-text) !important;
     --panel-border-color:     var(--rabble-border) !important;
     --panel-separator-color:  var(--rabble-border) !important;
-    --panel-border-radius:    var(--rabble-radius-window) !important;
-    --panel-menuitem-border-radius: var(--rabble-radius-edge) !important;
+    --panel-border-radius:    var(--rabble-radius-lg) !important;
+    --panel-menuitem-border-radius: var(--rabble-radius-sm) !important;
     --popup-background-color: var(--rabble-raised) !important;
     --popup-border-color:     var(--rabble-border) !important;
-    --popup-border-radius:    var(--rabble-radius-window) !important;
+    --popup-border-radius:    var(--rabble-radius-lg) !important;
   }
 
   ::selection { background-color: color-mix(in srgb, var(--rabble-violet) 45%, var(--rabble-raised)); color: var(--rabble-text); }

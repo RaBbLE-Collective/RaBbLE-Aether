@@ -1,0 +1,125 @@
+/* rabble-frame.css: the app frame. Panels that float on the void, each in its own flowing ring: the look of the VSCodium theme,
+ * as tokens and two parts, so every app can carry it and none draws its own.
+ *
+ *   tokens   --rabble-frame-*, --rabble-outline-*, --rabble-popup-*   measures and tints, all built from palette names
+ *   parts    .rabble-frame       a panel: window corner, void inside, flowing ring on the edge
+ *            .rabble-frame-tab   the active tab of a frame: ring on three sides, open at the bottom so it docks into the panel
+ *
+ * The spin and the glow are not defined here: they are rabble-motion.css's own (@property --harmony-angle, harmony-spin,
+ * harmony-glow). One animation, one period, every surface.
+ *
+ * Native programs cannot load this bundle (VSCodium's workbench takes no @import, Firefox's chrome is not a web page).
+ * themes/frame/build.py reads the three marked blocks below, `frame:tokens`, `frame:ring` and `frame:tab`, and writes them out
+ * for each program with that program's own selectors in place of the class names. Change the look here; run the build.
+ * Rule 5 of the Design System says a resting box carries no ring. A frame is the exception Mark ruled for app surfaces
+ * (S371): every panel of an app, not only the one in focus, is drawn in its ring. */
+
+/* frame:tokens begin */
+:root {
+  --rabble-pane:  var(--rabble-bg);      /* the ground of every panel, bar and tab: the void. VSCodium: sideBar, editor, panel, titleBar, statusBar, tab background. `surface` is not an app ground */
+  --rabble-field: var(--rabble-raised);  /* the fill of what you act on or that floats: input, dropdown, menu, palette, secondary button. VSCodium: input, dropdown, menu, quickInput, editorWidget */
+  --rabble-address-edge: color-mix(in srgb, var(--rabble-magenta) 25%, transparent);   /* the address bar (VSCodium's command centre) in a window in use; in one not in use it is --rabble-border */
+  --rabble-frame-radius:     8px;    /* corner of a ring: the lg rung of the radius ladder (see rabble-palette.css) */
+  --rabble-frame-tab-radius: 6px;    /* top corners of a tab, its bottom open: the md rung */
+  --rabble-frame-gap:        1px;    /* void between two panels: their rings almost touch, as VSCodium's sashes leave them (measured S371) */
+  --rabble-ui-font-size:     13px;   /* the interface's text, VSCodium's workbench base. Run an app at 1.2x (VSCodium zoom 1, Firefox 2.4 dppx) and it reads 15.6 */
+  --rabble-field-radius:     6px;    /* the address bar, VSCodium's command centre: the md rung */
+  --rabble-field-height:     22px;   /* its height before the app's zoom: 22 x 1.2 = 26.4, as the command centre is */
+  --rabble-flow-w:           2px;    /* the flowing edge of a field that talks to something live (search, chat): as thick as the focus edge it replaces (2px) */
+  --rabble-flow-radius:      var(--rabble-radius-sm);   /* inputs are the sm rung; the address bar overrides with its own */
+  --rabble-ring-period:      9s;     /* one turn of the ring; the same 9s as every harmony part */
+  --rabble-outline-rest:  color-mix(in srgb, var(--rabble-violet) 38%, transparent);    /* a tab or control not in use: a thin violet edge */
+  --rabble-outline-hover: color-mix(in srgb, var(--rabble-magenta) 55%, transparent);   /* the same, touched */
+  --rabble-seam:          color-mix(in srgb, var(--rabble-cyan) 15%, transparent);      /* a hairline between two things inside a panel */
+  --rabble-split:         color-mix(in srgb, var(--rabble-magenta) 25%, transparent);   /* the line between two panes of one panel */
+  --rabble-popup-edge:    color-mix(in srgb, var(--rabble-magenta) 40%, transparent);   /* the border of a menu, palette or toast */
+  --rabble-popup-glow:    0 0 16px color-mix(in srgb, var(--rabble-cyan) 25%, transparent),
+                          0 8px 32px color-mix(in srgb, var(--rabble-bg) 80%, transparent);   /* popups glow: they sit over a ring and cannot wear one */
+  --rabble-bar-glow:      0 0 8px color-mix(in srgb, var(--rabble-magenta) 12%, transparent);    /* the title and status bars: a faint pink breath */
+}
+/* frame:tokens end */
+
+.rabble-frame {
+  position: relative;
+  background: var(--rabble-bg);
+  border-radius: var(--rabble-frame-radius);
+}
+
+/* frame:ring begin */
+.rabble-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: var(--rabble-ring-w);
+  border-radius: var(--rabble-frame-radius);
+  background: conic-gradient(
+    from var(--harmony-angle),
+    var(--rabble-cyan),
+    var(--rabble-violet),
+    var(--rabble-magenta),
+    var(--rabble-cyan));
+  animation: harmony-spin var(--rabble-ring-period) linear infinite;
+  -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 30;
+}
+/* frame:ring end */
+
+.rabble-frame-tab {
+  position: relative;
+  border-radius: var(--rabble-frame-tab-radius) var(--rabble-frame-tab-radius) 0 0;
+}
+
+/* A field that talks to something live (search, chat, the address bar) flows while you are in it. A plain input does not: flow means
+ * "this one is connected". Not for every input box (Mark, S371). */
+.rabble-field-flow { position: relative; }
+
+/* frame:flow begin */
+.rabble-field-flow:focus-within::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: var(--rabble-flow-w);
+  border-radius: var(--rabble-flow-radius);
+  background: conic-gradient(
+    from var(--harmony-angle),
+    var(--rabble-cyan),
+    var(--rabble-violet),
+    var(--rabble-magenta),
+    var(--rabble-cyan));
+  animation: harmony-spin var(--rabble-ring-period) linear infinite;
+  -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 6;
+}
+/* frame:flow end */
+
+/* frame:tab begin */
+.rabble-frame-tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: var(--rabble-frame-tab-radius) var(--rabble-frame-tab-radius) 0 0;
+  background: conic-gradient(
+    from var(--harmony-angle),
+    var(--rabble-cyan),
+    var(--rabble-violet),
+    var(--rabble-magenta),
+    var(--rabble-cyan));
+  animation: harmony-spin var(--rabble-ring-period) linear infinite;
+  -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  clip-path: inset(0 0 1px 0);   /* no bottom edge: the tab opens into the panel below it */
+  pointer-events: none;
+  z-index: 5;
+}
+/* frame:tab end */

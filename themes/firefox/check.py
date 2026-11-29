@@ -90,7 +90,8 @@ def main():
         shutil.copy(f, prof / "chrome" / f.name)
     prefs = {"toolkit.legacyUserProfileCustomizations.stylesheets": True, "marionette.port": PORT, "browser.shell.checkDefaultBrowser": False,
              "browser.aboutwelcome.enabled": False, "datareporting.policy.dataSubmissionEnabled": False, "browser.startup.homepage_override.mstone": "ignore",
-             "browser.theme.content-theme": 0, "browser.display.background_color.dark": palette()["bg"], "ui.systemUsesDarkTheme": 1, "browser.toolbars.bookmarks.visibility": "always"}
+             "browser.theme.content-theme": 0, "browser.display.background_color.dark": palette()["bg"], "ui.systemUsesDarkTheme": 1, "browser.toolbars.bookmarks.visibility": "always",
+             "layout.css.devPixelsPerPx": "1.2"}   # the live pref is display scale x 1.2; headless has scale 1 (user.js in RaBbLE-OS/config/firefox)
     (prof / "user.js").write_text("".join(f"user_pref({json.dumps(k)}, {json.dumps(v)});\n" for k, v in prefs.items()))
     ff = subprocess.Popen(["firefox", "--headless", "--no-remote", "--profile", str(prof), "--marionette", "--width", "1280", "--height", "800", "about:blank"],
                           env={**os.environ, "MOZ_REMOTE_ALLOW_SYSTEM_ACCESS": "1"},   # lets this script see the interface itself, not only pages
@@ -128,7 +129,8 @@ def main():
             print("  ", s)
         failed = 0
         for label, s, prop, want in ASSERTS:
-            got = m.js("""const e = document.querySelector(arguments[0]); return e ? getComputedStyle(e).getPropertyValue(arguments[1]) : 'no such part';""", s, prop)
+            got = m.js("""const [sel, pseudo] = arguments[0].split('::');   // 'x::before' reads the pseudo-element
+              const e = document.querySelector(sel); return e ? getComputedStyle(e, pseudo ? '::' + pseudo : null).getPropertyValue(arguments[1]) : 'no such part';""", s, prop)
             ok = got.strip() in want
             failed += not ok
             print(("ok   " if ok else "FAIL ") + f"{label}: {prop} = {got}" + ("" if ok else f", wanted {' or '.join(want)}"))
@@ -152,22 +154,42 @@ def css_rgb(h):
 
 
 def aether(token):
-    """A value as Aether's own stylesheet states it, so the copy in rabble-tokens.css cannot part from it unseen."""
-    css = (HERE.parents[1] / "assets/palette/rabble-palette.css").read_text()
-    return re.search(rf"--rabble-{token}:\s*([^;]+);", css).group(1).strip()
+    """A value as Aether's own stylesheets state it (the palette, then the frame), so a copy here cannot part from it unseen."""
+    for sheet in ("assets/palette/rabble-palette.css", "assets/theme/rabble-frame.css"):
+        found = re.search(rf"--rabble-{token}:\s*([^;]+);", (HERE.parents[1] / sheet).read_text())
+        if found:
+            return found.group(1).strip()
+    raise KeyError(token)
+
+
+def srgb_alpha(h, alpha):
+    """A colour at an alpha as Firefox prints a colour-mix result: color(srgb r g b / a), channels to six places."""
+    r, g, b = (round(int(h[i:i + 2], 16) / 255, 6) for i in (1, 3, 5))
+    return f"color(srgb {r:g} {g:g} {b:g} / {alpha:g})"
 
 
 C = palette()
 ASSERTS = [   # what, selector, property, the values that are right
     ("tab strip is the void", "#TabsToolbar", "background-color", [css_rgb(C["bg"])]),
-    ("toolbar is a surface", "#nav-bar", "background-color", [css_rgb(C["surface"])]),
-    ("selected tab carries a magenta edge", ".tabbrowser-tab[selected] .tab-background", "border-top-color", [css_rgb(C["magenta"])]),
-    ("inside a window is hard", ".tab-background", "border-top-left-radius", [aether("radius-edge")]),
-    ("no ring and no halo at rest", ".tabbrowser-tab[selected] .tab-background", "animation-name", ["none"]),
-    ("field is raised", "#urlbar > .urlbar-background", "background-color", [css_rgb(C["raised"])]),
-    ("address at rest has a neutral edge", "#urlbar:not([focused]) > .urlbar-background", "border-top-color", [css_rgb(C["border"])]),
-    ("popups have the window corner", "menupopup", "--panel-border-radius", [aether("radius-window")]),
-] + [(f"same {t} as Aether", ":root", f"--rabble-{t}", [aether(t)]) for t in ("rung-hover", "rung-selected", "rung-focus", "radius-edge", "radius-window", "font-mono", "font-ui")]
+    ("toolbar is the void too", "#nav-bar", "background-color", [css_rgb(C["bg"])]),
+    ("a tab has the frame's top corner", ".tab-background", "border-top-left-radius", [aether("frame-tab-radius")]),
+    ("selected tab wears the ring", ".tabbrowser-tab[selected] .tab-background::after", "animation-name", ["harmony-spin"]),
+    ("the page is in a ring", "#tabbrowser-tabpanels::before", "animation-name", ["harmony-spin"]),
+    ("the page has the frame's corner", "#tabbrowser-tabpanels", "border-top-left-radius", [aether("frame-radius")]),
+    ("address edge is magenta 25% in use, neutral when not", "#urlbar:not([focused]) > .urlbar-background", "border-top-color", [srgb_alpha(C["magenta"], 0.25), css_rgb(C["border"])]),
+    ("a sidebar is the void, not a surface", ":root", "--sidebar-background-color", [css_rgb(C["bg"]), C["bg"]]),
+    ("the pane role is the void", ":root", "--rabble-pane", [C["bg"]]),
+    ("the field role is raised", ":root", "--rabble-field", [C["raised"]]),
+    ("a card is the void", ":root", "--card-background-color", [css_rgb(C["bg"]), C["bg"]]),
+    ("address has the field corner", "#urlbar > .urlbar-background", "border-top-left-radius", [aether("field-radius")]),
+    ("interface text is the shared size", "#nav-bar", "font-size", [aether("ui-font-size")]),
+    ("popups are the lg rung", "menupopup", "--panel-border-radius", [aether("radius-lg")]),
+    ("a search box is the same rung as an input", ":root", "--input-search-border-radius", [aether("radius-sm")]),
+    ("an input is the sm rung", ":root", "--input-border-radius", [aether("radius-sm")]),
+    ("a button is the sm rung", ":root", "--button-border-radius", [aether("radius-sm")]),
+    ("a toolbar button is the sm rung", ":root", "--toolbarbutton-border-radius", [aether("radius-sm")]),
+] + [(f"same {t} as Aether", ":root", f"--rabble-{t}", [aether(t)]) for t in ("rung-hover", "rung-selected", "rung-focus", "radius-xs", "radius-sm", "radius-md", "radius-lg", "radius-xl", "radius-max", "radius-edge", "radius-window", "font-mono", "font-ui",
+                                                                              "ring-w", "frame-radius", "frame-tab-radius", "frame-gap", "flow-w", "field-radius", "field-height", "ring-period", "ui-font-size")]
 
 if __name__ == "__main__":
     sys.exit(main())

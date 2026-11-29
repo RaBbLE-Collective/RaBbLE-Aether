@@ -1,0 +1,99 @@
+/* vscodium-parts.css: what only VSCodium's workbench needs. The rings, tokens and motion are shared with every app and come from
+ * RaBbLE-Aether/assets/theme/rabble-frame.css; themes/frame/build.py puts them in front of this file and writes custom.css.
+ * Edit this file, never custom.css. No colour is typed here: every value is a --rabble-* name.
+ *
+ * Panels (activity bar, sidebar, editor group, terminal) wear the ring. Popups (command palette, menus, suggest, toasts) wear
+ * a glow only: a ring is a ::before laid over the element, and over a popup it would hide the text. */
+
+/* ══ Scrollbar ═══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb {
+  background: var(--rabble-magenta);
+  border-radius: 9999px;
+  box-shadow: 0 0 6px var(--rabble-magenta);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rabble-pink);
+  box-shadow: 0 0 10px var(--rabble-pink);
+}
+::-webkit-scrollbar-track  { background: var(--rabble-bg); }
+::-webkit-scrollbar-corner { background: var(--rabble-bg); }
+
+/* ══ Tabs ══ rounded top, an outline on every tab so its shape reads; the active one wears the tab ring (above) ═════════════ */
+.monaco-workbench .part.editor .tabs-container .tab,
+.monaco-workbench .part.editor .editor-group-container .tabs-container .tab {
+  border-radius: var(--rabble-frame-tab-radius) var(--rabble-frame-tab-radius) 0 0 !important;
+  margin: 0 1px !important;
+  position: relative !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease !important;
+}
+.monaco-workbench .part.editor .tabs-container .tab:not(.active),
+.monaco-workbench .part.editor .editor-group-container .tabs-container .tab:not(.active) {
+  box-shadow: inset 0 0 0 1px var(--rabble-outline-rest) !important;
+}
+.monaco-workbench .part.editor .tabs-container .tab:hover:not(.active),
+.monaco-workbench .part.editor .editor-group-container .tabs-container .tab:hover:not(.active) {
+  box-shadow: inset 0 0 0 1px var(--rabble-outline-hover) !important;
+}
+.monaco-workbench .part.editor .tabs-container .tab.active,
+.monaco-workbench .part.editor .editor-group-container .tabs-container .tab.active {
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* ══ Title and status bars ══ void, with a faint pink breath ═════════════════════════════════════════════════════════════ */
+.monaco-workbench .part.statusbar { box-shadow: 0 -1px var(--rabble-bar-glow) !important; }
+.monaco-workbench .part.titlebar  { box-shadow: 0  1px var(--rabble-bar-glow) !important; }
+
+/* ══ Popups ══ glow, not ring ═════════════════════════════════════════════════════════════════════════════════════════════ */
+.monaco-workbench .quick-input-widget {
+  border-radius: var(--rabble-radius-xl) !important;
+  border: 1px solid var(--rabble-popup-edge) !important;
+  box-shadow: var(--rabble-popup-glow) !important;
+  animation: harmony-glow var(--rabble-ring-period) linear infinite !important;
+}
+.monaco-workbench .context-view.monaco-menu-container {
+  border-radius: var(--rabble-radius-lg) !important;
+  border: 1px solid var(--rabble-popup-edge) !important;
+  box-shadow: var(--rabble-popup-glow) !important;
+  animation: harmony-glow var(--rabble-ring-period) linear infinite !important;
+}
+.monaco-workbench .notifications-toasts .notification-toast {
+  border-radius: var(--rabble-radius-lg) !important;
+  border: 1px solid var(--rabble-popup-edge) !important;
+  box-shadow: var(--rabble-popup-glow) !important;
+}
+.monaco-workbench .overlayWidgets .suggest-widget {
+  border-radius: var(--rabble-radius-md) !important;
+  border: 1px solid var(--rabble-popup-edge) !important;
+  box-shadow: var(--rabble-popup-glow) !important;
+}
+
+/* ══ Seams ══ the hairline under a sidebar section header, and between two panes of one editor group ═════════════════════════ */
+.monaco-workbench .part.sidebar .pane-header { border-bottom: 1px solid var(--rabble-seam) !important; }
+.monaco-workbench .part.editor > .content .editor-group-container + .editor-group-container { border-left: 1px solid var(--rabble-split) !important; }
+
+/* ══ Settings ══ its two panels are outlined, as Firefox's settings cards are: a hairline in the border colour at the md corner.
+ * Drawn as an overlay (::after), not a border, so the lists inside, which size themselves by script, are not pushed. */
+.monaco-workbench .settings-editor > .settings-body .settings-toc-container,
+.monaco-workbench .settings-editor > .settings-body .settings-tree-container {
+  position: relative;
+}
+.monaco-workbench .settings-editor > .settings-body .settings-toc-container::after,
+.monaco-workbench .settings-editor > .settings-body .settings-tree-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rabble-border);
+  border-radius: var(--rabble-radius-md);
+  pointer-events: none;
+  z-index: 4;
+}
+/* the two panels touch: one shared line between them, not two, so the first has no right edge and the second no round left corners */
+.monaco-workbench .settings-editor > .settings-body .settings-toc-container::after {
+  border-right: none;
+  border-radius: var(--rabble-radius-md) 0 0 var(--rabble-radius-md);
+}
+.monaco-workbench .settings-editor > .settings-body .settings-tree-container::after {
+  border-radius: 0 var(--rabble-radius-md) var(--rabble-radius-md) 0;
+}
