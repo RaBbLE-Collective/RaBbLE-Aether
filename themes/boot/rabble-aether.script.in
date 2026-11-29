@@ -1,0 +1,286 @@
+# rabble-aether.script: the RaBbLE boot splash. Source: boot/rabble-aether.script.in (edit that), values: boot/boot.json.
+# The entity is played from frames NeBuLA drew; every word that does not change is a picture Aether set, so no font is needed
+# for it. Only prompts, systemd messages and nothing else use live text.
+#   boot    frames once: the rims, the voids, then the eyes   loop   until the system is up   blink  now and then
+#   done    the entity slides to where the login screen draws it, the words fade
+
+@@GENERATED@@
+
+Window.SetBackgroundTopColor(bg.r, bg.g, bg.b);
+Window.SetBackgroundBottomColor(bg.r, bg.g, bg.b);
+W = Window.GetWidth();
+H = Window.GetHeight();
+scale = W / 1920.0;
+TICKS = 50;   # refreshes a second
+STEPS = 25;   # of those, the ones that do work
+last_step = -1;
+poke = 0;
+quiet = 0;
+mode = Plymouth.GetMode();
+if (mode == "shutdown" || mode == "reboot") quiet = 1;
+
+# Pictures are drawn at twice the 1920 size: on a 3840 screen they are used as they are.
+fun px(v) { return Math.Int(v * global.scale); }
+fun load(name) {
+  local.img = Image(name);
+  if (global.scale != 2) {
+    local.w = Math.Int(img.GetWidth() * global.scale / 2);
+    local.h = Math.Int(img.GetHeight() * global.scale / 2);
+    if (w < 1) w = 1;
+    if (h < 1) h = 1;
+    img = img.Scale(w, h);
+  }
+  return img;
+}
+fun three(i) {
+  if (i < 10) return "00" + i;
+  if (i < 100) return "0" + i;
+  return "" + i;
+}
+fun clamp01(v) {
+  if (v < 0) return 0;
+  if (v > 1) return 1;
+  return v;
+}
+
+# ---- backdrop
+bg_img = Image("assets/bg.png");
+if (bg_img.GetWidth() != W || bg_img.GetHeight() != H) bg_img = bg_img.Scale(W, H);
+bg_sprite = Sprite(bg_img);
+bg_sprite.SetPosition(0, 0, 1);
+
+# ---- entity: frames are read when first shown, so the splash opens at once
+ew = px(ENTITY_W);
+eh = px(ENTITY_H);
+motes = Sprite(load("assets/light-motes.png"));
+glow_p = Sprite(load("assets/light-portals.png"));
+glow_e = Sprite(load("assets/light-eyes.png"));
+entity = Sprite();
+motes.SetOpacity(0);
+glow_p.SetOpacity(0);
+glow_e.SetOpacity(0);
+# A sprite is repainted each time it is touched, even with the same value, and a 4K repaint is the daemon's whole cost.
+# So nothing is set unless it changed.
+last = [];
+fun op(sprite, key, v) {
+  if (global.last[key] == v) return;
+  global.last[key] = v;
+  sprite.SetOpacity(v);
+}
+fun place(x, y) {
+  local.bob = Math.Int(Math.Sin(global.clock * 0.6) * 6) * Math.Int(global.scale);
+  local.at = x * 100000 + y * 10 + bob;
+  if (global.last["at"] == at) return;
+  global.last["at"] = at;
+  motes.SetPosition(x, y + bob, 7);
+  glow_p.SetPosition(x, y, 8);
+  glow_e.SetPosition(x, y, 9);
+  entity.SetPosition(x + px(CUT_X), y + px(CUT_Y), 10);
+}
+fun ramp(t, a, b) { return clamp01((t - a) / (b - a)); }
+fun show_boot(i) {
+  # a boot frame is shown once: the previous one is let go
+  global.boot_img = load("frames/boot-" + three(i) + ".png");
+  entity.SetImage(global.boot_img);
+}
+fun show_loop(i) {
+  if (!global.loop_img[i]) global.loop_img[i] = load("frames/loop-" + three(i) + ".png");
+  entity.SetImage(global.loop_img[i]);
+}
+fun show_blink(i) {
+  if (!global.blink_img[i]) global.blink_img[i] = load("frames/blink-" + three(i) + ".png");
+  entity.SetImage(global.blink_img[i]);
+}
+
+# ---- brandmark, tagline, ready line, bar, on a soft dark ground so the grid does not run through the words
+col = Math.Int(W * COL_X);
+fun centred(img, y, z) {
+  local.s = Sprite(img);
+  s.SetPosition(Math.Int(global.col - img.GetWidth() / 2), Math.Int(y), z);
+  s.SetOpacity(0);
+  return s;
+}
+scrim_img = load("assets/scrim.png");
+scrim = Sprite(scrim_img);
+scrim.SetPosition(Math.Int(col - scrim_img.GetWidth() / 2), Math.Int(H * SCRIM_Y), 5);
+scrim.SetOpacity(0);
+wm_first = load("assets/wordmark-000.png");
+wm_img[0] = wm_first;
+wm_y = H * WM_Y;
+wm = centred(wm_first, wm_y, 20);
+tag_img = load("assets/tagline.png");
+tag_y = wm_y + wm_first.GetHeight() - px(30);
+tag = centred(tag_img, tag_y, 20);
+bar_y = Math.Int(tag_y + tag_img.GetHeight() + px(26));
+bar_w = px(BAR_W);
+bar_h = px(BAR_H);
+bar_x = Math.Int(col - bar_w / 2);
+track = centred(load("assets/bar-track.png"), bar_y, 40);
+fill_img = load("assets/bar-fill.png");
+fill = Sprite();
+fill.SetPosition(bar_x, bar_y, 41);
+ready_img = load("assets/ready.png");
+ready = centred(ready_img, bar_y + px(24), 42);
+message = Sprite();
+
+# ---- boot log: newest at the bottom, the rest move up and fade
+log_x = bar_x;
+log_y = Math.Int(H * LOG_Y) + px(LOG_H) * (LOG_SHOWN - 1);
+for (i = 0; i < LOG_N; i++) {
+  log_img = load("assets/log-" + three(i) + ".png");
+  line[i] = Sprite(log_img);
+  line[i].SetPosition(log_x, log_y, 30);
+  line[i].SetOpacity(0);
+}
+
+# ---- passphrase and question
+font = "JetBrains Mono " + Math.Int(12 * scale);
+panel_src = load("assets/panel.png");
+panel = Sprite(panel_src);
+panel_x = Math.Int((W - panel_src.GetWidth()) / 2);
+panel_y = Math.Int(H * 0.66);
+panel.SetPosition(panel_x, panel_y, 200);
+panel.SetOpacity(0);
+prompt = Sprite();
+entry = Sprite();
+asking = 0;
+fun ask(text_prompt, text_entry) {
+  global.asking = 1;
+  global.poke = 1;
+  local.a = Image.Text(text_prompt, cyan.r, cyan.g, cyan.b, 1, font);
+  local.b = Image.Text(text_entry, text.r, text.g, text.b, 1, font);
+  panel.SetOpacity(1);
+  prompt.SetImage(a);
+  prompt.SetPosition(Math.Int((W - a.GetWidth()) / 2), panel_y + px(38), 201);
+  prompt.SetOpacity(1);
+  entry.SetImage(b);
+  entry.SetPosition(Math.Int((W - b.GetWidth()) / 2), panel_y + px(86), 201);
+  entry.SetOpacity(1);
+}
+fun on_password(text_prompt, bullets) {
+  local.marks = " ";
+  for (i = 0; i < bullets; i++) marks = marks + "* ";
+  if (text_prompt == "") text_prompt = "Passphrase";
+  ask(text_prompt, marks);
+}
+fun on_question(text_prompt, answer) { ask(text_prompt, answer + " "); }
+fun on_normal() {
+  global.asking = 0;
+  global.poke = 1;
+  panel.SetOpacity(0);
+  prompt.SetOpacity(0);
+  entry.SetOpacity(0);
+}
+# what the system itself has to say (a disk check, a wait)
+fun on_message(m) {
+  if (m == "") { message.SetOpacity(0); return; }
+  local.m_img = Image.Text(m, text.r, text.g, text.b, 1, font);
+  message.SetImage(m_img);
+  message.SetPosition(Math.Int((W - m_img.GetWidth()) / 2), Math.Int(H * 0.92), 42);
+  message.SetOpacity(1);
+}
+
+# ---- clock
+tick = 0;
+done_at = 0;
+progress = 0;
+shown = 0;
+last_w = -1;
+last_frame = -1;
+# The clock is the system's: a slow screen drops frames, it does not slow the boot down.
+clock = 0;
+started = -1;
+fun on_progress(duration, p) {
+  global.progress = p;
+  if (global.started < 0) global.started = duration - global.clock;
+  if (duration - global.started > global.clock) global.clock = duration - global.started;
+}
+
+fun draw_entity(t) {
+  local.b = Math.Int(t * INTRO_FPS);
+  if (quiet) b = INTRO_N;
+  if (b < INTRO_N) {
+    if (b != global.last_frame) { show_boot(b); global.last_frame = b; }
+    return;
+  }
+  if (global.boot_img) global.boot_img = NULL;
+  local.n = Math.Int((t - INTRO_N / INTRO_FPS) * LOOP_FPS);
+  if (quiet) n = Math.Int(t * LOOP_FPS);
+  if (n < 0) n = 0;
+  if (n == global.last_frame - 1000) return;
+  global.last_frame = n + 1000;
+  local.k = n % LOOP_N;
+  local.round = Math.Int(n / LOOP_N);
+  if (k < BLINK_N && round > 0 && (round % BLINK_EVERY) == 0) show_blink(k);
+  else show_loop(k);
+}
+
+fun refresh() {
+  global.tick++;
+  global.clock = global.clock + 1 / TICKS;
+  local.t = global.clock;
+  # The pictures change at 12 to 15 a second; 25 steps a second carry the fades and the slide. The ticks between do nothing.
+  local.step = Math.Int(t * STEPS);
+  if (step == global.last_step && !global.poke) return;
+  global.last_step = step;
+  global.poke = 0;
+  draw_entity(t);
+  local.seen = 1;
+  if (asking) seen = 0.3;
+  op(entity, "e", seen);
+  # the light moves with the frames, not with the ticks: each change repaints a large area
+  local.beat = Math.Int(t * LOOP_FPS) / LOOP_FPS;
+  local.lit = beat;
+  if (quiet) lit = END;
+  local.kick = ramp(lit, VOIDS_0, VOIDS_1);
+  op(glow_p, "gp", (0.2 * ramp(lit, 0.2, VOIDS_0) + 0.7 * kick + 0.1 * Math.Sin(beat * 2.6) * kick) * seen);
+  op(glow_e, "ge", ramp(lit, EYES_0 + 0.5, EYES_1) * (0.85 + 0.15 * Math.Sin(beat * 2.6)) * seen);
+  op(motes, "m", ramp(lit, VOIDS_0, END) * seen);
+
+  # done: to the place the login screen draws it
+  local.gone = 0;
+  if (progress >= 0.97 && done_at == 0 && !quiet) global.done_at = t;
+  if (done_at > 0) {
+    local.u = clamp01((t - done_at) / SLIDE_S);
+    gone = u * u * (3 - 2 * u);
+  }
+  if (quiet) gone = 1;
+  place(Math.Int(W * (BOOT_X + (REST_X - BOOT_X) * gone) - ew / 2), Math.Int(H * (BOOT_Y + (REST_Y - BOOT_Y) * gone) - eh / 2));
+  local.on = 1 - gone;
+
+  # words come in with the voids
+  local.w_on = clamp01((t - 1.3) / 1.2) * on * seen;
+  local.c = Math.Int(t * 4) % WM_N;
+  if (!wm_img[c]) wm_img[c] = load("assets/wordmark-" + three(c) + ".png");
+  if (c != global.last["wmc"]) { global.last["wmc"] = c; wm.SetImage(wm_img[c]); }
+  op(wm, "wm", w_on);
+  op(scrim, "sc", clamp01(t * 2) * on * seen);
+  op(tag, "tg", w_on);
+  op(track, "tr", w_on);
+
+  global.shown = shown + (progress - shown) * 0.08;
+  local.w = Math.Int(bar_w * clamp01(shown));
+  if (w > 0 && w != last_w) { fill.SetImage(fill_img.Crop(0, 0, w, bar_h)); global.last_w = w; }
+  op(fill, "f", w_on);
+  if (done_at > 0) op(ready, "r", on * clamp01((t - done_at) * 5));
+
+  # log
+  if (!quiet) {
+    local.count = 0;
+    for (i = 0; i < LOG_N; i++) if (t >= log_at[i]) count++;
+    for (i = 0; i < count; i++) {
+      local.after = count - 1 - i;
+      local.o = clamp01((t - log_at[i]) * 6);
+      if (after >= LOG_SHOWN - 2) o = o * clamp01((LOG_SHOWN - after) / 3);
+      if (global.last["lp" + i] != after) { global.last["lp" + i] = after; line[i].SetPosition(log_x, log_y - after * px(LOG_H), 30); }
+      op(line[i], "l" + i, o * on * seen);
+    }
+  }
+}
+
+Plymouth.SetRefreshFunction(refresh);
+Plymouth.SetBootProgressFunction(on_progress);
+Plymouth.SetMessageFunction(on_message);
+Plymouth.SetDisplayPasswordFunction(on_password);
+Plymouth.SetDisplayQuestionFunction(on_question);
+Plymouth.SetDisplayNormalFunction(on_normal);

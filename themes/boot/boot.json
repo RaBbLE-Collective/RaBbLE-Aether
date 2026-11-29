@@ -1,0 +1,15 @@
+{
+  "about": "Every knob of the boot pictures: GRUB, Plymouth, login, lock. Change one, then: bash RaBbLE-Grimoire/spells/boot-art.sh build. Lengths are px on a 1920x1200 screen; positions are fractions of the screen.",
+  "entity": { "width": 520, "bootX": 0.25, "bootY": 0.5, "restX": 0.5, "restY": 0.4 },
+  "frames": { "introFps": 15, "loopFps": 12, "blinkFrames": 5, "blinkEvery": 2 },
+  "column": { "x": 0.64, "wordmarkY": 0.36, "wordmarkPx": 84, "wordmarkSteps": 28, "scrim": [0.23, 900, 1320], "tagline": "Low Entropy. Infinite Resonance.", "ready": "RaBbLE is awake." },
+  "bar": { "width": 560, "height": 5 },
+  "log": { "y": 0.64, "lines": 7, "lineHeight": 26, "px": 16, "width": 900 },
+  "slideSeconds": 1.1,
+  "grub": {
+    "deckWidth": 1640,
+    "status": "RaBbLE-OS",
+    "hints": [["A", "Enter", "boot"], ["B", "Esc", "back"], ["X", "c", "console"], ["Y", "e", "edit"]],
+    "timeout": "RaBbLE wakes in %d s"
+  }
+}

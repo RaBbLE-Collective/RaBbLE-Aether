@@ -4,7 +4,7 @@
 // Import this before any other Collective SCSS.
 
 // ── Core Neons ─────────────────────────────────────────────────────
-$rabble-magenta:  #ff2d78;
+$rabble-magenta:  #ff2d9b;
 $rabble-cyan:     #00f5ff;
 $rabble-violet:   #bf5fff;
 $rabble-pink:     #ff79c6;
@@ -22,7 +22,7 @@ $rabble-muted:    #6b6880;
 $rabble-dimmer:   #3d3860;   // Decorative only: 1.9:1 on bg, never body text
 
 // ── Semantic ───────────────────────────────────────────────────────
-$rabble-red:      #e05c6f;
+$rabble-red:      #ff2d6a;
 $rabble-green:    #50fa7b;
 $rabble-yellow:   #f1fa8c;
 
@@ -44,10 +44,12 @@ $rabble-space: (
 
 // ── Border radius ──────────────────────────────────────────────────
 $rabble-radius: (
+  xs:   2px,
   sm:   4px,
-  md:   8px,
-  lg:   12px,
-  xl:   20px,
+  md:   6px,
+  lg:   8px,
+  xl:   12px,
+  max:  12px,
   pill: 9999px
 );
 

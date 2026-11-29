@@ -45,14 +45,14 @@ The entity renderer targets a **460px wide × 320px tall** canvas (CSS pixels). 
 - **Inner shadow/core glow:** `rgba(220,235,255,0.85)`, blur 22px — creates a warm bright core
 
 ### Stroke / Neon Border
-- **Left orb stroke:** `#ff2d78` (Hot Magenta)
+- **Left orb stroke:** `#ff2d9b` (Hot Magenta)
 - **Right orb stroke:** `#00f5ff` (Electric Cyan)
 - **Stroke width:** 2px
 - **Stroke glow (box-shadow):** pulse between 8px and 28px blur (sin wave over time: `18 + 10*sin(t)`)
 
 ### Halo
 Each orb has a radial gradient halo spreading outward from its center:
-- **Inner:** orb color at 22% opacity (`#ff2d78` or `#00f5ff` + `'38'` hex alpha)
+- **Inner:** orb color at 22% opacity (`#ff2d9b` or `#00f5ff` + `'38'` hex alpha)
 - **Outer:** fully transparent
 - **Halo radius:** orb height × (0.80 to 0.92) — pulses gently with time
   - Range: ~45px to ~52px from orb center
@@ -83,7 +83,7 @@ Each eye has one orbital ring — a thin horizontal ellipse that appears to inte
 This offset means the portals cross the **lower third of the left orb** and the **upper third of the right orb**, giving the impression of the orbs partially emerging from or sinking into a horizontal plane.
 
 ### Color
-- **Left portal:** `#ff2d78` (Hot Magenta)
+- **Left portal:** `#ff2d9b` (Hot Magenta)
 - **Right portal:** `#00f5ff` (Electric Cyan)
 
 ### Visual Treatment
@@ -178,13 +178,13 @@ LEFT ORB (magenta eye):
 - Shape: tall narrow vertical oval, 30px wide × 112px tall
 - Fill: #f8faff (near-white, very slightly cool blue tint)
 - Inner core glow: white, ~22px shadow blur
-- Neon stroke: 2px, color #ff2d78 (hot magenta), glow blur 20–28px
+- Neon stroke: 2px, color #ff2d9b (hot magenta), glow blur 20–28px
 - Outer halo: radial gradient, magenta at 22% opacity fading to transparent, radius ~50px
 
 LEFT PORTAL RING (below left orb):
 - Horizontal ellipse, 62px wide × 19px tall
 - Centered at: same X as left orb, positioned ~25px BELOW left orb center
-- Stroke only, 1.8px, color #ff2d78, glow blur ~15px
+- Stroke only, 1.8px, color #ff2d9b, glow blur ~15px
 - Interior: dark void radial gradient (#010108 center → transparent)
 
 RIGHT ORB (cyan eye):
@@ -228,7 +228,7 @@ Large orbital sweep arcs (the dramatic encircling rings):
 - CYAN SWEEP: a bold sweeping arc that enters from upper-left, curves over the top of the entity,
   and exits to the right. Color #00f5ff, glow 15–20px, slightly varying stroke width.
 - MAGENTA SWEEP: a bold sweeping arc that enters from the right, curves under the bottom of
-  the entity, and exits to the left. Color #ff2d78, glow 15–20px, slightly varying stroke width.
+  the entity, and exits to the left. Color #ff2d9b, glow 15–20px, slightly varying stroke width.
 - Together the two arcs loosely encircle the entity, passing each other at left and right.
 - The arcs should feel dynamic and slightly irregular — orbital, not perfectly circular.
 

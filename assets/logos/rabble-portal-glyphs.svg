@@ -5,15 +5,15 @@
   <defs>
     <!-- Background void -->
     <radialGradient id="bg-glow" cx="50%" cy="50%" r="60%">
-      <stop offset="0%"   stop-color="#1a0030" stop-opacity="1"/>
+      <stop offset="0%"   stop-color="#1a1b2e" stop-opacity="1"/>
       <stop offset="100%" stop-color="#0a0010" stop-opacity="1"/>
     </radialGradient>
 
     <!-- Glyph 1: magenta fill -->
     <radialGradient id="glyph1-fill" cx="50%" cy="40%" r="70%">
       <stop offset="0%"   stop-color="#ff79c6"/>
-      <stop offset="60%"  stop-color="#ff2d78"/>
-      <stop offset="100%" stop-color="#bf0050"/>
+      <stop offset="60%"  stop-color="#ff2d9b"/>
+      <stop offset="100%" stop-color="#b11f6f"/>
     </radialGradient>
 
     <!-- Glyph 2: cyan fill -->
@@ -25,8 +25,8 @@
 
     <!-- Shared shadow gradient (ground shadow below/above glyphs) -->
     <radialGradient id="shadow1-g" cx="50%" cy="50%" r="50%">
-      <stop offset="0%"   stop-color="#ff2d78" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#ff2d78" stop-opacity="0"/>
+      <stop offset="0%"   stop-color="#ff2d9b" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ff2d9b" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="shadow2-g" cx="50%" cy="50%" r="50%">
       <stop offset="0%"   stop-color="#00f5ff" stop-opacity="0.35"/>
@@ -36,7 +36,7 @@
     <!-- Glow filters -->
     <filter id="glow-magenta" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="8" result="blur"/>
-      <feFlood flood-color="#ff2d78" flood-opacity="0.7" result="color"/>
+      <feFlood flood-color="#ff2d9b" flood-opacity="0.7" result="color"/>
       <feComposite in="color" in2="blur" operator="in" result="glow"/>
       <feMerge>
         <feMergeNode in="glow"/>
@@ -69,7 +69,7 @@
   <!-- ── GLYPH 1 — Magenta, shadow below ── -->
   <g transform="translate(210, 175)" filter="url(#glow-soft)">
     <!-- Ambient glow halo -->
-    <ellipse cx="0" cy="0" rx="60" ry="118" fill="#ff2d78" opacity="0.08"/>
+    <ellipse cx="0" cy="0" rx="60" ry="118" fill="#ff2d9b" opacity="0.08"/>
     <!-- Ground shadow -->
     <ellipse cx="0" cy="94" rx="90" ry="20" fill="url(#shadow1-g)"/>
     <!-- Dark horizon band intersecting the oval -->
@@ -77,7 +77,7 @@
     <!-- Main oval -->
     <ellipse cx="0" cy="0" rx="34" ry="103"
       fill="url(#glyph1-fill)"
-      stroke="#ff2d78" stroke-width="2.5"
+      stroke="#ff2d9b" stroke-width="2.5"
       filter="url(#glow-magenta)"/>
   </g>
 

@@ -1,0 +1,50 @@
+# {{ ansible_managed | default('RaBbLE-Aether') }}
+# GRUB as the Pocket Deck: deck.png is <nebula-deck> as NeBuLA draws it; the menu sits in its screen.
+# Source: boot/grub-theme.j2.in (edit that), positions from boot/build.mjs. k: pixels on a 1200-line screen become pixels on this one.
+{% set k = (rabble_grub_theme_body | default(16)) / 16 %}
+{% set body = (28 * k) | round | int %}{% set small = (22 * k) | round | int %}{% set term = (12 * k) | round | int %}
+desktop-image: "deck.png"
+desktop-image-scale-method: "stretch"
+desktop-color: "#0a0010"
+title-text: ""
+message-color: "#e8e6f0"
+message-bg-color: "#0a0010"
+terminal-font: "RaBbLE Term Regular {{ term }}"
+terminal-left: "11%+{{ (3.60 * k) | round | int }}"
+terminal-top: "19%+{{ (0.84 * k) | round | int }}"
+terminal-width: "53%+{{ (0.92 * k) | round | int }}"
+terminal-height: "38%+{{ (10.09 * k) | round | int }}"
+terminal-border: "0"
+
++ boot_menu {
+  left = 12%+{{ (4.40 * k) | round | int }}
+  top = 27%+{{ (11.15 * k) | round | int }}
+  width = 50%+{{ (18.52 * k) | round | int }}
+  height = 25%+{{ (1.78 * k) | round | int }}
+  item_font = "RaBbLE Mono Regular {{ body }}"
+  selected_item_font = "RaBbLE Mono Regular {{ body }}"
+  item_color = "#6b6880"
+  selected_item_color = "#e8e6f0"
+  item_height = {{ (52 * k) | round | int }}
+  item_padding = {{ (18 * k) | round | int }}
+  item_spacing = {{ (6 * k) | round | int }}
+  item_icon_space = 0
+  icon_width = 0
+  icon_height = 0
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
++ progress_bar {
+  id = "__timeout__"
+  left = 12%+{{ (4.40 * k) | round | int }}
+  top = 54%+{{ (2.93 * k) | round | int }}
+  width = 50%+{{ (18.52 * k) | round | int }}
+  height = {{ (26 * k) | round | int }}
+  font = "RaBbLE Mono Regular {{ small }}"
+  text = "RaBbLE wakes in %d s"
+  text_color = "#e8e6f0"
+  fg_color = "#2a2840"
+  bg_color = "#0a0010"
+  border_color = "#2a2840"
+}

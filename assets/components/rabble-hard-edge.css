@@ -1,0 +1,481 @@
+/**
+ * rabble-hard-edge.css: the default Aether look for controls (S356)
+ *
+ * Matte surfaces, one coloured edge, seams instead of gradient bars, no hover lift,
+ * no shimmer. The one gradient is the pair of poles (-magenta-cyan, -cyan-magenta). Glow appears only on the active element
+ * (.is-active / aria-pressed / the focused field) and scales with --aether-neon at the
+ * use site, so a wrapper that sets --aether-neon or --rabble-accent re-skins its keys.
+ *
+ *   Key      .rabble-btn   (neutral key, hover edge = accent, magenta by default)
+ *            -cyan, -magenta, -ghost, -sm, -lg, .is-secondary / .secondary (quiet key)
+ *            -magenta-cyan, -cyan-magenta (both poles; with -primary the fill flows)
+ *            shapes: -soft (4px), -round (12px), -pill, -circle (icon key)
+ *   Plate    .rabble-card  (-magenta | -cyan | -violet set the accent)
+ *   Fields   .rabble-input, .rabble-check, .rabble-radio
+ *   Tabs     .rabble-tabs > .rabble-tab
+ *   Table    .rabble-table
+ *
+ * Default accent: --rabble-accent is magenta, so a plain .rabble-btn keeps a neutral
+ * bottom edge and turns it magenta on hover and when active. Magenta is the primary
+ * pole, and a neutral rest state keeps the colour meaningful (cyan keys mean "link
+ * or connect", an active key is the thing that is on). This matches the approved
+ * Pocket Deck prototype.
+ *
+ * States: rest, hover, focus-visible, pressed (:active or .is-pressed), disabled
+ * (:disabled or aria-disabled="true"), invalid (aria-invalid="true" or .is-invalid),
+ * active (.is-active or aria-pressed="true").
+ */
+
+/* ═══════════════════════════════════════════════════════════════
+   KEY: matte button, bottom edge 3px that collapses when pressed
+   ═══════════════════════════════════════════════════════════════ */
+
+.rabble-btn {
+  --rabble-key-edge: var(--rabble-border);
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--rabble-space-2);
+  padding: 10px 20px;
+  background: var(--rabble-raised);
+  color: var(--rabble-text);
+  border: var(--rabble-edge-w) solid var(--rabble-border);
+  border-bottom: var(--rabble-edge-press) solid var(--rabble-key-edge);
+  border-radius: var(--rabble-radius-edge);
+  box-shadow: var(--rabble-key-glow, none);
+  cursor: pointer;
+  font-family: var(--rabble-font-ui);
+  font-size: var(--rabble-fs-small);
+  font-weight: 600;
+  letter-spacing: var(--rabble-tracking-ui);
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: none;
+  transition: border-color var(--rabble-t-fast) var(--rabble-ease-snap),
+              background var(--rabble-t-fast) var(--rabble-ease-snap),
+              color var(--rabble-t-fast) var(--rabble-ease-snap);
+}
+
+.rabble-btn:hover {
+  background: color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-hover), var(--rabble-raised));
+  border-color: color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-focus), var(--rabble-border));
+  border-bottom-color: color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-focus), var(--rabble-border));
+}
+
+/* Pressed: the bottom edge collapses and the label sinks by the same amount, so the key keeps its height */
+.rabble-btn:active,
+.rabble-btn.is-pressed {
+  border-bottom-width: var(--rabble-edge-w);
+  padding-top: 12px;
+}
+
+.rabble-btn:focus-visible {
+  outline: 2px solid var(--rabble-magenta);
+  outline-offset: 2px;
+  box-shadow: var(--rabble-key-glow, none);
+}
+
+/* Edge tones: the colour lives on the bottom edge only; the label stays off-white */
+.rabble-btn-cyan { --rabble-accent: var(--rabble-cyan);    --rabble-key-edge: var(--rabble-cyan); }
+.rabble-btn-magenta { --rabble-accent: var(--rabble-magenta); --rabble-key-edge: var(--rabble-magenta); }
+
+/* Ghost: no fill, the edge stays visible (consumers use it for toolbar buttons) */
+.rabble-btn-ghost {
+  background: transparent;
+  color: var(--rabble-text);
+  border-color: var(--rabble-border);
+  border-bottom-color: var(--rabble-border);
+}
+.rabble-btn-ghost:hover {
+  background: var(--rabble-surface);
+  color: var(--rabble-text);
+  border-color: var(--rabble-border);
+  border-bottom-color: var(--rabble-accent);
+}
+
+/* Primary: the one thing to do here. Filled accent, dark label, one per view */
+.rabble-btn-primary { background: var(--rabble-accent); border-color: var(--rabble-accent); border-bottom-color: color-mix(in oklch, var(--rabble-accent) 62%, var(--aether-grad-mid)); color: var(--rabble-bg); }
+.rabble-btn-primary:hover { background: var(--rabble-pink); border-color: var(--rabble-pink); border-bottom-color: var(--rabble-accent); }
+
+/* Both poles: RaBbLE's own key. At rest the flow is on the bottom edge, as on -cyan and -magenta; hover and
+   active carry it all round. The border is a layer under an opaque fill, so it follows any corner.
+   Disabled and invalid keep the plain rules further down: a verdict or an inert key is no place for the poles. */
+.rabble-btn-magenta-cyan { --rabble-flow: var(--rabble-flow-magenta-cyan); --rabble-pole-l: var(--rabble-magenta); --rabble-pole-r: var(--rabble-cyan); }
+.rabble-btn-cyan-magenta { --rabble-flow: var(--rabble-flow-cyan-magenta); --rabble-pole-l: var(--rabble-cyan); --rabble-pole-r: var(--rabble-magenta); }
+.rabble-btn:is(.rabble-btn-magenta-cyan, .rabble-btn-cyan-magenta) {
+  --rabble-key-fill: var(--rabble-raised);
+  --rabble-key-rest: var(--rabble-border);
+  --rabble-key-band: calc(100% - var(--rabble-edge-press));   /* neutral down to here; the flow below it */
+  --rabble-key-paint:
+    linear-gradient(var(--rabble-key-fill), var(--rabble-key-fill)) padding-box,
+    linear-gradient(180deg, var(--rabble-key-rest) var(--rabble-key-band), transparent var(--rabble-key-band)) border-box,
+    var(--rabble-flow) border-box;
+  border-color: transparent;
+  background: var(--rabble-key-paint);
+}
+.rabble-btn:is(.rabble-btn-magenta-cyan, .rabble-btn-cyan-magenta):is(.rabble-btn-round, .rabble-btn-pill, .rabble-btn-circle) { --rabble-key-band: 62%; }
+.rabble-btn:is(.rabble-btn-magenta-cyan, .rabble-btn-cyan-magenta):hover {
+  --rabble-key-fill: color-mix(in srgb, var(--rabble-violet) var(--rabble-rung-hover), var(--rabble-raised));
+  --rabble-key-rest: color-mix(in srgb, var(--rabble-border) 62%, transparent);   /* 38 percent of the poles: the focus rung */
+}
+/* Filled: the flow is the key, a darker flow its bottom edge */
+.rabble-btn-primary:is(.rabble-btn-magenta-cyan, .rabble-btn-cyan-magenta) {
+  --rabble-key-band: calc(100% - var(--rabble-edge-press));
+  --rabble-key-paint:
+    linear-gradient(180deg, transparent var(--rabble-key-band), color-mix(in srgb, var(--rabble-bg) 45%, transparent) var(--rabble-key-band)) border-box,
+    var(--rabble-flow) border-box;
+  color: var(--rabble-bg);
+}
+.rabble-btn-primary:is(.rabble-btn-magenta-cyan, .rabble-btn-cyan-magenta):hover { filter: brightness(1.1); }
+.rabble-btn:is(.rabble-btn-magenta-cyan, .rabble-btn-cyan-magenta):is(.is-active, [aria-pressed="true"]) {
+  --rabble-key-fill: color-mix(in srgb, var(--rabble-violet) 10%, var(--rabble-raised));
+  --rabble-key-rest: transparent;
+  --rabble-key-glow:
+    calc(-5px * var(--aether-neon, 1)) 0 calc(14px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-pole-l) calc(var(--aether-neon, 1) * 36%), transparent),
+    calc(5px * var(--aether-neon, 1)) 0 calc(14px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-pole-r) calc(var(--aether-neon, 1) * 36%), transparent);
+  border-color: transparent;
+  background: var(--rabble-key-paint);
+}
+
+/* Shapes: square is the default; rounding is opt-in. -pill is the third step */
+.rabble-btn-soft   { border-radius: var(--rabble-radius-sm); }
+.rabble-btn-round  { border-radius: var(--rabble-radius-lg); }
+.rabble-btn-circle { border-radius: 50%; width: 44px; height: 44px; padding: 0; }
+.rabble-btn-circle.rabble-btn-sm { width: 34px; height: 34px; padding: 0; }
+.rabble-btn-circle.rabble-btn-lg { width: 56px; height: 56px; padding: 0; }
+.rabble-btn-circle:active,
+.rabble-btn-circle.is-pressed { padding: 2px 0 0; }
+
+/* Sizes */
+.rabble-btn-sm { padding: 6px 14px; font-size: var(--rabble-fs-micro); }
+.rabble-btn-sm:active,
+.rabble-btn-sm.is-pressed { padding-top: 8px; }
+.rabble-btn-lg { padding: 14px 28px; font-size: var(--rabble-fs-body); }
+.rabble-btn-lg:active,
+.rabble-btn-lg.is-pressed { padding-top: 16px; }
+
+/* Active (latched on): accent edge all round plus the only glow in the set */
+.rabble-btn.is-active,
+.rabble-btn[aria-pressed="true"] {
+  --rabble-key-glow:
+    0 0 calc(14px * var(--aether-neon, 1)) color-mix(in srgb, var(--rabble-accent) calc(var(--aether-neon, 1) * 40%), transparent);
+  border-color: var(--rabble-accent);
+  background: color-mix(in srgb, var(--rabble-accent) 10%, var(--rabble-raised));
+}
+.rabble-btn-primary:is(.is-active, [aria-pressed="true"]):not(.rabble-btn-magenta-cyan, .rabble-btn-cyan-magenta) { background: var(--rabble-accent); }
+
+/* Invalid: the edge turns red, nothing else moves */
+.rabble-btn[aria-invalid="true"],
+.rabble-btn.is-invalid {
+  border-color: var(--rabble-red);
+  --rabble-key-edge: var(--rabble-red);
+}
+
+/* Disabled: flat, dim, inert */
+.rabble-btn:disabled,
+.rabble-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--rabble-raised);
+  border-color: var(--rabble-border);
+  border-bottom-width: var(--rabble-edge-w);
+  color: var(--rabble-text);   /* a disabled primary loses its fill, so it loses its dark label */
+  filter: none;
+  --rabble-key-glow: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PLATE: card with a seam instead of a gradient bar and lift
+   Top seam = 1px bevel highlight; a short accent segment marks the owner.
+   ═══════════════════════════════════════════════════════════════ */
+
+.rabble-card {
+  position: relative;
+  background: var(--rabble-raised);
+  border: var(--rabble-edge-w) solid var(--rabble-border);
+  border-radius: var(--rabble-radius-edge);
+  padding: var(--rabble-space-5);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rabble-text) 6%, transparent);
+  transition: border-color var(--rabble-t-fast) var(--rabble-ease-snap);
+}
+
+.rabble-card::before {
+  content: '';
+  position: absolute; top: calc(var(--rabble-edge-w) * -1); left: calc(var(--rabble-edge-w) * -1);
+  width: var(--rabble-space-5); height: 2px;
+  background: var(--rabble-mark);
+  transition: width var(--rabble-t-med) var(--rabble-ease-snap);
+}
+
+.rabble-card:hover {
+  border-color: color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-focus), var(--rabble-border));
+}
+
+/* Active: accent edge all round, inner line, the segment runs the full width. No glow on cards. */
+.rabble-card.is-active {
+  border-color: var(--rabble-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rabble-accent) 35%, transparent);
+}
+.rabble-card.is-active::before { width: calc(100% + var(--rabble-edge-w) * 2); background: var(--rabble-accent); }
+
+.rabble-card.is-flat { box-shadow: none; }
+
+/* ═══════════════════════════════════════════════════════════════
+   FIELDS: hard-edge input, select, textarea, check, radio
+   ═══════════════════════════════════════════════════════════════ */
+
+.rabble-input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block; width: 100%;
+  padding: 10px 12px;
+  background: var(--rabble-bg);
+  color: var(--rabble-text);
+  border: var(--rabble-edge-w) solid var(--rabble-border);
+  border-bottom: 2px solid var(--rabble-border);
+  border-radius: var(--rabble-radius-edge);
+  font-family: var(--rabble-font-mono);
+  font-size: var(--rabble-fs-small);
+  letter-spacing: var(--rabble-tracking-mono);
+  caret-color: var(--rabble-magenta);
+  outline: none;
+  transition: border-color var(--rabble-t-fast) var(--rabble-ease-snap);
+}
+.rabble-input::placeholder { color: var(--rabble-muted); }
+.rabble-input:hover { border-color: color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-selected), var(--rabble-border)); }
+
+/* Focus: the bottom edge lights, no halo. */
+.rabble-input:focus,
+.rabble-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-bottom-color: var(--rabble-accent);
+}
+.rabble-input.typing { border-bottom-color: var(--rabble-magenta); }
+
+.rabble-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-bottom-width: var(--rabble-edge-w);
+}
+
+.rabble-input[aria-invalid="true"],
+.rabble-input.is-invalid {
+  border-color: var(--rabble-red);
+  border-bottom-color: var(--rabble-red);
+}
+
+textarea.rabble-input { min-height: 4.5em; resize: vertical; line-height: 1.5; }
+
+/* Select: a two-triangle caret drawn with gradients so it takes token colours */
+select.rabble-input {
+  padding-right: var(--rabble-space-6);
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--rabble-muted) 50%),
+    linear-gradient(135deg, var(--rabble-muted) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+select.rabble-input:focus {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--rabble-accent) 50%),
+    linear-gradient(135deg, var(--rabble-accent) 50%, transparent 50%);
+}
+
+/* Check and radio: 14px sockets, filled with the accent when set */
+.rabble-check,
+.rabble-radio {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-grid; place-content: center;
+  width: 14px; height: 14px; flex-shrink: 0;
+  margin: 0;
+  background: var(--rabble-bg);
+  border: var(--rabble-edge-w) solid var(--rabble-border);
+  cursor: pointer;
+  vertical-align: middle;
+  transition: border-color var(--rabble-t-fast) var(--rabble-ease-snap),
+              background var(--rabble-t-fast) var(--rabble-ease-snap);
+}
+.rabble-check { border-radius: var(--rabble-radius-edge); }
+.rabble-radio { border-radius: 50%; }
+
+.rabble-check:hover,
+.rabble-radio:hover { border-color: var(--rabble-accent); }
+
+.rabble-check::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--rabble-bg);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform var(--rabble-t-fast) var(--rabble-ease-snap);
+}
+.rabble-check:checked { background: var(--rabble-accent); border-color: var(--rabble-accent); }
+.rabble-check:checked::before { transform: scale(1); }
+
+.rabble-radio::before {
+  content: '';
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--rabble-accent);
+  transform: scale(0);
+  transition: transform var(--rabble-t-fast) var(--rabble-ease-snap);
+}
+.rabble-radio:checked { border-color: var(--rabble-accent); }
+.rabble-radio:checked::before { transform: scale(1); }
+
+.rabble-radio:focus-visible { outline: 2px solid var(--rabble-magenta); outline-offset: 2px; box-shadow: none; }
+
+.rabble-radio:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.rabble-radio[aria-invalid="true"] { border-color: var(--rabble-red); }
+
+/* ═══════════════════════════════════════════════════════════════
+   TABS: square, mono caps, selected = accent top edge + raised fill
+   ═══════════════════════════════════════════════════════════════ */
+
+.rabble-tabs {
+  display: flex; align-items: flex-end; gap: 0;
+  border-bottom: var(--rabble-edge-w) solid var(--rabble-border);
+}
+
+.rabble-tab {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--rabble-muted);
+  border: var(--rabble-edge-w) solid transparent;
+  border-top: 2px solid transparent;
+  border-radius: var(--rabble-radius-hard);
+  margin-bottom: calc(var(--rabble-edge-w) * -1);
+  cursor: pointer;
+  font-family: var(--rabble-font-mono);
+  font-size: var(--rabble-fs-micro);
+  letter-spacing: var(--rabble-tracking-ui);
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: none;
+  transition: color var(--rabble-t-fast) var(--rabble-ease-snap),
+              background var(--rabble-t-fast) var(--rabble-ease-snap);
+}
+.rabble-tab:hover { color: var(--rabble-text); background: color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-hover), var(--rabble-raised)); }
+
+.rabble-tab[aria-selected="true"],
+.rabble-tab.is-active {
+  color: var(--rabble-text);
+  background: var(--rabble-raised);
+  border-color: var(--rabble-border);
+  border-top-color: var(--rabble-accent);
+  border-bottom-color: var(--rabble-raised);
+}
+
+.rabble-tab:focus-visible { outline: 2px solid var(--rabble-magenta); outline-offset: -2px; box-shadow: none; }
+
+.rabble-tab[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; background: transparent; color: var(--rabble-muted); }
+
+/* ═══════════════════════════════════════════════════════════════
+   TABLE: mono, hairline rows, accent notch on the selected row
+   ═══════════════════════════════════════════════════════════════ */
+
+.rabble-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--rabble-font-mono);
+  font-size: var(--rabble-fs-micro);
+  color: var(--rabble-text);
+}
+
+.rabble-table th {
+  padding: var(--rabble-space-2) var(--rabble-space-3);
+  text-align: left;
+  font-size: var(--rabble-fs-nano);
+  font-weight: 400;
+  letter-spacing: var(--rabble-tracking-ui);
+  text-transform: uppercase;
+  color: var(--rabble-muted);
+  border-bottom: var(--rabble-edge-w) solid var(--rabble-border);
+}
+
+.rabble-table td {
+  padding: var(--rabble-space-2) var(--rabble-space-3);
+  border-bottom: var(--rabble-edge-w) solid color-mix(in srgb, var(--rabble-border) 60%, transparent);
+}
+
+.rabble-table tbody tr:hover td { background: var(--rabble-surface); }
+
+.rabble-table tbody tr:hover td { background: color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-hover), var(--rabble-raised)); }
+.rabble-table tr.is-selected td { background: color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-selected), var(--rabble-raised)); }
+.rabble-table tr.is-selected td:first-child { box-shadow: inset 2px 0 0 var(--rabble-accent); }
+
+.rabble-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.rabble-table tbody tr:last-child td { border-bottom: none; }
+
+/* ═══════════════════════════════════════════════════════════════
+   LEGACY VARIANT MAPPING: old names, new look
+   ═══════════════════════════════════════════════════════════════ */
+
+.rabble-btn-pill { border-radius: var(--rabble-radius-pill); }
+
+/* Secondary: a quiet key. Visible edge, muted label, no fill change until hover */
+.rabble-btn.is-secondary,
+.rabble-btn.secondary {
+  background: var(--rabble-surface);
+  color: var(--rabble-muted);
+}
+.rabble-btn.is-secondary:hover,
+.rabble-btn.secondary:hover { color: var(--rabble-text); }
+
+/* Card stripe variants now set the accent (segment and hover edge) */
+.rabble-card-magenta { --rabble-accent: var(--rabble-magenta); --rabble-mark: var(--rabble-magenta); }
+.rabble-card-cyan    { --rabble-accent: var(--rabble-cyan); --rabble-mark: var(--rabble-cyan); }
+.rabble-card-violet  { --rabble-accent: var(--rabble-violet); --rabble-mark: var(--rabble-violet); }
+
+/* Raised: the plate gets a key-style 3px bottom edge instead of a drop shadow */
+.rabble-card.is-raised { border-bottom-width: var(--rabble-edge-press); }
+
+/* ═══════════════════════════════════════════════════════════════
+   WINDOW: round outside, hard inside
+   A corner inside a box should be the box's radius minus its padding. Our padding is larger than our radius, so
+   inside a window that is zero: controls and nested boxes are square. Only the outermost box is round.
+   The window in focus carries the flowing cyan and magenta ring (Hyprland's active border); the others a faint violet edge.
+   The ring is the border itself, painted under an opaque fill, so it follows the corner and survives scrolling.
+   ═══════════════════════════════════════════════════════════════ */
+
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) {
+  --rabble-fill: var(--rabble-raised);
+  border-radius: var(--rabble-radius-window);
+  border: var(--rabble-ring-w) solid transparent;
+  background:
+    linear-gradient(var(--rabble-fill), var(--rabble-fill)) padding-box,
+    linear-gradient(color-mix(in srgb, var(--rabble-violet) 14%, var(--rabble-border)), color-mix(in srgb, var(--rabble-violet) 14%, var(--rabble-border))) border-box;
+}
+.rabble-panel, .rabble-whisper { --rabble-fill: color-mix(in srgb, var(--rabble-surface) 78%, var(--rabble-bg)); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.rabble-terminal, .rabble-overlay-login { --rabble-fill: var(--rabble-bg); }
+
+/* Focus follows the pointer or the keyboard, as in the compositor. .is-focused pins it */
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper):is(:hover, :focus-within, .is-focused) {
+  background:
+    linear-gradient(var(--rabble-fill), var(--rabble-fill)) padding-box,
+    conic-gradient(from var(--harmony-angle) in oklch, var(--rabble-cyan), var(--rabble-violet) 25%, var(--rabble-magenta) 50%, var(--rabble-violet) 75%, var(--rabble-cyan)) border-box;
+  animation: harmony-spin 9s steps(135) infinite;   /* 15 steps a second: the eye reads flow, the page repaints a quarter as often */
+}
+@media (prefers-reduced-motion: reduce) { :is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) { animation: none !important; } }
+
+/* Inside a window: square, quiet, no ring of its own */
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) :is(.rabble-panel, .rabble-card, .rabble-terminal, pre) {
+  border: var(--rabble-edge-w) solid var(--rabble-border);
+  border-radius: var(--rabble-radius-edge);
+  background: var(--rabble-fill, var(--rabble-bg));
+  animation: none;
+}
+/* A card's marker and bevel belong to the square plate; on a round window the marker sits inside the corner */
+.rabble-card::before { left: var(--rabble-radius-window); top: calc(var(--rabble-ring-w) * -1); }
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) .rabble-card::before { left: calc(var(--rabble-edge-w) * -1); top: calc(var(--rabble-edge-w) * -1); }
+.rabble-card.is-active { background: linear-gradient(var(--rabble-fill), var(--rabble-fill)) padding-box, linear-gradient(var(--rabble-accent), var(--rabble-accent)) border-box; box-shadow: none; }
+.rabble-card.is-active { animation: none; }
+:is(.rabble-panel, .rabble-card, .rabble-terminal, .rabble-overlay-login, .rabble-whisper) .rabble-card.is-active { border-color: var(--rabble-accent); }
+.rabble-card.is-active::before { display: none; }

@@ -1,0 +1,20 @@
+{
+  "about": "The boot log. at: seconds, or a mark of the entity's boot (rims, voids, eyes, blink, end; .0 start, .1 finish), or a mark plus seconds. kind: k note, u started, t reached, r plain. {nebula} {aether} {magenta} {cyan} {bg} {frames} {loop} are filled in. Every line names something that happens, at the moment it happens.",
+  "lines": [
+    { "at": 0,        "kind": "k", "sub": "nebula",  "msg": "face {nebula}, drawn from the entity registry" },
+    { "at": 0.05,     "kind": "k", "sub": "aether",  "msg": "{aether}, magenta={magenta} cyan={cyan} void={bg}" },
+    { "at": "rims.0", "kind": "k", "sub": "portal0", "msg": "rim sweep started, pole cyan" },
+    { "at": "rims.0+0.08", "kind": "k", "sub": "portal1", "msg": "rim sweep started, pole magenta" },
+    { "at": "rims.1", "kind": "u", "msg": "Portal Rims" },
+    { "at": "voids.0+0.06", "kind": "k", "sub": "void", "msg": "opening behind portal0 and portal1" },
+    { "at": "voids.1", "kind": "t", "msg": "Voids" },
+    { "at": "eyes.0", "kind": "k", "sub": "eye0", "msg": "emerging from portal0" },
+    { "at": "eyes.0+0.08", "kind": "k", "sub": "eye1", "msg": "emerging from portal1" },
+    { "at": "eyes.1", "kind": "u", "msg": "Eye Emergence" },
+    { "at": "blink.0", "kind": "k", "sub": "eyes", "msg": "first blink" },
+    { "at": "end.0", "kind": "t", "msg": "Resting Face" },
+    { "at": "end.0+0.9", "kind": "k", "sub": "motes", "msg": "34 in orbit" },
+    { "at": "end.0+2.0", "kind": "k", "sub": "loop", "msg": "{loop} s, {frames} frames, closes on itself" },
+    { "at": "end.0+3.4", "kind": "r", "msg": "holding here until the system is up" }
+  ]
+}

@@ -1,0 +1,5 @@
+singleton Aether 1.0 Aether.qml
+RabbleEntity 1.0 RabbleEntity.qml
+AuthScreen 1.0 AuthScreen.qml
+AuthPanel 1.0 AuthPanel.qml
+TextKey 1.0 TextKey.qml

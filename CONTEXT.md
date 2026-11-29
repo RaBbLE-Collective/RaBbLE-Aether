@@ -3,7 +3,7 @@
 ```
 epoch: 0 | status: active, build system live
 version: 0.1.0 (Genesis; CDN path /v0.1.0/)
-last session: 2026-11-11 (S324)
+last session: 2026-11-23 (S359)
 ```
 
 RaBbLE-Aether is the visual design system and canonical asset library for the RaBbLE Collective. Ships as a CDN-distributed CSS bundle. All member repos consume it — no local copies.
@@ -41,10 +41,11 @@ A single source for all visual tokens, animations, component classes, and SVG as
 | `dist/aether.css` | Dev build (built by `build:dev`/`build:watch` — what HTML pages link to) |
 | `dist/aether.min.css` | Production build (built by `npm run build` — CDN/Workers deploy target) |
 | `assets/logos/` | SVG assets |
+| `themes/` | Themes for native programs and `install.sh` (`themes/README.md`) |
 | `assets/entity/` | Entity visual reference images (doc-compare, reference) |
 | `RaBbLE-Entity-Visual-Spec.md` | Canonical entity visual identity spec |
 
-**Not yet reflected here (deferred, see audit):** `rabble.css` (root) is a second, hand-maintained entry point that drifts from `src/entry.css`; `assets/palette/` also carries `.json`/`.scss` mirrors of the token source.
+**Deferred:** `assets/palette/` still carries hand-kept `.json`/`.scss` mirrors of the tokens; nothing in the Collective reads them (S358). `src/entry.css` is the only entry point.
 
 ## Build Scripts
 
@@ -64,14 +65,14 @@ npm run build                              # production build → dist/aether.mi
 | Motion / keyframe library | **Done** — `assets/motion/rabble-motion.css` |
 | Component library | **Done** — `assets/components/rabble-components.css` · includes `.floor`, `.horizon`, all CRT overlays |
 | esbuild build system | **Done** — `npm run build`, `build:dev`, `build:watch` |
-| CDN delivery via dev-serve.sh | **Done** — all World pages loading from `/aether/v0.0.0.0/aether.css` |
+| CDN delivery | **Done**: `v0.1.0` pinned by World; localhost uses `dist/` through dev-serve.sh |
 | Portal glyph SVG | **Done** — `assets/logos/rabble-portal-glyphs.svg` |
 | Production deploy to Cloudflare Workers | **Live**: `wrangler.jsonc` (Workers static-assets site `rabble-aether`, serves all of `dist/`, every version path included). Deploy locally with `bash RaBbLE-Grimoire/spells/cloudflare-ctl.sh deploy aether v<version>`. `.github/workflows/deploy.yml` is manual only (S324): a clean CI checkout holds only the root bundle, so an automatic deploy on push or tag would delete the versioned paths World pins. `v0.1.0` verified 200 on 2026-11-11. |
 | Cache-busting strategy for version bumps | **Pending** |
 | `prefers-reduced-motion` on harmony animations | **Pending** |
 | Entity visual spec + reference images | **Done** — `RaBbLE-Entity-Visual-Spec.md`, `assets/entity/` |
 | Icon assets populated | Future |
-| OS theme substrate (`themes/`) | **Done** — GTK3 synthwave skeleton, GTK4 overrides, Kvantum SVG, Firefox chrome CSS. Ansible in RaBbLE-OS wired to `aether_repo_root`. |
+| Native themes (`themes/`) | **Done** (S359): every native theme is here, with one installer (`themes/install.sh`, list in `themes/manifest`). RaBbLE-OS runs it. Firefox rebuilt on the S358 rules and Firefox's own tokens (S364): `themes/firefox/check.py` proves it in a throwaway Firefox. |
 
 ## Known Behaviours
 
