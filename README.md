@@ -35,8 +35,6 @@ The neon palette, fonts, glow, motion, and ready-made components in one styleshe
 
 ## Quickstart
 
-### Human
-
 Save as `index.html` and open it. Nothing to install.
 
 ```html
@@ -49,11 +47,7 @@ Save as `index.html` and open it. Nothing to install.
 </body>
 ```
 
-Build from source: `npm install && npm run build` writes `dist/aether.min.css`.
-
-### Agent
-
-Read `AGENT.md` in this folder, then the Design System doc below. Never type a colour: inherit a `--rabble-*` variable.
+Build from source: `npm install && npm run build` writes `dist/aether.min.css`. Then read `AGENT.md` and the Design System doc below. Never type a colour: inherit a `--rabble-*` variable.
 
 ## Docs
 
