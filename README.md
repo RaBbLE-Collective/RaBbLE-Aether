@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="128" alt="RaBbLE-Aether">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-Aether/assets/logo.svg" width="128" alt="RaBbLE-Aether">
 </p>
 
 <h1 align="center">RaBbLE-Aether</h1>
@@ -7,9 +7,9 @@
 <p align="center">The stylesheet that makes a page look like RaBbLE</p>
 
 <p align="center">
-  <img src="assets/badges/version.svg" alt="Version v0.1.1">
-  <img src="assets/badges/cdn.svg" alt="CDN: aether.joinrabble.world">
-  <img src="assets/badges/palette.svg" alt="Palette: synthwave outrun">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/assets/badges/version-0.1.1.svg" alt="Version v0.1.1">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-Aether/assets/badges/cdn.svg" alt="CDN: aether.joinrabble.world">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-Aether/assets/badges/palette.svg" alt="Palette: synthwave outrun">
 </p>
 
 <p align="center">
