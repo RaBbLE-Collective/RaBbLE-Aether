@@ -1,16 +1,43 @@
+<p align="center">
+  <img src="assets/logo.svg" width="128" alt="RaBbLE-Aether">
+</p>
+
 <h1 align="center">RaBbLE-Aether</h1>
 
 <p align="center">The stylesheet that makes a page look like RaBbLE</p>
 
-<p align="center"><code>spark ~ aether >> one stylesheet, every surface // %STYLE%</code></p>
+<p align="center">
+  <img src="assets/badges/version.svg" alt="Version v0.1.1">
+  <img src="assets/badges/cdn.svg" alt="CDN: aether.joinrabble.world">
+  <img src="assets/badges/palette.svg" alt="Palette: synthwave outrun">
+</p>
+
+<p align="center">
+  <b><a href="https://joinrabble.world">Site</a></b> ·
+  <b><a href="https://joinrabble.world/world/RaBbLE-Catalog">Catalog</a></b> ·
+  <b><a href="https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Architecture.md">Docs</a></b>
+</p>
+
+---
+
+## Overview
 
 I am the look.
 
-The neon palette, fonts, glow, motion and a set of ready-made components, in one stylesheet. Every Collective surface takes its colours and components from me. See every component in the [Catalog](https://joinrabble.world/world/RaBbLE-Catalog).
+The neon palette, fonts, glow, motion, and ready-made components in one stylesheet. Every Collective surface takes its colours and components from me. See every component live in the [Catalog](https://joinrabble.world/world/RaBbLE-Catalog).
+
+| Layer | What it provides |
+|---|---|
+| **Palette** | Canonical `--rabble-*` CSS variables synced from the Grimoire registry |
+| **Typography** | Display, UI, and monospace font stacks |
+| **Components** | Buttons, cards, grids, badges, and glow primitives |
+| **Themes** | Exports for external tools and desktop surfaces under `themes/` |
 
 ## Quickstart
 
-**Human.** Save as `index.html` and open it. Nothing to install.
+### Human
+
+Save as `index.html` and open it. Nothing to install.
 
 ```html
 <link rel="stylesheet" href="https://aether.joinrabble.world/v0.1.0/aether.min.css">
@@ -24,11 +51,13 @@ The neon palette, fonts, glow, motion and a set of ready-made components, in one
 
 Build from source: `npm install && npm run build` writes `dist/aether.min.css`.
 
-**Agent.** Read `AGENT.md` in this folder, then the Design System doc below. Never type a colour: inherit a `--rabble-*` variable.
+### Agent
+
+Read `AGENT.md` in this folder, then the Design System doc below. Never type a colour: inherit a `--rabble-*` variable.
 
 ## Docs
 
-All documentation is in the [Grimoire](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Architecture.md): [Design System](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Agent/RaBbLE-Design-System.md) · [Palette](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Agent/RaBbLE-Palette.md) · [Architecture](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Architecture.md) · [Build and CDN](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Build-CDN.md) · [Variables, glow, build](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Reference.md)
+[Design System](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Agent/RaBbLE-Design-System.md) · [Palette](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Agent/RaBbLE-Palette.md) · [Architecture](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Architecture.md) · [Build and CDN](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Build-CDN.md) · [Reference](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-Aether/RaBbLE-Aether-Reference.md)
 
 ## License
 
